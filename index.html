@@ -2599,6 +2599,11 @@
   .cb-res.prom{background:rgba(70,140,230,.16); color:#4d8fdc;} .cb-res.queb{background:rgba(229,72,77,.16); color:#e5484d;}
   .cb-res.nat{background:rgba(150,150,150,.18); color:#8a8a8a;} .cb-res.prz{background:rgba(201,150,26,.18); color:#b8860b;} .cb-res.rec{background:rgba(229,72,77,.24); color:#e5484d;}
   .cb-acoes{white-space:nowrap; text-align:right;}
+  .cb-res.perd{background:rgba(120,120,120,.25); color:var(--rm-text-dim); text-decoration:line-through;}
+  .cb-res.perd-ina{background:rgba(120,120,120,.2); color:var(--rm-text-dim); margin-left:6px;}
+  .cb-perd-tot{font-size:13.5px; color:var(--rm-text-dim); margin-bottom:10px;} .cb-perd-tot b{color:var(--rm-text);}
+  .cb-acoes .cb-volta{background:transparent !important; border-color:var(--rm-border) !important; color:var(--rm-text) !important;}
+  .cb-pe .cb-perd-btn{border-color:rgba(229,72,77,.6); color:#e5484d; font-weight:600;}
   .cb-acoes button{margin:0; width:auto; padding:6px 14px; font-size:13px; font-weight:700; border:1px solid #c9961a; background:#c9961a; color:#1b1b1b; cursor:pointer; font-family:inherit;}
   .cb-ov{position:fixed; inset:0; background:rgba(0,0,0,.65); display:flex; align-items:center; justify-content:center; z-index:9999; padding:16px;}
   .cb-dlg{width:520px; max-width:100%; max-height:92vh; overflow:auto; background:var(--rm-bg); border:1px solid var(--rm-border);}
@@ -3261,7 +3266,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 25/11 às 12:46</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 30/11 às 08:09</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -8755,7 +8760,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202611251246; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202611300809; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -16913,10 +16918,11 @@ async function rmCobSalvarItem(item){
   }catch(e){ console.warn('cobranças:', e); }
 }
 const RM_COB_RES = { prometeu: ['prom', 'Prometeu pagar'], prazo: ['prz', 'Pediu mais prazo'], nao_atendeu: ['nat', 'Não atendeu'], nao_paga: ['rec', 'Não vai pagar'] };
+const RM_COB_EXTRA = { perdida: ['perd', 'Dívida perdida'], voltou: ['nat', 'Voltou para cobrança'] };
 function rmCobSelo(x, hoje){
   if(!x) return '';
   if(x.res === 'prometeu'){ const q = x.data && x.data < hoje; return `<span class="cb-res ${q ? 'queb' : 'prom'}">${q ? 'Promessa quebrada' : 'Prometeu ' + (x.data ? rmDataBR(x.data).slice(0, 5) : '')}</span>`; }
-  const r = RM_COB_RES[x.res] || ['nat', x.res || '']; return `<span class="cb-res ${r[0]}">${r[1]}</span>`;
+  const r = RM_COB_RES[x.res] || RM_COB_EXTRA[x.res] || ['nat', x.res || '']; return `<span class="cb-res ${r[0]}">${r[1]}</span>`;
 }
 function rmCobDados(){
   const hoje = rmHojeISO(), clis = rmLoadClientes(), g = new Map();
@@ -16931,19 +16937,30 @@ function rmCobDados(){
   const cobs = new Map(); (rmCob.itens || []).filter(x => x && !x.apagado).forEach(x => { (cobs.get(x.cli) || cobs.set(x.cli, []).get(x.cli)).push(x); });
   return [...g.values()].filter(x => x.vencido > 0.004).map(x => {
     const hist = (cobs.get(x.k) || []).sort((a, b) => String(b.em).localeCompare(String(a.em))), u = hist[0] || null;
-    const est = !u ? 'nunca' : u.res === 'prometeu' ? (u.data && u.data < hoje ? 'queb' : 'prom') : u.res;
+    const est = !u ? 'nunca' : u.res === 'prometeu' ? (u.data && u.data < hoje ? 'queb' : 'prom') : u.res === 'voltou' ? 'nunca' : u.res;
     return Object.assign(x, { hist, ult: u, est, dias: Math.max(0, Math.round((new Date(hoje + 'T12:00:00') - new Date(x.antiga + 'T12:00:00')) / 864e5)) });
   }).sort((a, b) => b.dias - a.dias || b.vencido - a.vencido);
 }
 function rmRenderCobranca(){
   const box = document.getElementById('rm-cob-corpo'); if(!box) return;
   const hoje = rmHojeISO(), todos = rmCobDados(), q = (document.getElementById('rm-cob-busca') || {}).value || '';
-  const lista = todos.filter(x => (rmCobFiltro === 'todos' || x.est === rmCobFiltro) && (!q.trim() || rmBuscaBate([x.nome, x.tel], q.trim().toLowerCase())));
+  const bate = x => (rmCobFiltro === 'todos' ? x.est !== 'perdida' : x.est === rmCobFiltro) && (!q.trim() || rmBuscaBate([x.nome, x.tel], q.trim().toLowerCase()));
+  const lista = todos.filter(bate), perd = rmCobFiltro === 'perdida';
   [...rmCobSel].forEach(k => { if(!todos.some(x => x.k === k)) rmCobSel.delete(k); });
   const n = s => todos.filter(x => x.est === s).length, sel = todos.filter(x => rmCobSel.has(x.k));
   const dc = d => d > 45 ? 'd3' : d > 20 ? 'd2' : 'd1';
-  document.getElementById('rm-cob-fil').innerHTML = [['todos', 'Todos', ''], ['prom', 'Prometeram pagar', n('prom')], ['queb', 'Promessa quebrada', n('queb')]]
+  document.getElementById('rm-cob-fil').innerHTML = [['todos', 'Todos', ''], ['prom', 'Prometeram pagar', n('prom')], ['queb', 'Promessa quebrada', n('queb')], ['perdida', 'Perdidas', n('perdida')]]
     .map(([v, t, c]) => `<button class="cb-chip${rmCobFiltro === v ? ' on' : ''}" onclick="rmCobFiltro='${v}'; rmRenderCobranca()">${t}${c !== '' ? `<em>${c}</em>` : ''}</button>`).join('');
+  if(perd){
+    box.innerHTML = lista.length ? `<div class="cb-perd-tot">Total perdido: <b>${rmFormatMoeda(lista.reduce((s2, x) => s2 + x.total, 0))}</b> · ${lista.length} cliente${lista.length > 1 ? 's' : ''}</div>
+      <div class="rm-osl-wrap"><table class="cb-tab"><thead><tr><th>Cliente</th><th class="r">Vencido</th><th class="r">Total</th><th>Marcada como perdida</th><th></th></tr></thead><tbody>
+      ${lista.map(x => `<tr><td class="cb-nome"><b>${rmEscapeHtml(x.nome || '—')}</b><small>${rmEscapeHtml(x.tel || 'sem telefone')}</small></td>
+        <td class="r"><b class="cb-venc">${rmFormatMoeda(x.vencido)}</b></td><td class="r"><b>${rmFormatMoeda(x.total)}</b></td>
+        <td class="cb-ult"><span class="cb-q">${new Date(x.ult.em).toLocaleDateString('pt-BR')} · ${rmEscapeHtml(x.ult.por || '')}</span>${x.c && x.c.situacao === 'inativo' ? ' <span class="cb-res perd-ina">Inativo no cadastro</span>' : ''}${x.ult.texto ? `<small>${rmEscapeHtml(x.ult.texto)}</small>` : ''}</td>
+        <td class="cb-acoes"><button class="cb-volta" onclick="rmCobVoltar('${rmJs(x.k)}')">Voltar para cobrança</button></td></tr>`).join('')}</tbody></table></div>`
+      : `<div class="rm-problema-empty" style="padding:24px;">Nenhuma dívida marcada como perdida.</div>`;
+    return;
+  }
   box.innerHTML = (sel.length ? `<div class="cb-sel"><b>${sel.length} selecionado${sel.length > 1 ? 's' : ''}</b><span style="color:var(--rm-text-dim)">· vencido ${rmFormatMoeda(sel.reduce((s, x) => s + x.vencido, 0))} · total ${rmFormatMoeda(sel.reduce((s, x) => s + x.total, 0))}</span><span style="margin-left:auto"></span><button onclick="rmCobSel.clear(); rmRenderCobranca()">Limpar</button><button class="pri" onclick="rmCobImprimir()">&#128424; Imprimir lista de cobrança</button></div>` : '')
     + (lista.length ? `<div class="rm-osl-wrap"><table class="cb-tab"><thead><tr><th style="width:28px"><input type="checkbox" title="Selecionar todos" ${lista.length && lista.every(x => rmCobSel.has(x.k)) ? 'checked' : ''} onchange="rmCobSelTodos(this.checked)"></th><th>Cliente</th><th class="r">Vencido</th><th class="r">Total</th><th class="r">Atraso</th><th>Última cobrança</th><th></th></tr></thead><tbody>
       ${lista.map(x => `<tr><td><input type="checkbox" ${rmCobSel.has(x.k) ? 'checked' : ''} onchange="rmCobMarcar('${rmJs(x.k)}', this.checked)"></td>
@@ -16955,7 +16972,7 @@ function rmRenderCobranca(){
       : `<div class="rm-problema-empty" style="padding:24px;">${todos.length ? 'Nenhum cliente neste filtro.' : 'Nenhum cliente com nota vencida. &#127881;'}</div>`);
 }
 function rmCobMarcar(k, on){ on ? rmCobSel.add(k) : rmCobSel.delete(k); rmRenderCobranca(); }
-function rmCobSelTodos(on){ const q = (document.getElementById('rm-cob-busca') || {}).value || ''; rmCobDados().filter(x => (rmCobFiltro === 'todos' || x.est === rmCobFiltro) && (!q.trim() || rmBuscaBate([x.nome, x.tel], q.trim().toLowerCase()))).forEach(x => on ? rmCobSel.add(x.k) : rmCobSel.delete(x.k)); rmRenderCobranca(); }
+function rmCobSelTodos(on){ const q = (document.getElementById('rm-cob-busca') || {}).value || ''; rmCobDados().filter(x => (rmCobFiltro === 'todos' ? x.est !== 'perdida' : x.est === rmCobFiltro) && (!q.trim() || rmBuscaBate([x.nome, x.tel], q.trim().toLowerCase()))).forEach(x => on ? rmCobSel.add(x.k) : rmCobSel.delete(x.k)); rmRenderCobranca(); }
 function rmCobFechar(){ const o = document.getElementById('rm-cob-ov'); if(o) o.remove(); rmCobAtual = null; }
 function rmCobAbrir(k){
   const x = rmCobDados().find(y => y.k === k); if(!x) return;
@@ -16971,7 +16988,7 @@ function rmCobAbrir(k){
     <div class="cb-opts" id="rm-cob-res">${Object.entries(RM_COB_RES).map(([v, r]) => `<button type="button" data-res="${v}" onclick="rmCobRes('${v}')">${r[1]}</button>`).join('')}</div>
     <div class="cb-prom" id="rm-cob-prom" style="display:none"><label>Prometeu pagar no dia<input type="date" class="rm-date-input" id="rm-cob-data" value="${amanha}" min="${hoje}" style="width:100%"></label></div>
     <label class="cb-lab">O que o cliente disse</label><textarea class="rm-input" id="rm-cob-txt" rows="3"></textarea>
-    <div class="cb-pe"><button type="button" onclick="rmCobFechar()">Cancelar</button><button type="button" class="pri" onclick="rmCobSalvar()">Salvar</button></div>
+    <div class="cb-pe"><button type="button" class="cb-perd-btn" onclick="rmCobPerdida()" title="Tira o cliente da lista de cobrança. As notas continuam em aberto: se ele pagar um dia, é só receber normal.">Marcar como perdida</button><span style="flex:1"></span><button type="button" onclick="rmCobFechar()">Cancelar</button><button type="button" class="pri" onclick="rmCobSalvar()">Salvar</button></div>
     ${x.hist.length ? `<div class="cb-notas"><b>Cobranças anteriores</b>${x.hist.map(h => `<div><span>${rmCobSelo(h, hoje)} ${rmEscapeHtml(h.texto || '')}<em>${rmEscapeHtml(h.por || '')}</em></span><span>${new Date(h.em).toLocaleDateString('pt-BR')}</span></div>`).join('')}</div>` : ''}
   </div></div>`;
   document.body.appendChild(ov);
@@ -16993,9 +17010,36 @@ async function rmCobSalvar(){
   try{ rmLog('Registrou cobrança', x.nome || '', RM_COB_RES[item.res][1] + (data ? ' ' + rmDataBR(data) : '') + (item.texto ? ' · ' + item.texto : '')); }catch(e){}
   rmRenderCobranca();
 }
+async function rmCobPerdida(){
+  if(!rmCobAtual) return;
+  const x = rmCobDados().find(y => y.k === rmCobAtual.k); if(!x){ rmCobFechar(); return; }
+  const motivo = (document.getElementById('rm-cob-txt').value || '').trim().toUpperCase();
+  if(!await rmConfirmar(`Marcar a dívida de ${x.nome || 'este cliente'} (${rmFormatMoeda(x.total)}) como perdida?\n\nEle sai da lista de cobrança e vai para "Perdidas", e fica INATIVO no cadastro (venda a prazo bloqueada). As notas continuam em aberto: se um dia ele pagar, é só receber normal.`, { titulo: 'Dívida perdida', sim: 'Marcar como perdida', nao: 'Voltar' })) return;
+  const item = { id: rmUid(), cli: x.k, nome: x.nome || '', em: new Date().toISOString(), por: rmNomeUsuario(), res: 'perdida', data: '', texto: motivo, vencido: Math.round(x.vencido * 100) / 100, total: Math.round(x.total * 100) / 100, sitAntes: x.c ? (x.c.situacao || 'positivo') : '' };
+  if(x.c && !['inativo', 'negativado'].includes(x.c.situacao)) rmCobSituacao(x.c.id, 'inativo');
+  rmCobFechar(); rmCobSel.delete(x.k);
+  await rmCobSalvarItem(item);
+  try{ rmLog('Marcou dívida como perdida', x.nome || '', rmFormatMoeda(x.total) + (motivo ? ' · ' + motivo : '')); }catch(e){}
+  rmRenderCobranca();
+}
+function rmCobSituacao(id, sit){
+  const list = rmLoadClientes(), c = list.find(y => y.id === id); if(!c) return;
+  c.situacao = sit; rmSaveClientes(list); rmDbUpsertCliente(c);
+  try{ if(typeof rmRenderClientes === 'function') rmRenderClientes(); }catch(e){}
+}
+async function rmCobVoltar(k){
+  const x = rmCobDados().find(y => y.k === k); if(!x) return;
+  if(!await rmConfirmar(`Voltar ${x.nome || 'este cliente'} para a lista de cobrança?${x.ult && x.ult.sitAntes && x.ult.sitAntes !== 'inativo' ? '\n\nNo cadastro, ele volta a ficar ' + String(x.ult.sitAntes).toUpperCase() + ' (como estava antes).' : ''}`, { titulo: 'Voltar para cobrança', sim: 'Voltar para cobrança', nao: 'Cancelar' })) return;
+  await rmCobSalvarItem({ id: rmUid(), cli: x.k, nome: x.nome || '', em: new Date().toISOString(), por: rmNomeUsuario(), res: 'voltou', data: '', texto: '' });
+  // volta a situação que o cliente tinha antes de ser marcado como perdido (se ninguém mudou depois)
+  const cl = x.c && rmLoadClientes().find(c => c.id === x.c.id);
+  if(cl && cl.situacao === 'inativo' && x.ult && x.ult.res === 'perdida' && x.ult.sitAntes && x.ult.sitAntes !== 'inativo') rmCobSituacao(cl.id, x.ult.sitAntes);
+  try{ rmLog('Voltou cliente para cobrança', x.nome || '', ''); }catch(e){}
+  rmRenderCobranca();
+}
 function rmCobImprimir(){
   const hoje = rmHojeISO(), sel = rmCobDados().filter(x => rmCobSel.has(x.k)); if(!sel.length) return;
-  const tx = h => !h ? 'Nunca cobrado' : (h.res === 'prometeu' ? (h.data && h.data < hoje ? 'Promessa quebrada' : 'Prometeu ' + rmDataBR(h.data)) : RM_COB_RES[h.res][1]) + ' (' + new Date(h.em).toLocaleDateString('pt-BR') + ')' + (h.texto ? ': ' + h.texto : '');
+  const tx = h => !h ? 'Nunca cobrado' : (h.res === 'prometeu' ? (h.data && h.data < hoje ? 'Promessa quebrada' : 'Prometeu ' + rmDataBR(h.data)) : (RM_COB_RES[h.res] || RM_COB_EXTRA[h.res] || ['', h.res])[1]) + ' (' + new Date(h.em).toLocaleDateString('pt-BR') + ')' + (h.texto ? ': ' + h.texto : '');
   const corpo = rmA4Cabecalho('Lista de cobrança', '', new Date().toLocaleDateString('pt-BR'))
     + rmA4Secao('Clientes (' + sel.length + ')', `<table class="a4-tab"><thead><tr><th>Cliente</th><th>Telefone</th><th class="r">Vencido</th><th class="r">Total</th><th class="r">Atraso</th><th>Última cobrança</th><th style="width:22%">Anotações</th></tr></thead>
       <tbody>${sel.map(x => `<tr><td><b>${rmH(x.nome || '')}</b></td><td>${rmH(x.tel || '')}</td><td class="r">${rmFmtNum(x.vencido)}</td><td class="r">${rmFmtNum(x.total)}</td><td class="r">${x.dias} d</td><td>${rmH(tx(x.ult))}</td><td></td></tr>`).join('')}</tbody>
