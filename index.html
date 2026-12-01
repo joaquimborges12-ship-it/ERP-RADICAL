@@ -891,6 +891,9 @@
   .rm-com-ver-so{margin-left:auto; display:flex; align-items:center; gap:7px; padding:6px 11px; border:1px solid var(--rm-border); font-size:13px; font-weight:600; cursor:pointer; color:var(--rm-text); text-transform:none;}
   .rm-com-ver-so input{margin:0; width:15px; height:15px;}
   .rm-com-ver-so.on{border-color:var(--rm-accent);}
+  .rs-pg .n b{font-weight:700;} .rs-pg .n small{display:block; color:#888; font-size:12.5px; margin-top:2px;}
+  .rs-pg .n i{font-style:normal; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.03em; margin-left:8px; padding:2px 6px; vertical-align:2px;}
+  .rs-pg .n i.ok{background:#e3f4e8; color:#1e7d3a;} .rs-pg .n i.pa{background:#fdf1d8; color:#9a6b00;}
   .rs-it{display:flex; align-items:baseline; gap:8px; padding:8px 0; border-bottom:1px dashed #e4e4e4; font-size:15px;}
   .rs-it .q{min-width:30px; color:#888; font-weight:700; font-size:13.5px;} .rs-it .n{flex:1;} .rs-it .v{font-weight:700; white-space:nowrap;}
   .rs-tot{margin:12px 22px 0; padding:8px 0 0; border-top:2px solid #1b1b1b;}
@@ -3305,7 +3308,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 30/11 às 22:55</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 30/11 às 23:13</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -8799,7 +8802,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202611302255; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202611302313; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -16042,7 +16045,73 @@ async function rmResumoCanvas(){
   try{ return await html2canvas(tmp.firstElementChild, { scale: 2.5, backgroundColor: '#ffffff', useCORS: true, logging: false }); }
   finally{ tmp.remove(); }
 }
+// ----- Resumo do pagamento na tela (mesmo estilo do resumo do PDV / OS) -----
+let rmResumoPgDados = null;
+function rmPgResumo(chave){
+  if(!chave) return;
+  const itens = [];
+  rmLoadProms().forEach(n => (n.parcelas || []).forEach(p => rmParcPagamentos(p).forEach(pg => { if(pg && (pg.lote === chave || pg.id === chave)) itens.push({ n, p, pg }); })));
+  if(!itens.length){ alert('Não encontrei esse pagamento.'); return; }
+  itens.sort((a, b) => String(a.p.vencimento).localeCompare(String(b.p.vencimento)));
+  const n0 = itens[0].n, pg0 = itens[0].pg, cli = n0.clienteId ? rmLoadClientes().find(c => c.id === n0.clienteId) : null;
+  rmResumoPgDados = { cliente: (cli && cli.nome) || n0.clienteNome || '', tel: (cli && cli.telefone) || '', data: pg0.data, forma: String(pg0.forma || '').trim(),
+    total: itens.reduce((s, x) => s + (Number(x.pg.valor) || 0), 0),
+    itens: itens.map(({ n, p, pg }) => {
+      const ate = rmParcPagamentos(p).filter(y => String(y.data) <= String(pg.data)).reduce((s, y) => s + (Number(y.valor) || 0), 0);
+      return { cod: (n.refCodigo || '') + '-' + rmParcRotulo(p, n), compra: n.criadoEm ? rmDataBR(String(n.criadoEm).slice(0, 10)) : '', v: Number(pg.valor) || 0, quitou: ate >= (Number(p.valor) || 0) - 0.004 };
+    }) };
+  rmResumoId = '__pg';
+  let ov = document.getElementById('rm-resumo-ov'); if(ov) ov.remove();
+  ov = document.createElement('div'); ov.id = 'rm-resumo-ov'; ov.className = 'rs-ov';
+  ov.onclick = e => { if(e.target === ov) rmResumoFechar(); };
+  ov.innerHTML = `<div class="rs-area">${rmPgResumoCardHtml(rmResumoPgDados)}</div>
+    <div class="rs-lado"><h3>&#128203; Resumo do pagamento</h3><p>Mostre na tela para o cliente ou envie pelo WhatsApp.</p>
+      <button class="rs-wpp" onclick="rmResumoWhatsapp()">&#128242; Enviar no WhatsApp</button>
+      <button class="rs-red" onclick="rmResumoBaixar('png')">&#128444; Baixar imagem (PNG)</button>
+      <button onclick="rmResumoBaixar('pdf')">&#128196; Baixar PDF</button>
+      <button onclick="rmResumoTelaCheia()">&#9974; Mostrar em tela cheia</button>
+      <button onclick="rmResumoFechar()">Fechar</button>
+      <div class="rs-msg" id="rm-resumo-msg"></div>
+      <p class="rs-dica">No celular, "Enviar no WhatsApp" já anexa a imagem. No computador, a imagem é baixada e a conversa do cliente abre — é só arrastar a imagem para lá.</p></div>`;
+  document.body.appendChild(ov);
+}
+function rmPgResumoCardHtml(d){
+  const e = rmEmpresa(), logo = e.logo || (typeof RM_LOGO_PADRAO !== 'undefined' ? RM_LOGO_PADRAO : '');
+  const local = String(e.endereco || '').split(' - ').pop() || e.cidade || '', dt = new Date(d.data);
+  const dia = dt.toLocaleDateString('pt-BR'), hora = dt.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
+  return `<div class="rs-card" id="rm-resumo-card">
+    <div class="rs-top">${logo ? `<img src="${logo}" alt="">` : ''}<div><div class="t1">Comprovante de pagamento</div><div class="t2">${dia}</div><div class="t3">${hora}</div></div></div>
+    <div class="rs-moto"><div><div class="m1">Cliente</div><div class="m2">${rmEscapeHtml(d.cliente || '—')}</div></div><span class="rs-st ok">&#10004; PAGO</span></div>
+    <div class="rs-sec"><h4>&#129534; Notas abatidas</h4>
+      ${d.itens.map(x => `<div class="rs-it rs-pg"><span class="n"><b>${rmEscapeHtml(x.cod)}</b>${x.compra ? `<small>compra ${x.compra}</small>` : ''}<i class="${x.quitou ? 'ok' : 'pa'}">${x.quitou ? 'quitada' : 'parcial'}</i></span><span class="v">${rmFormatMoeda(x.v)}</span></div>`).join('')}</div>
+    <div class="rs-total"><span>Valor pago</span><b>${rmFormatMoeda(d.total)}</b></div>
+    <div class="rs-pag">&#128179; Pago${d.forma ? ' em <b>' + rmEscapeHtml(d.forma) + '</b>' : ''} · ${dia} às ${hora}</div>
+    <div class="rs-foot"><span><b>${rmEscapeHtml(e.nome || '')}</b>${local ? ' · ' + rmEscapeHtml(local) : ''}</span>${e.whatsapp ? `<span>WhatsApp <b>${rmEscapeHtml(e.whatsapp)}</b></span>` : ''}</div>
+  </div>`;
+}
+async function rmResumoWhatsappPg(){
+  const d = rmResumoPgDados || {}, texto = `Olá${d.cliente ? ' ' + String(d.cliente).split(' ')[0] : ''}! Segue o comprovante do seu pagamento de ${rmFormatMoeda(d.total)}. Obrigado!`;
+  try{
+    rmResumoMsg('Gerando imagem...');
+    const blob = await rmResumoBlobPng(), arq = new File([blob], rmResumoNomeArq('png'), { type:'image/png' });
+    rmResumoMsg('');
+    rmLog('Enviou comprovante de pagamento no WhatsApp', '', (d.cliente || '') + ' · ' + rmFormatMoeda(d.total));
+    if(navigator.canShare && navigator.canShare({ files:[arq] })){ try{ await navigator.share({ files:[arq], text: texto }); return; }catch(e){ if(e && e.name === 'AbortError') return; } }
+    rmResumoDownload(blob, arq.name);
+    if(d.tel) rmAbrirWhatsapp(d.tel, texto);
+    else alert('A imagem foi baixada. Este cliente não tem WhatsApp cadastrado — envie a imagem pelo WhatsApp manualmente.');
+  }catch(e){ console.warn(e); rmResumoMsg(''); alert('Não consegui gerar a imagem agora. Confira a internet e tente de novo.'); }
+}
+// depois de receber: ver na tela, imprimir ou fechar
+async function rmPgReciboPerguntar(o, chave, imprimir){
+  if(rmDlgNativo()){ if(window.confirm('Deseja imprimir o recibo?')) imprimir(); return; }
+  const r = await rmDialogo({ tipo: 'ok', titulo: 'Pagamento registrado', sub: o.sub, resumo: o.resumo, texto: 'Quer ver o comprovante na tela ou imprimir o recibo?', esc: 0, dica: 'Enter = ver na tela · Esc = fechar',
+    botoes: [{ txt: 'Fechar', valor: '' }, { txt: '&#128424; Imprimir', valor: 'imp' }, { txt: '&#128203; Ver na tela', valor: 'tela', pri: true }] });
+  if(r === 'imp') imprimir();
+  else if(r === 'tela') rmPgResumo(chave);
+}
 function rmResumoNomeArq(ext){
+  if(rmResumoId === '__pg'){ const d = rmResumoPgDados || {}; return ('Comprovante-pagamento-' + (d.cliente || '') + '-' + new Date(d.data || Date.now()).toLocaleDateString('pt-BR')).replace(/[^\w\-]+/g, '_').replace(/_+/g, '_') + '.' + ext; }
   if(rmResumoId === '__pdv'){ const d = rmResumoPdvDados || {}; return ((d.orc ? 'Orcamento' : 'Resumo-compra') + '-' + (d.cliente || '') + '-' + new Date().toLocaleDateString('pt-BR')).replace(/[^\w\-]+/g, '_').replace(/_+/g, '_') + '.' + ext; }
   const r = rmIdx(rmMemLista(RM_KEY)).get(rmResumoId) || {};
   return ('Resumo-OS-' + (r.codigoApp || '') + '-' + (r.nome || '')).replace(/[^\w\-]+/g, '_').replace(/_+/g, '_') + '.' + ext;
@@ -16069,6 +16138,7 @@ async function rmResumoBaixar(tipo){
   }catch(e){ console.warn(e); rmResumoMsg(''); alert('Não consegui gerar o arquivo agora. Confira a internet (na primeira vez o sistema baixa a ferramenta de imagem) e tente de novo.'); }
 }
 async function rmResumoWhatsapp(){
+  if(rmResumoId === '__pg') return rmResumoWhatsappPg();
   const pdv = rmResumoId === '__pdv', d = rmResumoPdvDados || {};
   const r = pdv ? { nome: d.cliente || '', telefone: d.tel || '', codigoApp: '' } : rmIdx(rmMemLista(RM_KEY)).get(rmResumoId); if(!r) return;
   const tel = rmOslTel(r);
@@ -17191,7 +17261,7 @@ async function rmPromConfirmarRecebimento(notaId, n){
   rmCloseModal();
   const falta = rmParcRestante(p);
   const pgNovo = rmParcPagamentos(p)[rmParcPagamentos(p).length-1];
-  setTimeout(async () => { if(await rmConfirmar('Deseja imprimir o recibo?', { tipo: 'ok', titulo: 'Pagamento registrado', sub: (nota.clienteNome || '') + ' · ' + (nota.refCodigo || '') + '-' + p.n, resumo: [['Recebido', rmFormatMoeda(valor)], ['Forma', pgNovo.forma]].concat(falta > 0.004 ? [['Falta', rmFormatMoeda(falta)]] : [['Parcela', 'Quitada']]), nao: 'Não imprimir', sim: '&#128424; Imprimir', dica: 'Enter = imprimir · Esc = não imprimir' })) rmImprimirReciboA4([{ nota, p, pg: pgNovo }]); }, 200);
+  setTimeout(() => { rmPgReciboPerguntar({ sub: (nota.clienteNome || '') + ' · ' + (nota.refCodigo || '') + '-' + p.n, resumo: [['Recebido', rmFormatMoeda(valor)], ['Forma', pgNovo.forma]].concat(falta > 0.004 ? [['Falta', rmFormatMoeda(falta)]] : [['Parcela', 'Quitada']]) }, pgNovo.id, () => { rmImprimirReciboA4([{ nota, p, pg: pgNovo }]); }); }, 200);
   rmShowToast(falta > 0 ? `Recebido ${rmFormatMoeda(valor)} · falta ${rmFormatMoeda(falta)}` : `Parcela quitada · ${rmFormatMoeda(valor)}`);
   rmRenderFinProm();
 }
@@ -20105,7 +20175,7 @@ function rmCliConfirmarAvulso(clienteId){
   rmSaveProms(lista);
   notasMexidas.forEach(n => rmDbUpsertProm(n));
   const itensRecibo = plano.map(({ n, p }) => ({ nota:n, p, pg: rmParcPagamentos(p)[rmParcPagamentos(p).length-1] }));
-  setTimeout(async () => { if(await rmConfirmar('Deseja imprimir o recibo?', { tipo: 'ok', titulo: 'Pagamento registrado', sub: c.nome, resumo: [['Recebido', rmFormatMoeda(valor - sobra)], ['Forma', forma.textContent.trim()], ['Parcelas', String(plano.length)]], nao: 'Não imprimir', sim: '&#128424; Imprimir', dica: 'Enter = imprimir · Esc = não imprimir' })) rmImprimirReciboA4(itensRecibo); }, 200);
+  setTimeout(() => { if(!plano.length) return; rmPgReciboPerguntar({ sub: c.nome, resumo: [['Recebido', rmFormatMoeda(valor - sobra)], ['Forma', forma.textContent.trim()], ['Parcelas', String(plano.length)]] }, lote, () => rmImprimirReciboA4(itensRecibo)); }, 200);
   rmLog('Recebeu valor avulso', c.nome, rmFormatMoeda(valor - sobra) + ' · ' + forma.textContent + ' · ' + plano.length + ' parcela(s)');
   if(valor - sobra > 0.004) rmGavetaAuto('parcela', forma.textContent, 'Recebimento a prazo · ' + forma.textContent.trim(), c.nome, valor - sobra);
   rmShowToast(`Recebido ${rmFormatMoeda(valor - sobra)} · baixa em ${plano.length} parcela${plano.length===1?'':'s'}`);
@@ -20181,6 +20251,7 @@ function rmClientePagamentosHtml(c, so){
         <span class="rm-cli-hist-cod">${cod(x)}</span>
         <span class="rm-cli-hist-tit">${rmDataHoraBR(x.pg.data)}${x.pg.forma?' · '+rmEscapeHtml(x.pg.forma):''} <small>(parcela de ${rmFormatMoeda(x.p.valor)}, venc. ${rmDataBR(x.p.vencimento)})</small></span>
         <b>${rmFormatMoeda(x.pg.valor)}</b>
+        <button class="rm-prom-btn" title="Ver o comprovante na tela (mostrar ou mandar no WhatsApp)" onclick="event.stopPropagation(); rmPgResumo('${rmEscapeHtml(x.pg.lote || x.pg.id || '')}')">&#128203;</button>
         <button class="rm-prom-btn" title="Imprimir recibo" onclick="event.stopPropagation(); rmReimprimirRecibo('${x.n.id}',${x.p.n},${x.j})">&#128424;</button>
       </div></div>`).join('')}` : ''}`;
 }
