@@ -2904,6 +2904,21 @@
   .rm-sel-item input{width:16px; height:16px;}
   .rm-sel-desc{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--rm-text-dim);}
   .rm-sel-data{color:var(--rm-text-dim); white-space:nowrap;}
+  .rm-sel2{display:grid; grid-template-columns:18px 62px 84px minmax(0,1fr) 84px 108px 128px; gap:8px; align-items:center; padding:9px 10px; border:1px solid var(--rm-border); cursor:pointer; font-size:12.5px; background:var(--rm-panel);}
+  .rm-sel2:hover{background:var(--rm-panel-2);}
+  .rm-sel2 input{width:16px; height:16px; margin:0;}
+  .rm-sel2 .rm-fin-tag{text-align:center; font-size:10px;}
+  .rm-fin-tag-ANTIGA{background:#6b6f78;}
+  .rm-sel2-mo{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .rm-sel2-dt{color:var(--rm-text-dim); white-space:nowrap; font-size:12px;}
+  .rm-sel2-f{text-align:right; font-weight:700; white-space:nowrap; font-size:12px;}
+  .rm-sel2-f.v{color:#ff6b63;} .rm-sel2-f.ok{color:var(--rm-text-dim); font-weight:400;}
+  .rm-sel-lb{font-size:11px; color:var(--rm-text-dim); text-transform:uppercase; letter-spacing:.05em; margin:4px 0 6px;}
+  .rm-sel-fmt{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;}
+  .rm-sel-op{border:1px solid var(--rm-border); padding:10px 12px; font-size:13px; cursor:pointer; background:var(--rm-panel); text-align:left; color:var(--rm-text);}
+  .rm-sel-op.on{border-color:#f2c230; box-shadow:inset 0 0 0 1px #f2c230;}
+  .rm-sel-op small{display:block; color:var(--rm-text-dim); font-size:11.5px; margin-top:3px;}
+  @media (max-width:760px){ .rm-sel2{grid-template-columns:18px 58px 1fr auto;} .rm-sel2 .rm-sel2-mo, .rm-sel2 .rm-sel2-dt{display:none;} .rm-sel-fmt{grid-template-columns:1fr;} }
   .rm-cli-limite{display:flex; flex-wrap:wrap; gap:10px 28px; align-items:flex-end; border:1px solid var(--rm-border); background:var(--rm-panel-2); padding:10px 14px; margin:-4px 0 14px;}
   .rm-cli-limite > div{display:flex; flex-direction:column;}
   .rm-cli-limite span{font-size:11px; color:var(--rm-text-dim); text-transform:uppercase; letter-spacing:0.03em;}
@@ -3308,7 +3323,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 30/11 às 23:15</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 30/11 às 23:37</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -8801,7 +8816,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202611302315; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202611302337; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -19889,26 +19904,68 @@ function rmCliEventos(c){
   return { ev, notas, saldo: Math.max(0, saldo) };
 }
 
+function rmCliPromsDoCliente(c){ return rmLoadProms().filter(n => n.clienteId === c.id || (!n.clienteId && c.nome && n.clienteNome === c.nome)); }
+// o que aparece na coluna "Moto / obs.": OS = modelo da moto, PDV = VENDA BALCÃO, nota antiga = observação do sistema antigo
+let rmNaCache = new Map();
+function rmCliMotoTxt(origem, refId, nota){
+  if(origem === 'OS'){ const m = rmIdx(rmMemLista(RM_KEY)).get(refId); return m && m.modelo ? String(m.modelo).toUpperCase() : 'ORDEM DE SERVIÇO'; }
+  if(origem === 'PDV') return 'VENDA BALCÃO';
+  if(nota && nota.origem === 'Antigo'){
+    const p = (nota.parcelas || []).find(x => x.obsAntiga); if(p) return String(p.obsAntiga);
+    const r = rmNaCache.get(rmNaCod(nota)); return r && r.obs ? String(r.obs) : '';
+  }
+  return '';
+}
+// busca várias notas antigas de uma vez (itens e observação); se falhar ou demorar, segue sem elas
+async function rmNaBuscarVarias(cods){
+  const falta = [...new Set(cods.filter(Boolean))].filter(c => !rmNaCache.has(c));
+  if(falta.length){
+    try{
+      const q = rmSb.from('notas_antigas').select('codigo,obs,itens,total,desconto,data,vendedor,pdf').in('codigo', falta);
+      const res = await Promise.race([q, new Promise(r => setTimeout(() => r({ data:null, error:'tempo' }), 6000))]);
+      if(res && !res.error && Array.isArray(res.data)) res.data.forEach(r => rmNaCache.set(r.codigo, r));
+    }catch(e){}
+  }
+  const m = new Map(); cods.forEach(c => { if(rmNaCache.has(c)) m.set(c, rmNaCache.get(c)); }); return m;
+}
+function rmCliVencNota(n){
+  if(!n) return '';
+  const ab = n.parcelas.filter(p => rmParcRestante(p) > 0.004).sort((a,b) => String(a.vencimento).localeCompare(String(b.vencimento)));
+  return ab.length ? ab[0].vencimento : (n.parcelas.length ? n.parcelas[n.parcelas.length-1].vencimento : '');
+}
+
 function rmCliNotasLista(c){
+  const proms = rmLoadProms();
   const os = rmMotosDoCliente(c).map(m => ({ tipo:'OS', id:m.id, data:m.pagoEm || m.entrada, codigo:m.codigoApp||'', desc:'Ordem de serviço' + (m.modelo ? ' · ' + m.modelo : ''), total: m.valorPago || rmOsTotais(m).total, forma:m.formaPagamento||'' }));
   const pdv = rmLoadVendas().filter(v => v.clienteId === c.id && rmVendaValida(v)).map(v => ({ tipo:'PDV', id:v.id, data:v.criadoEm, codigo:v.codigoVenda||'', desc:'Venda balcão · ' + (v.itens||[]).length + ' item(ns)', total:Number(v.total)||0, forma:v.formaPagamento||'' }));
-  const proms = rmLoadProms();
+  const antigas = rmCliPromsDoCliente(c).filter(n => n.origem === 'Antigo').map(n => ({ tipo:'ANTIGA', id:n.id, data:n.criadoEm, codigo: rmNaCod(n) || n.refCodigo || '', desc:'Nota do sistema antigo', total: n.parcelas.reduce((s,p) => s + (Number(p.valor)||0), 0), forma:'', nota:n }));
   return os.concat(pdv).filter(x => rmCliNoPeriodo(x.data)).map(x => {
     const n = proms.find(p => p.refId === x.id);
-    x.deve = n ? n.parcelas.reduce((s,p) => s + rmParcRestante(p), 0) : 0;
+    x.nota = n || null;
     return x;
-  }).sort((a,b) => new Date(b.data) - new Date(a.data));
+  }).concat(antigas.filter(x => rmCliNoPeriodo(x.data))).map(x => {
+    const n = x.nota;
+    x.deve = n ? n.parcelas.reduce((s,p) => s + rmParcRestante(p), 0) : 0;
+    x.venc = rmCliVencNota(n);
+    x.moto = rmCliMotoTxt(x.tipo === 'ANTIGA' ? 'Antigo' : x.tipo, x.id, n);
+    return x;
+  }).sort((a,b) => new Date(a.data) - new Date(b.data));
 }
 let rmSelSoAbertas = false;
+let rmSelFormato = (() => { try{ return localStorage.getItem('radicalMotos_notasFormato') === 'completa' ? 'completa' : 'juntas'; }catch(e){ return 'juntas'; } })();
+let rmSelLista = [];
 
 function rmCliSelecionarNotas(clienteId){
   const c = rmLoadClientes().find(x => x.id === clienteId); if(!c) return;
   const todas = rmCliNotasLista(c);
   const lista = rmSelSoAbertas ? todas.filter(x => x.deve > 0.004) : todas;
+  rmSelLista = lista;
   rmVoltarParaCliente = clienteId;
   rmVoltarParaClienteAba = rmClienteAba || 'motos';
+  const hoje = rmHojeISO();
   const modal = document.getElementById('rm-modal');
-  modal.classList.remove('rm-rec1', 'rm-modal-large','rm-modal-os');
+  modal.classList.remove('rm-rec1', 'rm-modal-os');
+  modal.classList.add('rm-modal-large');
   modal.innerHTML = `
     <div class="rm-modal-header">
       <div><div class="rm-modal-title">Imprimir notas</div>
@@ -19922,82 +19979,178 @@ function rmCliSelecionarNotas(clienteId){
     ${lista.length ? `
     <label class="rm-sel-todas"><input type="checkbox" onchange="document.querySelectorAll('.rm-sel-nota').forEach(x => x.checked = this.checked); rmCliSelContar()"> Selecionar todas</label>
     <div class="rm-sel-lista">
-      ${lista.map(x => `<label class="rm-sel-item">
-        <input type="checkbox" class="rm-sel-nota" data-tipo="${x.tipo}" data-id="${x.id}" onchange="rmCliSelContar()">
+      ${lista.map((x, k) => `<label class="rm-sel2">
+        <input type="checkbox" class="rm-sel-nota" data-k="${k}" data-tipo="${x.tipo}" data-id="${x.id}" onchange="rmCliSelContar()">
         <span class="rm-fin-tag rm-fin-tag-${x.tipo}">${x.tipo}</span>
         <b>${rmEscapeHtml(x.codigo)}</b>
-        <span class="rm-sel-desc">${rmEscapeHtml(x.desc)}${x.forma ? ' · ' + rmEscapeHtml(x.forma) : ''}</span>
-        <span class="rm-sel-data">${x.data ? new Date(x.data).toLocaleDateString('pt-BR') : '—'}</span>
-        ${x.deve > 0.004 ? `<span class="rm-prom-sit rm-prom-sit-vencida">deve ${rmFormatMoeda(x.deve)}</span>` : '<span class="rm-prom-sit rm-prom-sit-paga">paga</span>'}
-        <b>${rmFormatMoeda(x.total)}</b>
+        <span class="rm-sel2-mo" title="${rmEscapeHtml(x.moto)}">${rmEscapeHtml(x.moto) || '—'}</span>
+        <span class="rm-sel2-dt">${x.data ? new Date(x.data).toLocaleDateString('pt-BR') : '—'}</span>
+        <span class="rm-sel2-dt">${x.venc ? 'vence ' + rmDataBR(x.venc) : ''}</span>
+        ${x.deve > 0.004 ? `<span class="rm-sel2-f${x.venc && x.venc < hoje ? ' v' : ''}">falta ${rmFormatMoeda(x.deve)}</span>` : `<span class="rm-sel2-f ok">paga · ${rmFormatMoeda(x.total)}</span>`}
       </label>`).join('')}
+    </div>
+    <div class="rm-sel-lb">Como imprimir</div>
+    <div class="rm-sel-fmt">
+      <button type="button" class="rm-sel-op${rmSelFormato==='juntas'?' on':''}" onclick="rmCliSelFormato('juntas')">${rmSelFormato==='juntas'?'&#9673;':'&#9675;'} Juntas<small>Um cabeçalho só, as notas uma embaixo da outra e o total no fim</small></button>
+      <button type="button" class="rm-sel-op${rmSelFormato==='completa'?' on':''}" onclick="rmCliSelFormato('completa')">${rmSelFormato==='completa'?'&#9673;':'&#9675;'} Completa<small>Cada nota em uma folha separada; nota antiga abre o PDF original</small></button>
     </div>
     <button class="rm-primary" id="rm-sel-btn" onclick="rmCliImprimirSelecionadas('${clienteId}')" disabled>Selecione as notas</button>`
     : `<div class="rm-problema-empty" style="padding:16px;">${rmSelSoAbertas ? 'Nenhuma nota em aberto' : 'Nenhuma nota'}${rmCliRange()?' neste período':''}</div>`}`;
   document.getElementById('rm-modal-backdrop').classList.add('show');
+  rmNaPedirMarcas(clienteId);
+}
+function rmCliSelFormato(f){
+  rmSelFormato = f; try{ localStorage.setItem('radicalMotos_notasFormato', f); }catch(e){}
+  document.querySelectorAll('.rm-sel-op').forEach((b, i) => { const on = (i === 0) === (f === 'juntas'); b.classList.toggle('on', on); b.firstChild.textContent = (on ? '◉' : '○') + (i === 0 ? ' Juntas' : ' Completa'); });
 }
 
 function rmCliSelContar(){
-  const n = document.querySelectorAll('.rm-sel-nota:checked').length;
+  const sel = [...document.querySelectorAll('.rm-sel-nota:checked')];
+  const n = sel.length;
+  const falta = sel.reduce((s, el) => s + ((rmSelLista[+el.dataset.k] || {}).deve || 0), 0);
   const b = document.getElementById('rm-sel-btn');
   b.disabled = !n;
-  b.textContent = n ? `🖨 Imprimir ${n} nota${n===1?'':'s'}` : 'Selecione as notas';
+  b.textContent = n ? `🖨 Imprimir ${n} nota${n===1?'':'s'}${falta > 0.004 ? ' · falta ' + rmFormatMoeda(falta) : ''}` : 'Selecione as notas';
 }
 
-function rmCliImprimirSelecionadas(){
-  const sel = [...document.querySelectorAll('.rm-sel-nota:checked')];
-  const partes = sel.map(el => el.dataset.tipo === 'OS' ? rmCorpoOSA4(el.dataset.id) : rmCorpoVendaA4(el.dataset.id)).filter(Boolean);
-  if(!partes.length) return;
-  if(partes.length === 1){ rmImprimirA4(partes[0].titulo, partes[0].corpo); return; }
-  rmImprimirA4('Notas', partes.map(p => p.corpo).join('<div class="a4-quebra"></div>'), true);
+// ---- visual novo (extrato e notas juntas): pouco preto para gastar menos tinta ----
+const RM_EX_CSS = `<style>
+  .ex-cab{display:flex; align-items:center; gap:14px; border-bottom:2px solid #111; padding-bottom:9px;}
+  .ex-cab img{width:70px; height:70px; object-fit:contain;} .ex-emp{flex:1; font-size:9.5px; color:#444; line-height:1.45;} .ex-emp b{font-size:12.5px; color:#111;}
+  .ex-tit{text-align:right;} .ex-tit div:first-child{font-size:17px; font-weight:700; letter-spacing:.02em;} .ex-tit div+div{font-size:10.5px; color:#555; margin-top:2px;}
+  .ex-cli{margin:14px 0 11px;} .ex-cli span{font-size:9.5px; color:#666; text-transform:uppercase; letter-spacing:.06em;} .ex-cli div{font-size:18px; font-weight:700; margin-top:1px;} .ex-cli small{font-size:10.5px; color:#555;}
+  .ex-res{display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; border:1.5px solid #111; margin-bottom:16px;}
+  .ex-res div{padding:9px 11px; border-left:1px solid #bbb;} .ex-res div:first-child{border-left:0; border-right:2px solid #111;}
+  .ex-res span{display:block; font-size:9px; text-transform:uppercase; letter-spacing:.06em; color:#666;} .ex-res div:first-child span{color:#111; font-weight:700;}
+  .ex-res b{font-size:14px;} .ex-res div:first-child b{font-size:21px;} .ex-res .v b{color:#c0161c;}
+  .ex-h3{font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin:0 0 6px; border-bottom:1px solid #111; padding-bottom:4px;}
+  .ex-tab{width:100%; border-collapse:collapse; margin-bottom:14px; font-size:10.5px;}
+  .ex-tab th{font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#555; text-align:left; padding:5px 6px; border-bottom:1px solid #999; background:none;}
+  .ex-tab td{padding:5px 6px; border-bottom:1px solid #e2e2e2; vertical-align:top;} .ex-tab .r{text-align:right;}
+  .ex-tab tfoot td{border:0; border-top:1.5px solid #111; font-weight:700; padding-top:6px;}
+  .ex-mo{font-size:10px; color:#333; max-width:170px;} .ex-sv{color:#c0161c; font-weight:700;} .ex-sa{color:#555;}
+  .ex-nt{border:1.2px solid #111; margin-bottom:11px; page-break-inside:avoid; break-inside:avoid;}
+  .ex-nt .hd{display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline; padding:6px 10px; border-bottom:1px solid #111; font-size:10.5px;}
+  .ex-nt .hd b{font-size:12.5px;} .ex-nt .hd .s{margin-left:auto;}
+  .ex-nt .ex-tab{margin:0;} .ex-nt .ex-tab td, .ex-nt .ex-tab th{padding:4px 10px;} .ex-nt .ex-tab tfoot td{border-top:1px solid #111; padding:5px 10px;}
+  .ex-nt .vazio{padding:8px 10px; font-size:10px; color:#666;}
+  .ex-tg{display:grid; grid-template-columns:repeat(3,1fr); border:1.5px solid #111; margin-top:4px; page-break-inside:avoid;} .ex-tg div{padding:8px 11px; border-left:1px solid #bbb;} .ex-tg div:first-child{border-left:0;}
+  .ex-tg span{display:block; font-size:9px; text-transform:uppercase; letter-spacing:.06em; color:#666;} .ex-tg b{font-size:14px;} .ex-tg div:last-child b{font-size:19px;}
+  .ex-fim{margin-top:40px; display:flex; justify-content:space-between; align-items:flex-end; gap:20px; page-break-inside:avoid;}
+  .ex-fim .lin{width:290px; border-top:1px solid #111; text-align:center; padding-top:4px; font-size:10.5px;}
+  .ex-pix{text-align:right; font-size:10.5px; line-height:1.5;} .ex-pix b{font-size:11.5px;}
+</style>`;
+function rmExCab(titulo, sub){
+  const e = rmEmpresa();
+  const linha2 = [e.razao, e.doc && 'CNPJ ' + e.doc].filter(Boolean).join(' · ');
+  const linha3 = [e.endereco, e.cidade].filter(Boolean).join(' · ');
+  return RM_EX_CSS + `<div class="ex-cab"><img src="${e.logo || RM_LOGO_PADRAO}"><div class="ex-emp"><b>${rmH(e.nome)}</b>${linha2 ? '<br>' + rmH(linha2) : ''}${linha3 ? '<br>' + rmH(linha3) : ''}${e.whatsapp ? '<br>WhatsApp ' + rmH(e.whatsapp) : (e.telefone ? '<br>' + rmH(e.telefone) : '')}</div>
+    <div class="ex-tit"><div>${rmH(titulo)}</div>${sub.map(s => `<div>${rmH(s)}</div>`).join('')}</div></div>`;
+}
+function rmExTel(t){ const d = String(t || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, ''); return d.length === 11 ? `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}` : String(t || ''); }
+function rmExCliente(c){ return `<div class="ex-cli"><span>Cliente</span><div>${rmH(c.nome || '')}</div>${c.telefone ? `<small>${rmH(rmExTel(c.telefone))}</small>` : ''}</div>`; }
+function rmExFim(nome){
+  const e = rmEmpresa();
+  const emp = e.razao ? `${e.razao} (${String(e.nome || '').toUpperCase()})` : e.nome;
+  return `<div class="ex-fim"><div class="lin">${rmH(nome || 'Cliente')}</div>${e.pix ? `<div class="ex-pix">Pague por PIX<br><b>${rmH(e.pix)}</b><br>${rmH(emp)}</div>` : ''}</div>`;
 }
 
-function rmImprimirRelatorioCliente(clienteId){
-  const c = rmLoadClientes().find(x => x.id === clienteId); if(!c) return;
-  const { ev, notas, saldo } = rmCliEventos(c);
-  const r = rmCliRange();
-  const noPer = e => rmCliNoPeriodo(new Date(e.t).toISOString());
-  const vis = ev.filter(noPer);
-  // saldo antes do período
-  const anteriores = ev.filter(e => !noPer(e) && (!r || new Date(e.t).toISOString().slice(0,10) < r.de));
-  const saldoInicial = anteriores.length ? anteriores[anteriores.length-1].saldo : 0;
-  let comprado = 0, pago = 0;
-  vis.forEach(e => { if(e.tipo !== 'pagamento') comprado += e.valor; if(e.tipo !== 'divida') pago += e.valor; });
-  const periodoTxt = r ? `${rmDataBR(r.de)} a ${rmDataBR(r.ate > rmHojeISO() ? rmHojeISO() : r.ate)}` : 'Todo o histórico';
+// itens de cada nota (para "Juntas")
+function rmExItensNota(x, na){
+  const linha = (q, n, u, t) => `<tr><td>${rmFmtQtd(Number(q) || 0)}</td><td>${rmH(n)}</td><td class="r">${rmFmtNum(Number(u) || 0)}</td><td class="r">${rmFmtNum(Number(t) || 0)}</td></tr>`;
+  if(x.tipo === 'OS'){
+    const r = rmIdx(rmMemLista(RM_KEY)).get(x.id); if(!r) return { linhas:'', total:x.total, desc:0, extra:'' };
+    const t = rmOsTotais(r);
+    let ls = (r.pecasUsadas || []).map(i => linha(i.quantidade, i.nome, i.precoUnit, i.subtotal)).join('');
+    if(r.maoDeObra > 0) ls += linha(1, 'MÃO DE OBRA', r.maoDeObra, r.maoDeObra);
+    return { linhas: ls, total: t.total, desc: t.desc, extra: r.mecanico ? 'mecânico ' + r.mecanico : '' };
+  }
+  if(x.tipo === 'PDV'){
+    const v = rmLoadVendas().find(y => y.id === x.id); if(!v) return { linhas:'', total:x.total, desc:0, extra:'' };
+    return { linhas: (v.itens || []).map(i => linha(i.quantidade, i.nome, i.precoUnit, i.subtotal)).join(''), total: Number(v.total) || 0, desc: Number(v.desconto) || 0, extra:'' };
+  }
+  const itens = na && Array.isArray(na.itens) ? na.itens : [];
+  return { linhas: itens.map(i => linha(i.qtd, i.desc, i.vu, i.total)).join(''), total: na && na.total != null ? Number(na.total) : x.total, desc: na ? Number(na.desconto) || 0 : 0, extra:'' };
+}
+
+async function rmCliImprimirSelecionadas(clienteId){
+  const sel = [...document.querySelectorAll('.rm-sel-nota:checked')].map(el => rmSelLista[+el.dataset.k]).filter(Boolean);
+  if(!sel.length) return;
+  const c = rmLoadClientes().find(x => x.id === clienteId) || { nome: (sel[0].nota && sel[0].nota.clienteNome) || '' };
+  if(rmSelFormato === 'completa'){
+    const partes = sel.filter(x => x.tipo !== 'ANTIGA').map(x => x.tipo === 'OS' ? rmCorpoOSA4(x.id) : rmCorpoVendaA4(x.id)).filter(Boolean);
+    const pdfs = sel.filter(x => x.tipo === 'ANTIGA').map(x => x.codigo).filter(Boolean);
+    if(partes.length === 1) rmImprimirA4(partes[0].titulo, partes[0].corpo);
+    else if(partes.length) rmImprimirA4('Notas', partes.map(p => p.corpo).join('<div class="a4-quebra"></div>'), true);
+    if(pdfs.length){ rmNaFila = pdfs.slice(1); rmNaPdf(pdfs[0]); }
+    return;
+  }
+  const b = document.getElementById('rm-sel-btn'); const txt = b ? b.textContent : '';
+  const cods = sel.filter(x => x.tipo === 'ANTIGA').map(x => x.codigo);
+  if(cods.length && b){ b.disabled = true; b.textContent = 'Buscando os itens das notas antigas...'; }
+  const nas = cods.length ? await rmNaBuscarVarias(cods) : new Map();
+  if(b){ b.disabled = false; b.textContent = txt; }
   const hoje = rmHojeISO();
+  let somaTot = 0, somaFalta = 0;
+  const blocos = sel.map(x => {
+    const it = rmExItensNota(x, nas.get(x.codigo));
+    const n = x.nota;
+    const falta = x.deve || 0;
+    const tot = Math.max(Number(it.total) || 0, falta);
+    somaTot += tot; somaFalta += falta;
+    let venc = '';
+    if(n){
+      const ab = n.parcelas.filter(p => rmParcRestante(p) > 0.004).sort((a,b) => String(a.vencimento).localeCompare(String(b.vencimento)));
+      const p = ab[0];
+      if(p) venc = (n.parcelas.length > 1 || (p.rotulo && p.rotulo !== '1/1') ? 'Parcela ' + rmParcRotulo(p, n) + ' · ' : '') + 'venc. ' + rmDataBR(p.vencimento) + ' · ' + (p.vencimento < hoje ? '<span class="ex-sv">Vencida</span>' : '<span class="ex-sa">A vencer</span>');
+      else venc = 'Paga';
+    } else venc = 'Paga';
+    const moto = [x.moto, it.extra].filter(Boolean).join(' · ');
+    return `<div class="ex-nt"><div class="hd"><b>${rmH(x.codigo)}</b><span>Compra ${x.data ? new Date(x.data).toLocaleDateString('pt-BR') : '—'}</span>${moto ? `<span>${rmH(moto)}</span>` : ''}<span class="s">${venc}</span></div>
+      ${it.linhas ? `<table class="ex-tab"><thead><tr><th style="width:44px">Qtd</th><th>Item</th><th class="r">Unit.</th><th class="r">Total</th></tr></thead><tbody>${it.linhas}${it.desc > 0 ? `<tr><td></td><td>Desconto</td><td></td><td class="r">- ${rmFmtNum(it.desc)}</td></tr>` : ''}</tbody>
+        <tfoot><tr><td colspan="3">Total da nota ${rmFmtNum(tot)}</td><td class="r">${falta > 0.004 ? 'Falta ' + rmFmtNum(falta) : 'Paga'}</td></tr></tfoot></table>`
+      : `<div class="vazio">${x.tipo === 'ANTIGA' ? 'Os itens desta nota estão só no PDF do sistema antigo.' : 'Sem itens.'} Total da nota ${rmFmtNum(tot)} · ${falta > 0.004 ? 'Falta ' + rmFmtNum(falta) : 'Paga'}</div>`}</div>`;
+  }).join('');
+  const corpo = rmExCab('NOTAS DO CLIENTE', [new Date().toLocaleDateString('pt-BR')]) + rmExCliente(c)
+    + `<div class="ex-h3">${sel.length} nota${sel.length === 1 ? '' : 's'}</div>` + blocos
+    + `<div class="ex-tg"><div><span>Total das notas</span><b>R$ ${rmFmtNum(somaTot)}</b></div><div><span>Já pago</span><b>R$ ${rmFmtNum(Math.max(0, somaTot - somaFalta))}</b></div><div><span>Falta pagar</span><b>R$ ${rmFmtNum(somaFalta)}</b></div></div>`
+    + rmExFim(c.nome);
+  rmImprimirA4('Notas ' + (c.nome || ''), corpo);
+}
+
+async function rmImprimirRelatorioCliente(clienteId){
+  const c = rmLoadClientes().find(x => x.id === clienteId); if(!c) return;
+  const r = rmCliRange();
+  const hoje = rmHojeISO();
+  const notas = rmCliPromsDoCliente(c).filter(n => !r || rmCliNoPeriodo(n.criadoEm));
   const abertas = [];
   notas.forEach(n => n.parcelas.forEach(p => { if(rmParcRestante(p) > 0.004) abertas.push({ n, p }); }));
-  abertas.sort((a,b) => a.p.vencimento.localeCompare(b.p.vencimento));
-  const vencido = abertas.filter(x => x.p.vencimento < hoje).reduce((s,x) => s + rmParcRestante(x.p), 0);
-  const dt = t => new Date(t).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }).replace(',', '');
-
-  const corpo = rmA4Cabecalho('Extrato do Cliente', '', new Date().toLocaleDateString('pt-BR'))
-    + rmA4Secao('Dados do Cliente:', rmH(c.nome || ''))
-    + rmA4Secao('Resumo', rmA4Duas(
-        ['Período: ' + periodoTxt, 'Comprado no período: R$ ' + rmFmtNum(comprado), 'Pago no período: R$ ' + rmFmtNum(pago)],
-        [`<b>Saldo devedor hoje: R$ ${rmFmtNum(saldo)}</b>`, 'Parcelas em aberto: ' + abertas.length, 'Valor vencido: R$ ' + rmFmtNum(vencido)]))
-    + rmA4Secao('Movimentações', `
-      <table class="a4-tab">
-        <thead><tr><th style="width:95px">Data</th><th>Descrição</th><th class="r" style="width:80px">Compra (R$)</th><th class="r" style="width:80px">Pago (R$)</th><th class="r" style="width:85px">Saldo (R$)</th></tr></thead>
-        <tbody>
-          ${r ? `<tr><td></td><td><i>Saldo anterior ao período</i></td><td></td><td></td><td class="r">${rmFmtNum(saldoInicial)}</td></tr>` : ''}
-          ${vis.map(e => `<tr><td>${dt(e.t)}</td><td>${rmH(e.desc)}</td>
-            <td class="r">${e.tipo !== 'pagamento' ? rmFmtNum(e.valor) : ''}</td>
-            <td class="r">${e.tipo !== 'divida' ? rmFmtNum(e.valor) : ''}</td>
-            <td class="r">${rmFmtNum(e.saldo)}</td></tr>`).join('') || '<tr><td colspan="5" class="c" style="color:#777">Nenhuma movimentação no período</td></tr>'}
-        </tbody>
-        <tfoot>
-          <tr><td colspan="2" class="r"><b>Totais do período</b></td><td class="r"><b>${rmFmtNum(comprado)}</b></td><td class="r"><b>${rmFmtNum(pago)}</b></td><td></td></tr>
-          <tr class="a4-forte"><td colspan="4" class="r"><b>Saldo devedor hoje (R$)</b></td><td class="r"><b>${rmFmtNum(saldo)}</b></td></tr>
-        </tfoot>
-      </table>
-      <div class="a4-nota">Compras pagas na hora aparecem em "Compra" e em "Pago" e não alteram o saldo.</div>`)
-    + (abertas.length ? rmA4Secao('Parcelas em aberto', `
-      <table class="a4-tab">
-        <thead><tr><th>Venda / Parcela</th><th>Vencimento</th><th class="r">Valor (R$)</th><th class="r">Pago (R$)</th><th class="r">Falta (R$)</th><th>Situação</th></tr></thead>
-        <tbody>${abertas.map(({n,p}) => `<tr><td>${rmH(n.refCodigo)}-${rmParcRotulo(p, n)}</td><td>${rmDataBR(p.vencimento)}</td><td class="r">${rmFmtNum(p.valor)}</td><td class="r">${rmParcPago(p) > 0 ? rmFmtNum(rmParcPago(p)) : '—'}</td><td class="r"><b>${rmFmtNum(rmParcRestante(p))}</b></td><td>${p.vencimento < hoje ? '<b>Vencida</b>' : 'A vencer'}</td></tr>`).join('')}</tbody>
-      </table>`) : '')
-    + rmA4AssinaturaFinal(c.nome);
+  // observação das notas antigas que não vieram na importação
+  const semObs = [...new Set(abertas.filter(({n}) => n.origem === 'Antigo' && !rmCliMotoTxt('Antigo', n.refId, n)).map(({n}) => rmNaCod(n)).filter(Boolean))];
+  if(semObs.length) await rmNaBuscarVarias(semObs);
+  abertas.sort((a,b) => String(a.n.criadoEm).localeCompare(String(b.n.criadoEm)) || String(a.p.vencimento).localeCompare(String(b.p.vencimento)));
+  const falta = x => rmParcRestante(x.p);
+  const total = abertas.reduce((s,x) => s + falta(x), 0);
+  const vencido = abertas.filter(x => x.p.vencimento < hoje).reduce((s,x) => s + falta(x), 0);
+  let sV = 0, sP = 0;
+  const linhas = abertas.map(({n, p}) => {
+    const pago = rmParcPago(p); sV += Number(p.valor) || 0; sP += pago;
+    const cod = (n.origem === 'Antigo' ? (rmNaCod(n) || n.refCodigo) : n.refCodigo) || '';
+    const rot = rmParcRotulo(p, n);
+    return `<tr><td>${n.criadoEm ? new Date(String(n.criadoEm).length <= 10 ? n.criadoEm + 'T12:00:00' : n.criadoEm).toLocaleDateString('pt-BR') : '—'}</td><td><b>${rmH(cod)}${n.parcelas.length > 1 || (rot && rot !== '1/1') ? '-' + rmH(rot) : ''}</b></td>
+      <td class="ex-mo">${rmH(rmCliMotoTxt(n.origem, n.refId, n)) || '—'}</td><td>${rmDataBR(p.vencimento)}</td>
+      <td class="r">${rmFmtNum(p.valor)}</td><td class="r">${pago > 0 ? rmFmtNum(pago) : '—'}</td><td class="r"><b>${rmFmtNum(rmParcRestante(p))}</b></td>
+      <td>${p.vencimento < hoje ? '<span class="ex-sv">Vencida</span>' : '<span class="ex-sa">A vencer</span>'}</td></tr>`;
+  }).join('');
+  const sub = [new Date().toLocaleDateString('pt-BR')];
+  if(r) sub.push('Compras de ' + rmDataBR(r.de) + ' a ' + rmDataBR(r.ate > hoje ? hoje : r.ate));
+  const corpo = rmExCab('EXTRATO DO CLIENTE', sub) + rmExCliente(c)
+    + `<div class="ex-res"><div><span>Total em aberto</span><b>R$ ${rmFmtNum(total)}</b></div><div class="v"><span>Vencido</span><b>R$ ${rmFmtNum(vencido)}</b></div><div><span>A vencer</span><b>R$ ${rmFmtNum(total - vencido)}</b></div><div><span>Notas em aberto</span><b>${abertas.length}</b></div></div>`
+    + `<div class="ex-h3">Notas em aberto</div>`
+    + `<table class="ex-tab"><thead><tr><th>Compra</th><th>Nota</th><th>Moto / obs.</th><th>Vencimento</th><th class="r">Valor</th><th class="r">Pago</th><th class="r">Falta</th><th>Situação</th></tr></thead>
+       <tbody>${linhas || '<tr><td colspan="8" style="color:#777; text-align:center; padding:14px">Nenhuma nota em aberto</td></tr>'}</tbody>
+       ${abertas.length ? `<tfoot><tr><td colspan="4">Total</td><td class="r">${rmFmtNum(sV)}</td><td class="r">${rmFmtNum(sP)}</td><td class="r">${rmFmtNum(total)}</td><td></td></tr></tfoot>` : ''}</table>`
+    + rmExFim(c.nome);
   rmImprimirA4('Extrato ' + (c.nome || ''), corpo);
 }
 
@@ -20263,7 +20416,7 @@ function rmClienteReceberParcela(clienteId, notaId, n){
 }
 // ===== Notas do sistema antigo: PDF original + lista de itens (só para ver; não cadastra produto, não mexe nas notas) =====
 // Ficam na tabela notas_antigas (um registro por nota, pelo número FG...) e o PDF no armazenamento "notas-antigas".
-let rmNaCodigos = null, rmNaCarregando = null;
+let rmNaCodigos = null, rmNaCarregando = null, rmNaFila = [];
 function rmNaCod(n){
   if(!n) return '';
   for(const v of [n.refCodigo, n.antigo && n.antigo.nota]){ const t = String(v || '').toUpperCase().trim(); const m = t.match(/FG\d+/); if(m) return m[0]; if(/^\d+$/.test(t)) return 'FG' + t; }
@@ -20336,7 +20489,7 @@ async function rmNaPdf(cod){
   const nome = (r.arquivo ? String(r.arquivo).split('/').pop() : cod + '.pdf');
   const ov = document.createElement('div'); ov.id = 'rm-na-pv'; ov.className = 'na-ov';
   ov.innerHTML = `<div class="na-pv"><div class="na-pv-bar"><b>&#128196; ${rmEscapeHtml(nome)}</b>
-      <button class="wpp" onclick="rmNaPdfWpp('${rmJs(cod)}')">&#128242; WhatsApp</button><button onclick="rmNaPdfBaixar()">&#11015; Baixar</button><button onclick="rmNaPdfImprimir()">&#128424; Imprimir</button><button onclick="rmNaPdfAba()">&#8599; Nova aba</button><button onclick="rmNaFechar('rm-na-pv')">Fechar</button></div>
+      <button class="wpp" onclick="rmNaPdfWpp('${rmJs(cod)}')">&#128242; WhatsApp</button><button onclick="rmNaPdfBaixar()">&#11015; Baixar</button><button onclick="rmNaPdfImprimir()">&#128424; Imprimir</button><button onclick="rmNaPdfAba()">&#8599; Nova aba</button>${rmNaFila.length ? `<button class="wpp" onclick="rmNaPdf(rmNaFila.shift())">Próxima nota (${rmNaFila.length})</button>` : ''}<button onclick="rmNaFila=[]; rmNaFechar('rm-na-pv')">Fechar</button></div>
     <div class="na-pv-doc" id="rm-na-pv-doc"><div class="na-dim" style="color:#ddd; padding:30px">Abrindo o PDF...</div></div></div>`;
   ov.onclick = e => { if(e.target === ov) rmNaFechar('rm-na-pv'); };
   document.body.appendChild(ov);
