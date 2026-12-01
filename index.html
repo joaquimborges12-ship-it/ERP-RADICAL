@@ -1493,7 +1493,7 @@
   .rm-org-ok{opacity:0.65;}
   .rm-org-num{font-weight:800; font-size:15px; cursor:pointer; text-decoration:underline dotted; min-width:92px;}
   .rm-org-info{flex:1; min-width:0; color:var(--rm-text-dim);}
-  .rm-fmt-escolha{position:fixed; inset:0; background:rgba(0,0,0,0.35); z-index:9999; display:flex; align-items:center; justify-content:center;}
+  .rm-fmt-escolha{position:fixed; inset:0; background:rgba(0,0,0,0.35); z-index:30000; display:flex; align-items:center; justify-content:center;}
   .rm-fmt-card{background:var(--rm-panel); padding:18px; width:280px; display:flex; flex-direction:column; gap:8px; box-shadow:0 10px 40px rgba(0,0,0,0.25);}
   .rm-fmt-tit{font-weight:700; margin-bottom:4px;}
   .rm-fmt-card button{padding:12px; font-size:15px; border:1px solid var(--rm-border); background:var(--rm-panel); color:var(--rm-text); cursor:pointer; text-align:left; border-radius:0; font-family:inherit;}
@@ -2904,6 +2904,15 @@
   .rm-sel-item input{width:16px; height:16px;}
   .rm-sel-desc{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--rm-text-dim);}
   .rm-sel-data{color:var(--rm-text-dim); white-space:nowrap;}
+  .rm-ver-ov{position:fixed; inset:0; z-index:20000; background:rgba(0,0,0,.74); display:flex; flex-direction:column; align-items:center; padding:16px 12px 0;}
+  .rm-ver-top{width:min(860px,100%); display:flex; align-items:center; justify-content:space-between; color:#fff; font-size:17px; margin-bottom:10px;}
+  .rm-ver-x{background:none; border:0; color:#fff; font-size:28px; line-height:1; cursor:pointer; padding:0 4px;}
+  .rm-ver-folha{width:min(860px,100%); flex:1; min-height:0; overflow:auto; background:#fff; box-shadow:0 10px 40px #000;}
+  .rm-ver-folha iframe{width:100%; min-width:760px; border:0; display:block; height:1100px;}
+  .rm-ver-pe{width:min(860px,100%); display:flex; gap:10px; justify-content:flex-end; padding:12px 0 16px;}
+  .rm-ver-pe button{padding:12px 24px; font-size:14px; font-weight:700; cursor:pointer;}
+  .rm-ver-fechar{background:#2b2e34; color:#fff; border:1px solid #444;}
+  .rm-ver-imp{background:var(--rm-accent, #d9413a); color:#fff; border:0; padding:12px 30px !important; font-size:15px !important;}
   .rm-sel2{display:grid; grid-template-columns:18px 62px 84px minmax(0,1fr) 84px 108px 128px; gap:8px; align-items:center; padding:9px 10px; border:1px solid var(--rm-border); cursor:pointer; font-size:12.5px; background:var(--rm-panel);}
   .rm-sel2:hover{background:var(--rm-panel-2);}
   .rm-sel2 input{width:16px; height:16px; margin:0;}
@@ -3323,7 +3332,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 30/11 às 23:37</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 30/11 às 23:45</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -8816,7 +8825,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202611302337; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202611302345; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -15829,7 +15838,7 @@ function rmImprimirA4(titulo, corpo, varias){
   document.body.appendChild(box);
 }
 
-function rmImprimirDoc(titulo, corpo, varias, fmt){
+function rmImprimirDoc(titulo, corpo, varias, fmt, soHtml){
   const cupom = fmt === 'cupom';
   const e = rmEmpresa();
   const agora = new Date().toLocaleString('pt-BR').replace(',', '');
@@ -15900,6 +15909,7 @@ function rmImprimirDoc(titulo, corpo, varias, fmt){
     ` : ''}
   </style></head><body>${corpo}${e.rodape ? `<div class="a4-rodmsg">${rmH(e.rodape)}</div>` : ''}
     <div class="a4-rod"><span></span><span>${varias ? '' : '1/1'}</span><span>Impresso em ${agora}</span></div></body></html>`;
+  if(soHtml) return html;
   // trava: o mesmo documento não manda imprimir duas vezes seguidas (clique duplo, aviso repetido…)
   const chave = titulo + '|' + fmt, agoraMs = Date.now();
   if(rmImpUltima.chave === chave && agoraMs - rmImpUltima.em < 4000) return;
@@ -15921,6 +15931,32 @@ function rmImprimirDoc(titulo, corpo, varias, fmt){
     .then(() => setTimeout(imprimir, 150));
 }
 let rmImpUltima = { chave: '', em: 0 };
+
+// ---- ver o documento na tela do sistema antes de imprimir (Relatório e Notas do cliente) ----
+let rmVerDoc = null;
+function rmVerNaTela(titulo, corpo, varias, depois){
+  rmVerFechar(true);
+  rmVerDoc = { titulo, corpo, varias, depois: depois || null };
+  const html = rmImprimirDoc(titulo, corpo, varias, 'a4', true)
+    .replace('</head>', '<style>html{background:#fff;} body{padding:30px 36px 46px;} .a4-rod{position:static; margin-top:24px;}</style></head>');
+  const ov = document.createElement('div'); ov.id = 'rm-ver-ov'; ov.className = 'rm-ver-ov';
+  ov.innerHTML = `<div class="rm-ver-top"><b>${rmEscapeHtml(titulo)}</b><button class="rm-ver-x" onclick="rmVerFechar()" aria-label="Fechar">&times;</button></div>
+    <div class="rm-ver-folha"><iframe id="rm-ver-frame" title="${rmEscapeHtml(titulo)}"></iframe></div>
+    <div class="rm-ver-pe"><button class="rm-ver-fechar" onclick="rmVerFechar()">Fechar</button><button class="rm-ver-imp" onclick="rmVerImprimir()">&#128424; Imprimir</button></div>`;
+  ov.onclick = e => { if(e.target === ov) rmVerFechar(); };
+  document.body.appendChild(ov);
+  const f = document.getElementById('rm-ver-frame');
+  const d = f.contentWindow.document; d.open(); d.write(html); d.close();
+  const ajusta = () => { try{ f.style.height = Math.max(400, d.documentElement.scrollHeight) + 'px'; }catch(e){} };
+  ajusta(); [...d.images].forEach(i => i.addEventListener('load', ajusta)); setTimeout(ajusta, 300);
+}
+function rmVerImprimir(){ if(!rmVerDoc) return; rmImpUltima = { chave:'', em:0 }; rmImprimirA4(rmVerDoc.titulo, rmVerDoc.corpo, rmVerDoc.varias); setTimeout(() => { try{ window.focus(); }catch(e){} }, 800); }
+function rmVerFechar(semDepois){
+  const o = document.getElementById('rm-ver-ov'); if(o) o.remove();
+  const d = rmVerDoc && rmVerDoc.depois; rmVerDoc = null;
+  if(d && !semDepois) d();
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && document.getElementById('rm-ver-ov') && !document.getElementById('rm-fmt-escolha')){ e.stopPropagation(); rmVerFechar(); } }, true);
 
 function rmImprimirTesteA4(){
   rmImprimirA4('Teste', rmA4Cabecalho('Página de teste', '', new Date().toLocaleDateString('pt-BR')) + rmA4Secao('Teste', 'Se esta página saiu em A4 com o cabeçalho certo, a impressora está configurada.'));
@@ -19871,8 +19907,8 @@ function rmCliPeriodoHtml(clienteId){
     ${p.tipo==='custom' ? `
       <label>de <input type="date" value="${p.de}" onchange="rmCliPeriodo.de=this.value; rmAbrirModalCliente('${clienteId}')"></label>
       <label>até <input type="date" value="${p.ate}" onchange="rmCliPeriodo.ate=this.value; rmAbrirModalCliente('${clienteId}')"></label>` : ''}
-    <button class="rm-pe2-btn" style="margin-left:auto;" onclick="rmCliSelecionarNotas('${clienteId}')">&#128424; Imprimir notas</button>
-    <button class="rm-pe2-btn" onclick="rmImprimirRelatorioCliente('${clienteId}')">&#128424; Imprimir relatório</button>
+    <button class="rm-pe2-btn" style="margin-left:auto;" onclick="rmCliSelecionarNotas('${clienteId}')">&#128196; Notas</button>
+    <button class="rm-pe2-btn" onclick="rmImprimirRelatorioCliente('${clienteId}')">&#128202; Relatório</button>
   </div>`;
 }
 
@@ -19968,7 +20004,7 @@ function rmCliSelecionarNotas(clienteId){
   modal.classList.add('rm-modal-large');
   modal.innerHTML = `
     <div class="rm-modal-header">
-      <div><div class="rm-modal-title">Imprimir notas</div>
+      <div><div class="rm-modal-title">Notas</div>
       <div class="rm-modal-sub">${rmEscapeHtml(c.nome||'')} · ${lista.length} nota${lista.length===1?'':'s'}${rmCliRange()?' no período':''}</div></div>
       <button class="rm-modal-close" onclick="rmCloseModal()">&times;</button>
     </div>
@@ -20010,7 +20046,7 @@ function rmCliSelContar(){
   const falta = sel.reduce((s, el) => s + ((rmSelLista[+el.dataset.k] || {}).deve || 0), 0);
   const b = document.getElementById('rm-sel-btn');
   b.disabled = !n;
-  b.textContent = n ? `🖨 Imprimir ${n} nota${n===1?'':'s'}${falta > 0.004 ? ' · falta ' + rmFormatMoeda(falta) : ''}` : 'Selecione as notas';
+  b.textContent = n ? `Ver ${n} nota${n===1?'':'s'}${falta > 0.004 ? ' · falta ' + rmFormatMoeda(falta) : ''}` : 'Selecione as notas';
 }
 
 // ---- visual novo (extrato e notas juntas): pouco preto para gastar menos tinta ----
@@ -20080,9 +20116,10 @@ async function rmCliImprimirSelecionadas(clienteId){
   if(rmSelFormato === 'completa'){
     const partes = sel.filter(x => x.tipo !== 'ANTIGA').map(x => x.tipo === 'OS' ? rmCorpoOSA4(x.id) : rmCorpoVendaA4(x.id)).filter(Boolean);
     const pdfs = sel.filter(x => x.tipo === 'ANTIGA').map(x => x.codigo).filter(Boolean);
-    if(partes.length === 1) rmImprimirA4(partes[0].titulo, partes[0].corpo);
-    else if(partes.length) rmImprimirA4('Notas', partes.map(p => p.corpo).join('<div class="a4-quebra"></div>'), true);
-    if(pdfs.length){ rmNaFila = pdfs.slice(1); rmNaPdf(pdfs[0]); }
+    const abrePdfs = pdfs.length ? () => { rmNaFila = pdfs.slice(1); rmNaPdf(pdfs[0]); } : null;
+    if(partes.length === 1) rmVerNaTela('Notas · ' + (c.nome || ''), partes[0].corpo, false, abrePdfs);
+    else if(partes.length) rmVerNaTela('Notas · ' + (c.nome || ''), partes.map(p => p.corpo).join('<div class="a4-quebra"></div>'), true, abrePdfs);
+    else if(abrePdfs) abrePdfs();
     return;
   }
   const b = document.getElementById('rm-sel-btn'); const txt = b ? b.textContent : '';
@@ -20115,7 +20152,7 @@ async function rmCliImprimirSelecionadas(clienteId){
     + `<div class="ex-h3">${sel.length} nota${sel.length === 1 ? '' : 's'}</div>` + blocos
     + `<div class="ex-tg"><div><span>Total das notas</span><b>R$ ${rmFmtNum(somaTot)}</b></div><div><span>Já pago</span><b>R$ ${rmFmtNum(Math.max(0, somaTot - somaFalta))}</b></div><div><span>Falta pagar</span><b>R$ ${rmFmtNum(somaFalta)}</b></div></div>`
     + rmExFim(c.nome);
-  rmImprimirA4('Notas ' + (c.nome || ''), corpo);
+  rmVerNaTela('Notas · ' + (c.nome || ''), corpo);
 }
 
 async function rmImprimirRelatorioCliente(clienteId){
@@ -20151,7 +20188,7 @@ async function rmImprimirRelatorioCliente(clienteId){
        <tbody>${linhas || '<tr><td colspan="8" style="color:#777; text-align:center; padding:14px">Nenhuma nota em aberto</td></tr>'}</tbody>
        ${abertas.length ? `<tfoot><tr><td colspan="4">Total</td><td class="r">${rmFmtNum(sV)}</td><td class="r">${rmFmtNum(sP)}</td><td class="r">${rmFmtNum(total)}</td><td></td></tr></tfoot>` : ''}</table>`
     + rmExFim(c.nome);
-  rmImprimirA4('Extrato ' + (c.nome || ''), corpo);
+  rmVerNaTela('Relatório · ' + (c.nome || ''), corpo);
 }
 
 // linha do tempo financeira do cliente: compras, dívidas (promissórias) e pagamentos com saldo após cada um
