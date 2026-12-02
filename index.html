@@ -3332,7 +3332,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 30/11 às 23:45</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 01/12 às 21:23</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -4185,7 +4185,7 @@ function rmCarregarLib(nome){
         <div id="rm-cob-corpo" style="padding-bottom:80px"></div>
       </div>
       <div id="rm-view-fin-prom" class="rm-view">
-        <h1 class="rm-title" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">Vendas a prazo <span style="display:flex; gap:6px; flex-wrap:wrap;"><button class="rm-pe2-btn rm-so-admin-fin" onclick="rmConferirRecebimentos()" title="Compara o livro-caixa com as notas e restaura algum recebimento que tenha sumido">&#128737; Conferir recebimentos</button><button class="rm-pe2-btn rm-so-admin-fin" onclick="rmImpAbrir()" title="Trazer as notas a receber do sistema antigo">&#128229; Importar do sistema antigo</button><button class="rm-pe2-btn rm-so-admin-fin" onclick="rmValBaixoAbrir()" title="Notas com valor menor que R$ 5 (o sistema antigo mostrava 1.400 como 1,4)">&#128290; Corrigir valores baixos</button></span></h1>
+        <h1 class="rm-title" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">Vendas a prazo <span style="display:flex; gap:6px; flex-wrap:wrap;"></span></h1>
         <div class="rm-toolbar">
           <input class="rm-search" id="rm-fin-prom-busca" placeholder="Buscar por cliente ou código da venda..." oninput="rmRenderFinProm()">
           <select class="rm-date-select" id="rm-fin-prom-status" onchange="rmRenderFinProm()">
@@ -8825,7 +8825,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202611302345; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202612012123; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -11610,26 +11610,10 @@ window.addEventListener('resize', () => { if(rmUsuario && rmEhCelular()) rmMobIn
 // ===================== IMPORTAR NOTAS A PRAZO DO SISTEMA ANTIGO =====================
 // Lê o relatório "Contas a Receber" exportado do sistema antigo (.xls que na verdade é uma tabela HTML; também aceita .xlsx/.csv).
 // Cada linha é uma parcela EM ABERTO. Agrupa pelo número do Fato (venda) → uma nota a prazo por venda.
-let rmImpDados = null;
 // (nome próprio: antes tinha o mesmo nome da função da importação de produtos e uma passava por cima da outra)
 function rmPrazoNorm(t){ return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
 function rmImpData(t){ const m = /(\d{1,2})\/(\d{1,2})\/(\d{2,4})/.exec(String(t || '')); if(!m) return null; const y = m[3].length === 2 ? '20' + m[3] : m[3]; return y + '-' + m[2].padStart(2,'0') + '-' + m[1].padStart(2,'0'); }
 function rmImpNum(t){ return rmParseMoeda(String(t || '').replace(/[^\d,.-]/g, '')) || 0; }
-function rmImpAbrir(){
-  rmImpDados = null;
-  const modal = document.getElementById('rm-modal');
-  modal.classList.remove('rm-modal-os'); modal.classList.add('rm-modal-large');
-  modal.innerHTML = `
-    <div class="rm-modal-header"><div><div class="rm-modal-title">&#128229; Importar notas do sistema antigo</div>
-      <div class="rm-modal-sub">Relatório "Contas a Receber" (pode escolher vários arquivos de uma vez, um por ano)</div></div>
-      <button class="rm-modal-close" onclick="rmCloseModal()">&times;</button></div>
-    <div style="grid-column:1/-1;">
-      <label class="rm-imp-drop"><input type="file" multiple accept=".xls,.xlsx,.csv,.html,.htm" onchange="rmImpLer(this.files)">
-        <b>Clique para escolher os arquivos</b><span>Exportados do sistema antigo · .xls / .xlsx / .csv</span></label>
-      <div id="rm-imp-prev"></div>
-    </div>`;
-  document.getElementById('rm-modal-backdrop').classList.add('show');
-}
 async function rmImpLerArquivo(f){
   try{ const cab = new Uint8Array(await f.slice(0, 2).arrayBuffer()); if(cab[0] === 0x50 && cab[1] === 0x4B) await rmCarregarLib('xlsx'); }catch(e){}
   return new Promise(res => {
@@ -11683,166 +11667,6 @@ async function rmImpParse(files){
   return { arquivos, linhas };
 }
 
-async function rmImpLer(files){
-  const box = document.getElementById('rm-imp-prev');
-  box.innerHTML = '<div class="rm-problema-empty" style="padding:16px;">Lendo arquivos...</div>';
-  const { arquivos, linhas } = await rmImpParse(files);
-  // agrupa por venda (Fato); sem número → cliente + data da compra
-  const grupos = new Map();
-  linhas.forEach(L => {
-    const k = L.fato || L.nota || ('SEMNUM-' + rmPrazoNorm(L.cliente) + '-' + L.compra);
-    if(!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(L);
-  });
-  // clientes: procura por telefone e depois por nome
-  const clis = rmLoadClientes();
-  const porTel = new Map(), porNome = new Map();
-  clis.forEach(c => { const t = (c.telefone || '').replace(/\D/g, '').slice(-8); if(t.length === 8) porTel.set(t, c); porNome.set(rmPrazoNorm(c.nome), c); });
-  const novosCli = new Map();
-  const existentes = new Set(rmLoadProms().map(n => n.refId));
-  const notas = []; let jaImportadas = 0;
-  grupos.forEach((ls, k) => {
-    const refId = 'antigo-' + k;
-    if(existentes.has(refId)){ jaImportadas++; return; }
-    const L0 = ls[0];
-    const tel = (ls.find(x => x.telefone) || {}).telefone || '';
-    const t8 = tel.replace(/\D/g, '').slice(-8);
-    let cli = (t8.length === 8 && porTel.get(t8)) || porNome.get(rmPrazoNorm(L0.cliente)) || novosCli.get(rmPrazoNorm(L0.cliente));
-    if(!cli){
-      cli = { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), nome: L0.cliente, telefone: tel, cidade: (ls.find(x => x.cidade) || {}).cidade || '', situacao: 'positivo', criadoEm: new Date().toISOString(), observacao: 'Importado do sistema antigo', __novo: true };
-      novosCli.set(rmPrazoNorm(L0.cliente), cli);
-      if(t8.length === 8) porTel.set(t8, cli);
-    }
-    ls.sort((a, b) => a.venc.localeCompare(b.venc));
-    const total = ls.reduce((s, x) => s + x.valor, 0);
-    notas.push({ id: 'np' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), origem: 'Antigo', refId, refCodigo: L0.fato || L0.nota || 'S/N',
-      clienteId: cli.id, clienteNome: cli.nome, total: Math.round(total * 100) / 100, criadoEm: L0.compra + 'T12:00:00',
-      observacao: ['Importada do sistema antigo', L0.categoria, L0.vendedor ? 'vendedor ' + L0.vendedor : ''].filter(Boolean).join(' · '),
-      antigo: { vendedor: L0.vendedor, categoria: L0.categoria, nota: L0.nota, compra: L0.compra },
-      parcelas: ls.map((x, i) => ({ n: i + 1, rotulo: x.parcela || '', valor: x.valor, vencimento: x.venc, pagamentos: [], pagoEm: null, valorPago: 0, formaPagamento: null, obsAntiga: x.obs || '' })) });
-  });
-  rmImpDados = { notas, novosCli: [...novosCli.values()], arquivos };
-  const hoje = rmHojeISO();
-  const totalGeral = notas.reduce((s, n) => s + n.total, 0);
-  const vencido = notas.reduce((s, n) => s + n.parcelas.filter(p => p.vencimento < hoje).reduce((a, p) => a + p.valor, 0), 0);
-  const parcelas = notas.reduce((s, n) => s + n.parcelas.length, 0);
-  const algumErro = arquivos.some(a => a.erro || (a.totalArq != null && Math.abs(a.totalArq - a.soma) > 0.01 && !a.dup));
-  box.innerHTML = `
-    <div class="rm-imp-sec">Conferência por arquivo</div>
-    <table class="rm-imp-tab"><thead><tr><th>Arquivo</th><th class="r">Parcelas</th><th class="r">Soma lida</th><th class="r">Total do relatório</th><th></th></tr></thead><tbody>
-      ${arquivos.map(a => { const bate = a.totalArq == null || Math.abs(a.totalArq - a.soma) < 0.011; return `<tr><td>${rmEscapeHtml(a.nome)}${a.dup ? ` <small>(${a.dup} repetida(s) ignorada(s))</small>` : ''}</td><td class="r">${a.lidas}</td><td class="r">${rmFormatMoeda(a.soma)}</td><td class="r">${a.totalArq == null ? '—' : rmFormatMoeda(a.totalArq)}</td>
-        <td>${a.erro ? `<span class="rm-inv-neg">${rmEscapeHtml(a.erro)}</span>` : bate ? '<span style="color:#2e8b57; font-weight:700;">✔ bate</span>' : (a.dup ? '<span style="color:#c9961a; font-weight:700;">repetidas ignoradas</span>' : '<span class="rm-inv-neg">✘ não bate</span>')}</td></tr>`; }).join('')}
-    </tbody></table>
-    <div class="vg-kpis" style="margin-top:12px;">
-      ${rmInvKpi('🧾', '#2f6fb5', 'Notas a importar', notas.length, parcelas + ' parcela(s) em aberto')}
-      ${rmInvKpi('💰', '#2e8b57', 'Total a receber', rmFormatMoeda(totalGeral), 'vencido: ' + rmFormatMoeda(vencido))}
-      ${rmInvKpi('👥', '#6a4fc4', 'Clientes', new Set(notas.map(n => n.clienteId)).size, rmImpDados.novosCli.length + ' novo(s) serão cadastrados')}
-      ${rmInvKpi('⏭️', '#8a8f98', 'Já importadas antes', jaImportadas, 'serão ignoradas')}
-    </div>
-    ${notas.length ? `<div class="rm-imp-sec">Prévia (${Math.min(40, notas.length)} de ${notas.length})</div>
-    <table class="rm-imp-tab"><thead><tr><th>Nº</th><th>Cliente</th><th>Compra</th><th>Parcelas</th><th class="r">Em aberto</th></tr></thead><tbody>
-      ${notas.slice(0, 40).map(n => `<tr><td>${rmEscapeHtml(n.refCodigo)}</td><td>${rmEscapeHtml(n.clienteNome)}</td><td>${rmDataBR(n.antigo.compra)}</td><td>${n.parcelas.map(p => rmEscapeHtml(p.rotulo || p.n) + ' · ' + rmDataBR(p.vencimento)).join('<br>')}</td><td class="r">${rmFormatMoeda(n.total)}</td></tr>`).join('')}
-    </tbody></table>
-    ${algumErro ? '<div class="rm-pe2-aviso" style="margin-top:12px;">Algum arquivo não bateu com o total do relatório. Confira antes de importar.</div>' : ''}
-    <div class="rm-imp-acoes"><span id="rm-imp-prog"></span><button class="rm-primary" style="width:auto; margin:0; padding:12px 26px;" onclick="rmImpConfirmar()">Importar ${notas.length} nota(s)</button></div>`
-    : '<div class="rm-problema-empty" style="padding:16px;">Nenhuma nota nova para importar.</div>'}`;
-}
-// ===== Corrigir valores baixos (o sistema antigo gravava 1.400 como 1,4) =====
-// Lista as parcelas abaixo de R$ 5, sugere ×1000 e só muda o que você confirmar. Cada mudança fica no Registro.
-const RM_VALBAIXO_LIM = 5;
-function rmValBaixoItens(){
-  const out = [];
-  rmLoadProms().forEach(n => (n.parcelas || []).forEach(p => {
-    const v = Number(p.valor) || 0;
-    if(v > 0 && v < RM_VALBAIXO_LIM) out.push({ n, p, v, pago: rmParcPago(p) });
-  }));
-  return out.sort((a, b) => String(a.n.clienteNome || '').localeCompare(String(b.n.clienteNome || '')) || String(a.p.vencimento).localeCompare(String(b.p.vencimento)));
-}
-function rmValBaixoAbrir(){
-  const itens = rmValBaixoItens();
-  const modal = document.getElementById('rm-modal');
-  modal.classList.remove('rm-modal-os'); modal.classList.add('rm-modal-large');
-  modal.innerHTML = `
-    <div class="rm-modal-header"><div><div class="rm-modal-title">&#128290; Corrigir valores baixos</div>
-      <div class="rm-modal-sub">Parcelas com valor menor que ${rmFormatMoeda(RM_VALBAIXO_LIM)} · ${itens.length} encontrada(s)</div></div>
-      <button class="rm-modal-close" onclick="rmCloseModal()">&times;</button></div>
-    <div style="grid-column:1/-1;">
-      ${itens.length ? `
-      <div class="rm-fam-dica">O sistema antigo mostrava <b>1.400</b> como <b>1,4</b>. O valor sugerido é <b>× 1.000</b>. <b>Confira no sistema antigo ou na nota de papel</b> e corrija o que precisar antes de salvar. Desmarque o que estiver certo.</div>
-      <div style="overflow-x:auto"><table class="rm-imp-tab"><thead><tr><th></th><th>Cliente</th><th>Nº</th><th>Parcela</th><th>Vencimento</th><th class="r">Valor hoje</th><th class="r">Valor correto</th><th>Obs.</th></tr></thead><tbody>
-        ${itens.map((x, k) => `<tr>
-          <td><input type="checkbox" class="rm-vb-chk" data-k="${k}" checked style="width:18px;height:18px"></td>
-          <td>${rmEscapeHtml(x.n.clienteNome || '')}</td><td>${rmEscapeHtml(x.n.refCodigo || '')}</td>
-          <td>${rmEscapeHtml(x.p.rotulo || String(x.p.n))}</td><td>${rmDataBR(x.p.vencimento)}</td>
-          <td class="r" style="color:#c62828; font-weight:700">${rmFormatMoeda(x.v)}</td>
-          <td class="r"><input class="rm-input rm-vb-val" data-k="${k}" inputmode="decimal" value="${rmFmtNum(Math.round(x.v * 1000 * 100) / 100)}" style="width:120px; margin:0; text-align:right; font-weight:800"></td>
-          <td style="font-size:12px">${x.pago > 0.004 ? `<span class="rm-inv-neg">já recebido ${rmFormatMoeda(x.pago)} nessa parcela</span>` : ''}${x.n.origem === 'Antigo' ? '<span style="color:var(--rm-text-dim)">importada</span>' : ''}</td>
-        </tr>`).join('')}
-      </tbody></table></div>
-      <div class="rm-imp-acoes"><span style="font-size:13px; color:var(--rm-text-dim)">O total de cada nota é recalculado. Os recebimentos já lançados não são alterados.</span>
-        <button class="rm-primary" style="width:auto; margin:0; padding:12px 26px;" onclick="rmValBaixoSalvar()">&#10004; Corrigir os marcados</button></div>`
-      : '<div class="rm-problema-empty" style="padding:18px">Nenhuma parcela com valor abaixo de ' + rmFormatMoeda(RM_VALBAIXO_LIM) + '. Tudo certo 👍</div>'}
-    </div>`;
-  document.getElementById('rm-modal-backdrop').classList.add('show');
-}
-function rmValBaixoSalvar(){
-  const itens = rmValBaixoItens();
-  const escolhas = [...document.querySelectorAll('.rm-vb-chk:checked')].map(c => {
-    const k = +c.dataset.k, inp = document.querySelector(`.rm-vb-val[data-k="${k}"]`);
-    return { x: itens[k], novo: rmParseMoeda(inp ? inp.value : '') };
-  }).filter(e => e.x && e.novo > 0 && Math.abs(e.novo - e.x.v) > 0.004);
-  if(!escolhas.length){ alert('Nada para corrigir.'); return; }
-  const soma = escolhas.reduce((s, e) => s + e.novo, 0);
-  if(!rmPerguntaAntes('valBaixo', `Corrigir ${escolhas.length} parcela(s)?\nNovo total dessas parcelas: ${rmFormatMoeda(soma)}`, { titulo: 'Corrigir parcelas?', sim: 'Corrigir' }, () => rmValBaixoSalvar())) return;
-  const lista = rmLoadProms(), mudadas = new Map();
-  escolhas.forEach(e => {
-    const nota = lista.find(n => n.id === e.x.n.id); if(!nota) return;
-    const p = nota.parcelas.find(q => q.n === e.x.p.n && q.vencimento === e.x.p.vencimento) || nota.parcelas.find(q => q.n === e.x.p.n);
-    if(!p) return;
-    rmLog('Corrigiu valor de parcela', (nota.refCodigo || '') + ' · ' + (p.rotulo || p.n), rmFormatMoeda(p.valor) + ' → ' + rmFormatMoeda(e.novo) + ' · ' + (nota.clienteNome || ''));
-    p.valor = Math.round(e.novo * 100) / 100;
-    rmParcAtualizar(p);
-    nota.total = Math.round(nota.parcelas.reduce((s, q) => s + (Number(q.valor) || 0), 0) * 100) / 100;
-    mudadas.set(nota.id, nota);
-  });
-  rmSaveProms(lista);
-  mudadas.forEach(n => rmDbUpsertProm(n));
-  rmCloseModal();
-  rmShowToast(escolhas.length + ' parcela(s) corrigida(s)');
-  if(typeof rmRenderFinProm === 'function') rmRenderFinProm();
-}
-
-async function rmImpConfirmar(){
-  const D = rmImpDados; if(!D || !D.notas.length) return;
-  const tot = D.notas.reduce((s, n) => s + n.total, 0);
-  if(!(await rmConfirmar(`Importar ${D.notas.length} nota(s) a prazo, somando ${rmFormatMoeda(tot)}, e cadastrar ${D.novosCli.length} cliente(s) novo(s)?`, { titulo: 'Importar notas a prazo?', sim: 'Importar' }))) return;
-  const btn = document.querySelector('.rm-imp-acoes button'); if(btn){ btn.disabled = true; btn.textContent = 'Importando...'; }
-  const prog = t => { const e = document.getElementById('rm-imp-prog'); if(e) e.textContent = t; };
-  const lote = async (tabela, linhas, rot) => {
-    for(let i = 0; i < linhas.length; i += 200){
-      prog(rot + ' ' + Math.min(i + 200, linhas.length) + ' de ' + linhas.length + '...');
-      let ok = false;
-      for(let t = 0; t < 4 && !ok; t++){ const { error } = await rmUpsertDireto(tabela, linhas.slice(i, i + 200)); ok = !error; if(error){ console.error(error); await rmEspera(1500); } }
-      if(!ok) throw new Error('falha ao gravar ' + tabela + ' (verifique a internet e tente de novo: o que já foi gravado não duplica)');
-    }
-  };
-  try{
-    const clis = D.novosCli.map(c => { const x = Object.assign({}, c); delete x.__novo; return x; });
-    await lote('clientes', clis.map(rmToDbRowCliente), 'Clientes');
-    rmSaveClientes(rmLoadClientes().concat(clis));
-    await lote('promissorias', D.notas.map(rmPromToDb), 'Notas');
-    const ja = new Set(rmLoadProms().map(n => n.id));
-    rmSaveProms(rmLoadProms().concat(D.notas.filter(n => !ja.has(n.id))));
-    rmLog('Importou notas do sistema antigo', '', D.notas.length + ' nota(s) · ' + rmFormatMoeda(tot) + ' · ' + clis.length + ' cliente(s) novo(s)');
-    rmImpDados = null;
-    rmCloseModal();
-    alert(`Pronto! ${D.notas.length} nota(s) importada(s), total ${rmFormatMoeda(tot)}.\nConfira em Financeiro → A prazo e Financeiro → Clientes.`);
-    if(typeof rmRenderFinProm === 'function') rmRenderFinProm();
-    if(typeof rmRenderFinClientes === 'function') rmRenderFinClientes();
-  }catch(e){
-    alert('A importação parou: ' + e.message);
-    if(btn){ btn.disabled = false; btn.textContent = 'Tentar de novo'; }
-  }
-}
 // resumo de uma nota importada (não tem venda/OS no sistema novo)
 function rmAbrirDetalheAntigo(refId){
   const n = rmLoadProms().find(x => x.refId === refId); if(!n) return;
@@ -16380,49 +16204,6 @@ async function rmPromReenviarPendentes(){
 setInterval(() => { if(typeof rmUsuario !== 'undefined' && rmUsuario) rmPromReenviarPendentes(); }, 20000);
 window.addEventListener('online', () => rmPromReenviarPendentes());
 
-// ----- Conferência: compara o livro-caixa com as notas e restaura o que tiver sumido -----
-async function rmConferirRecebimentos(){
-  rmShowToast('Conferindo recebimentos...');
-  await rmPromReenviarPendentes();
-  const { data, error } = await rmSelectTudo('recebimentos', '*');
-  if(error){ alert('Não consegui ler o livro de recebimentos: ' + (error.message || error)); return; }
-  await rmSyncProms();
-  const notas = rmLoadProms();
-  const presentes = new Set(); notas.forEach(n => n.parcelas.forEach(p => rmParcPagamentos(p).forEach(pg => presentes.add(rmPgChave(pg)))));
-  const ativos = (data || []).filter(r => !r.estornado_em);
-  const faltando = ativos.filter(r => !presentes.has(r.id));
-  const totalLivro = ativos.reduce((s,r) => s + (Number(r.valor)||0), 0);
-  const modal = document.getElementById('rm-modal');
-  modal.classList.remove('rm-rec1', 'rm-modal-large','rm-modal-os');
-  modal.innerHTML = `
-    <div class="rm-modal-header"><div><div class="rm-modal-title">&#128737; Conferência de recebimentos</div>
-      <div class="rm-modal-sub">${ativos.length} recebimento(s) no livro-caixa · ${rmFormatMoeda(totalLivro)}</div></div>
-      <button class="rm-modal-close" onclick="rmCloseModal()">&times;</button></div>
-    ${faltando.length ? `<div class="rm-pe2-aviso">${faltando.length} recebimento(s) estão no livro-caixa mas <b>não aparecem nas notas</b>. Restaure para voltar a contar no saldo do cliente.</div>
-      ${faltando.map(r => `<div class="rm-inv-linha" style="cursor:default"><div class="rm-inv-linha-txt"><b>${rmEscapeHtml(r.cliente_nome || '')} · ${rmEscapeHtml(r.ref_codigo || '')}-${r.entrada ? 'Entrada' : r.parcela_n}</b><small>${rmDataHoraBR(r.data)} · ${rmEscapeHtml(r.forma || '')} · por ${rmEscapeHtml(r.por || '')}</small></div><div class="rm-inv-linha-num"><b>${rmFormatMoeda(r.valor)}</b></div></div>`).join('')}
-      <button class="rm-primary" onclick="rmRestaurarRecebimentos(${JSON.stringify(faltando.map(r => r.id)).replace(/"/g, '&quot;')})">Restaurar ${faltando.length} recebimento(s)</button>`
-    : `<div class="rm-pe-soma" style="font-size:15px;">&#10004; Tudo certo: todos os recebimentos do livro-caixa estão nas notas.</div>`}
-    <div style="font-size:12.5px; color:var(--rm-text-dim); margin-top:10px;">Pendentes de envio neste aparelho: ${rmPendLer(RM_PROM_PEND_KEY).length} nota(s) · ${rmPendLer(RM_LEDGER_PEND_KEY).length} registro(s).</div>`;
-  document.getElementById('rm-modal-backdrop').classList.add('show');
-  window.__rmFaltando = faltando;
-}
-async function rmRestaurarRecebimentos(ids){
-  const falt = (window.__rmFaltando || []).filter(r => ids.includes(r.id));
-  const lista = rmLoadProms(); const mexidas = new Set(); let semNota = 0;
-  falt.forEach(r => {
-    const n = lista.find(x => x.id === r.nota_id); if(!n){ semNota++; return; }
-    const p = n.parcelas.find(x => r.entrada ? x.entrada : x.n === r.parcela_n) || n.parcelas.find(x => rmParcRestante(x) > 0.004) || n.parcelas[n.parcelas.length - 1];
-    rmParcPagamentos(p).push({ id: r.id, valor: Number(r.valor), data: r.data, forma: r.forma || '', por: r.por || '', lote: r.lote || undefined, restaurado: true });
-    p.pagamentos.sort((a,b) => String(a.data).localeCompare(String(b.data)));
-    rmParcAtualizar(p); mexidas.add(n);
-  });
-  rmSaveProms(lista);
-  for(const n of mexidas) await rmDbUpsertProm(n);
-  rmLog('Restaurou recebimentos', '', falt.length + ' recebimento(s)');
-  if(semNota) alert(semNota + ' recebimento(s) são de notas que foram apagadas e não puderam ser restaurados automaticamente.');
-  rmShowToast('Recebimentos restaurados');
-  rmConferirRecebimentos();
-}
 
 // baixa uma tabela inteira com versão (notas a prazo, inventários): o que ainda não foi enviado continua valendo o do aparelho
 async function rmSyncTabelaVersao(t, ordenar){
