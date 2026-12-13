@@ -906,6 +906,8 @@
   .rm-com-tab.aj .rm-prom-btn{padding-left:7px; padding-right:7px;}
   .rm-com-resumo .fd{border-color:#f2c230;}
   .rm-cm-wrap{max-width:560px; margin:4px auto 0;}
+  .rm-cm-esc{display:block; width:100%; margin:8px 0; padding:14px; font-size:18px; font-weight:800; background:transparent; border:1px solid #f2c230; color:var(--rm-text); cursor:pointer; font-family:inherit;}
+  .rm-cm-esc:hover{background:rgba(242,194,48,.1);}
   .rm-cm-sel{display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-bottom:14px;}
   .rm-cm-sel button{padding:9px 16px; border:1px solid var(--rm-border); background:transparent; color:var(--rm-text-dim); font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;}
   .rm-cm-sel button.on{border-color:#f2c230; color:var(--rm-text); box-shadow:inset 0 0 0 1px #f2c230;}
@@ -3378,7 +3380,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 12/12 às 22:08</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 12/12 às 22:47</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -8871,7 +8873,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202612122208; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202612122247; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -10564,15 +10566,26 @@ async function rmComFundoEntregar(mec){
   rmLog('Entregou presente do fundo', mec, rmFormatMoeda(v));
 }
 function rmComSetVista(v){ rmComVista = v; rmComAberto = null; rmRenderComissao(); }
+// antes de entrar na tela do mecânico, escolhe qual (lá dentro não aparecem os outros)
+function rmComEscolherMec(){
+  if(!rmComTemSalario()){ rmAlerta('Escolha uma quinzena para mostrar ao mecânico.'); return; }
+  const todos = rmComCalcular(); if(!todos.length){ rmAlerta('Nada para pagar nesta quinzena.'); return; }
+  const old = document.getElementById('rm-fd-ov'); if(old) old.remove();
+  const ov = document.createElement('div'); ov.id = 'rm-fd-ov'; ov.className = 'rm-fd-ov';
+  ov.onclick = e => { if(e.target === ov) ov.remove(); };
+  ov.innerHTML = `<div class="rm-fd-m" style="width:min(420px,100%); text-align:center;"><h2>Mostrar para qual mecânico?</h2><div class="s">A tela vai mostrar só ele. Para trocar de mecânico, volte para o Controle.</div>
+    ${todos.map(g => `<button class="rm-cm-esc" onclick="document.getElementById('rm-fd-ov').remove(); rmComMecSel='${rmJs(g.mec)}'; rmComSetVista('mec')">${rmEscapeHtml(g.mec)}</button>`).join('')}
+    <div class="rm-fd-ent" style="justify-content:center;"><button onclick="document.getElementById('rm-fd-ov').remove()">Cancelar</button></div></div>`;
+  document.body.appendChild(ov);
+}
 // tela para mostrar ao mecânico: só o período, o total, desconto, vale e o que ele recebe
 function rmComTelaMecHtml(todos){
   if(!rmComTemSalario()) return `<div class="rm-problema-empty" style="padding:20px;">Escolha uma quinzena para mostrar ao mecânico.</div>`;
   if(!todos.length) return `<div class="rm-problema-empty" style="padding:20px;">Nada para pagar nesta quinzena.</div>`;
-  if(!todos.some(g => g.mec === rmComMecSel)) rmComMecSel = todos[0].mec;
+  if(!todos.some(g => g.mec === rmComMecSel)){ rmComVista = 'ctl'; return ''; }
   const g = todos.find(x => x.mec === rmComMecSel), r = rmComRange(), pago = rmComPagoNoPeriodo(g.mec), dis = pago ? ' disabled title="Já está marcado como pago"' : '';
   const per = rmDataBR(rmComIso(r.start)) + ' a ' + rmDataBR(rmComIso(new Date(r.end.getTime() - 1))) + ' · pagamento dia ' + (r.start.getDate() === 1 ? '15' : '1º');
   return `<div class="rm-cm-wrap">
-    <div class="rm-cm-sel">${todos.map(x => `<button class="${x.mec === g.mec ? 'on' : ''}" onclick="rmComMecSel='${rmJs(x.mec)}'; rmRenderComissao()">${rmEscapeHtml(x.mec)}</button>`).join('')}</div>
     <div class="rm-cm-card">
       <div class="rm-cm-top"><div class="rm-cm-nome">${rmEscapeHtml(g.mec)}</div><div class="rm-cm-per">Quinzena de ${per}</div></div>
       <div class="rm-cm-lin"><span>Total a receber<small>salário + comissão da quinzena</small></span><b>${rmFormatMoeda(g.total)}</b></div>
@@ -10614,9 +10627,9 @@ function rmRenderComissao(){
   const mec = rmComModo === 'mec';
   const todos = rmComCalcular(), lista = todos.filter(g => !rmComOcultos.has(g.mec)), so = false;
   const vistaMec = mec && rmComVista === 'mec';
-  const vistaBtns = mec ? `<div class="rm-com-vista"><button class="${vistaMec ? '' : 'on'}" onclick="rmComSetVista('ctl')">&#9881; Controle</button><button class="${vistaMec ? 'on' : ''}" onclick="rmComSetVista('mec')">&#128065; Mostrar para o mecânico</button></div>` : '';
+  const vistaBtns = mec ? `<div class="rm-com-vista"><button class="${vistaMec ? '' : 'on'}" onclick="rmComSetVista('ctl')">&#9881; Controle</button><button class="${vistaMec ? 'on' : ''}" onclick="${vistaMec ? '' : 'rmComEscolherMec()'}">&#128065; Mostrar para o mecânico</button></div>` : '';
   { const bt = document.getElementById('rm-com-cfg-btn'); if(bt) bt.style.display = vistaMec ? 'none' : ''; const cf = document.getElementById('rm-com-config'); if(cf && vistaMec) cf.style.display = 'none'; }
-  if(vistaMec){ box.innerHTML = `<div class="rm-com-ver">${vistaBtns}</div>` + rmComTelaMecHtml(todos); return; }
+  if(vistaMec){ const h = rmComTelaMecHtml(todos); if(rmComVista === 'mec'){ box.innerHTML = `<div class="rm-com-ver">${vistaBtns}</div>` + h; return; } rmRenderComissao(); return; }
   const barra = todos.length ? `<div class="rm-com-ver">
       <span class="rm-com-ver-lab">Mostrar</span>
       ${todos.map(g => `<button class="rm-com-ver-chip${rmComOcultos.has(g.mec) ? '' : ' on'}" onclick="rmComOcultar('${rmJs(g.mec)}')" title="${rmComOcultos.has(g.mec) ? 'Mostrar' : 'Esconder'} ${rmEscapeHtml(g.mec)}">${rmComOcultos.has(g.mec) ? '&#9675;' : '&#9679;'} ${rmEscapeHtml(g.mec)}</button>`).join('')}
