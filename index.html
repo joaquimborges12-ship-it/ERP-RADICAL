@@ -3332,7 +3332,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 12/12 às 21:44</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 12/12 às 21:49</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -8825,7 +8825,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202612122144; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202612122149; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -16064,13 +16064,11 @@ function rmCorpoOSA4(id, semMec){
   const probs = (r.problemas||[]).map(p => typeof p === 'string' ? p : (p.texto||'')).filter(Boolean);
   const st = r.pago ? 'Finalizada' : ((RM_STATUS[r.status]||{}).label || '');
   const extra = [r.placa && 'Placa ' + String(r.placa).toUpperCase(), cli && cli.telefone].filter(Boolean).join(' · ');
-  const destaque = semMec ? `<div class="a4-dest"><div class="a4-dest-n">${rmH(String((cli && cli.nome) || 'Consumidor').toUpperCase())}</div>${r.modelo || extra ? `<div class="a4-dest-m">${rmH(String(r.modelo || '').toUpperCase())}${extra ? `<span>${rmH(extra)}</span>` : ''}</div>` : ''}</div>` : '';
-  const corpo = (semMec ? rmA4Cabecalho('Ordem de Serviço nº', r.codigoApp, new Date(r.pagoEm || r.entrada).toLocaleDateString('pt-BR'), rmOsCriador(r), false, true) + destaque
-                        : rmA4Cabecalho('Ordem Serviço nº', r.codigoApp, new Date(r.pagoEm || r.entrada).toLocaleDateString('pt-BR'), rmOsCriador(r)))
+  const destaque = `<div class="a4-dest"><div class="a4-dest-n">${rmH(String((cli && cli.nome) || 'Consumidor').toUpperCase())}</div>${r.modelo || extra ? `<div class="a4-dest-m">${rmH(String(r.modelo || '').toUpperCase())}${extra ? `<span>${rmH(extra)}</span>` : ''}</div>` : ''}</div>`;
+  const corpo = rmA4Cabecalho('Ordem de Serviço nº', r.codigoApp, new Date(r.pagoEm || r.entrada).toLocaleDateString('pt-BR'), rmOsCriador(r), false, true) + destaque
     + rmA4Secao('Dados Gerais', rmA4Duas(
         ['Data Serviço: ' + rmFormatData(r.entrada), 'Data Entrega: ' + (r.pagoEm ? rmDataHoraBR(r.pagoEm) : (r.status === 'entregue' && rmOsDataEntrega(r) ? rmDataHoraBR(rmOsDataEntrega(r)) : '—'))],
-        [semMec ? 'Responsável: OFICINA' : 'Responsável: ' + rmH(r.mecanico || ''), 'Status: ' + rmH(st), !semMec && r.modelo ? 'Moto: ' + rmH(r.modelo) : ''].filter(Boolean)))
-    + (semMec ? '' : rmA4ClienteTxt(cli))
+        [semMec ? 'Responsável: OFICINA' : 'Responsável: ' + rmH(r.mecanico || ''), 'Status: ' + rmH(st)].filter(Boolean)))
     + (r.itens ? rmA4Secao('Itens deixados na moto', rmH(r.itens)) : '')
     + rmA4Itens(semMec ? rmOsItensSemMec(r.pecasUsadas, semMec) : r.pecasUsadas, [ r.maoDeObra > 0 ? [semMec ? 'Mão de obra - Oficina' : 'Mão de obra', rmFmtNum(r.maoDeObra)] : null ])
     + (r.retorno ? rmA4Secao('Retorno de garantia', `<div class="a4-valor">Retorno de garantia${r.retorno.osOrigemCod ? ' da OS nº ' + rmH(r.retorno.osOrigemCod) : ''}${r.retorno.motivo ? ' · Motivo: ' + rmH(r.retorno.motivo === 'Outro' ? (r.retorno.detalhe || 'Outro') : r.retorno.motivo) : ''}.<br>Peças e serviços sem custo para o cliente (valor normal R$ ${rmFmtNum(t.cobrar)}). Total (R$): <b>0,00</b></div>`)
