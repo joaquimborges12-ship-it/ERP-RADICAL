@@ -3332,7 +3332,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 01/12 às 21:23</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 12/12 às 21:44</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -8825,7 +8825,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202612012123; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202612122144; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -15550,7 +15550,7 @@ async function rmSalvarConfigEmpresa(){
 
 const rmH = v => rmEscapeHtml(v == null ? '' : String(v));
 
-function rmA4Cabecalho(titulo, numero, data, vendedor, naoFiscal){
+function rmA4Cabecalho(titulo, numero, data, vendedor, naoFiscal, numDestaque){
   const e = rmEmpresa();
   const tels = [e.telefone, e.whatsapp && 'WHATSAPP: ' + e.whatsapp].filter(Boolean).join(' . ');
   return `<div class="a4-cab">
@@ -15564,7 +15564,7 @@ function rmA4Cabecalho(titulo, numero, data, vendedor, naoFiscal){
       ${rmH(tels)}
     </div>
     <div class="a4-doc">
-      <div class="a4-doc-tit">${titulo}${numero ? '<br>' + rmH(numero) : ''}</div>
+      ${numDestaque ? `<div class="a4-doc-rot">${titulo}</div><div class="a4-doc-num">${rmH(numero || '')}</div>` : `<div class="a4-doc-tit">${titulo}${numero ? '<br>' + rmH(numero) : ''}</div>`}
       <div class="a4-doc-data">${data}</div>
       ${naoFiscal ? '<div class="a4-naofiscal">Não é Documento Fiscal</div>' : ''}
       ${vendedor ? `<div class="a4-vend">Vendedor:<br>${rmH(vendedor)}</div>` : ''}
@@ -15678,6 +15678,12 @@ function rmImprimirDoc(titulo, corpo, varias, fmt, soHtml){
     .a4-doc-tit{font-size:14px; line-height:1.15;}
     .a4-doc-data{font-size:11.5px; margin-top:5px;}
     .a4-vend{font-size:9px; margin-top:5px;}
+    .a4-doc-rot{font-size:9.5px; letter-spacing:.04em; color:#333;}
+    .a4-doc-num{display:inline-block; font-size:24px; font-weight:700; line-height:1.05; border:2px solid #111; padding:3px 9px; margin-top:2px;}
+    .a4-dest{margin:2px 0 10px; padding:3px 0 3px 13px; border-left:7px solid #111;}
+    .a4-dest-n{font-size:24px; font-weight:700; line-height:1.1;}
+    .a4-dest-m{font-size:17px; margin-top:3px;}
+    .a4-dest-m span{font-size:10px; color:#444; margin-left:8px;}
     .a4-sec{margin-bottom:9px;}
     .a4-sec-tit{font-size:13px; margin-bottom:4px;}
     .a4-sec-corpo{padding-left:10px; font-size:9.5px; line-height:1.4;}
@@ -15710,6 +15716,13 @@ function rmImprimirDoc(titulo, corpo, varias, fmt, soHtml){
     .a4-doc{text-align:center; min-width:0; margin-top:3px;}
     .a4-doc-tit{font-size:12px; font-weight:700;}
     .a4-doc-data{font-size:10px; margin-top:2px;}
+    .a4-doc{width:100%;}
+    .a4-doc-rot{font-size:9px; color:#000;}
+    .a4-doc-num{display:block; font-size:24px; border:2px solid #000; margin:2px 6mm 2px; padding:1px 0;}
+    .a4-dest{margin:2px 0 7px; padding:1px 0 1px 8px; border-left:5px solid #000;}
+    .a4-dest-n{font-size:19px; word-break:break-word;}
+    .a4-dest-m{font-size:14px; font-weight:700;}
+    .a4-dest-m span{display:block; font-size:8.5px; font-weight:400; margin:2px 0 0;}
     .a4-sec{margin-bottom:6px;}
     .a4-sec-tit{font-size:10.5px; font-weight:700; margin-bottom:2px; border-bottom:1px dashed #000;}
     .a4-sec-corpo{padding-left:0; font-size:9px;}
@@ -16050,11 +16063,14 @@ function rmCorpoOSA4(id, semMec){
   const cli = r.clienteId ? (rmLoadClientes().find(c => c.id === r.clienteId) || { nome:r.nome, telefone:r.telefone }) : { nome:r.nome, telefone:r.telefone };
   const probs = (r.problemas||[]).map(p => typeof p === 'string' ? p : (p.texto||'')).filter(Boolean);
   const st = r.pago ? 'Finalizada' : ((RM_STATUS[r.status]||{}).label || '');
-  const corpo = rmA4Cabecalho('Ordem Serviço nº', r.codigoApp, new Date(r.pagoEm || r.entrada).toLocaleDateString('pt-BR'), rmOsCriador(r))
+  const extra = [r.placa && 'Placa ' + String(r.placa).toUpperCase(), cli && cli.telefone].filter(Boolean).join(' · ');
+  const destaque = semMec ? `<div class="a4-dest"><div class="a4-dest-n">${rmH(String((cli && cli.nome) || 'Consumidor').toUpperCase())}</div>${r.modelo || extra ? `<div class="a4-dest-m">${rmH(String(r.modelo || '').toUpperCase())}${extra ? `<span>${rmH(extra)}</span>` : ''}</div>` : ''}</div>` : '';
+  const corpo = (semMec ? rmA4Cabecalho('Ordem de Serviço nº', r.codigoApp, new Date(r.pagoEm || r.entrada).toLocaleDateString('pt-BR'), rmOsCriador(r), false, true) + destaque
+                        : rmA4Cabecalho('Ordem Serviço nº', r.codigoApp, new Date(r.pagoEm || r.entrada).toLocaleDateString('pt-BR'), rmOsCriador(r)))
     + rmA4Secao('Dados Gerais', rmA4Duas(
         ['Data Serviço: ' + rmFormatData(r.entrada), 'Data Entrega: ' + (r.pagoEm ? rmDataHoraBR(r.pagoEm) : (r.status === 'entregue' && rmOsDataEntrega(r) ? rmDataHoraBR(rmOsDataEntrega(r)) : '—'))],
-        [semMec ? 'Responsável: OFICINA' : 'Responsável: ' + rmH(r.mecanico || ''), 'Status: ' + rmH(st), r.modelo ? 'Moto: ' + rmH(r.modelo) : ''].filter(Boolean)))
-    + rmA4ClienteTxt(cli)
+        [semMec ? 'Responsável: OFICINA' : 'Responsável: ' + rmH(r.mecanico || ''), 'Status: ' + rmH(st), !semMec && r.modelo ? 'Moto: ' + rmH(r.modelo) : ''].filter(Boolean)))
+    + (semMec ? '' : rmA4ClienteTxt(cli))
     + (r.itens ? rmA4Secao('Itens deixados na moto', rmH(r.itens)) : '')
     + rmA4Itens(semMec ? rmOsItensSemMec(r.pecasUsadas, semMec) : r.pecasUsadas, [ r.maoDeObra > 0 ? [semMec ? 'Mão de obra - Oficina' : 'Mão de obra', rmFmtNum(r.maoDeObra)] : null ])
     + (r.retorno ? rmA4Secao('Retorno de garantia', `<div class="a4-valor">Retorno de garantia${r.retorno.osOrigemCod ? ' da OS nº ' + rmH(r.retorno.osOrigemCod) : ''}${r.retorno.motivo ? ' · Motivo: ' + rmH(r.retorno.motivo === 'Outro' ? (r.retorno.detalhe || 'Outro') : r.retorno.motivo) : ''}.<br>Peças e serviços sem custo para o cliente (valor normal R$ ${rmFmtNum(t.cobrar)}). Total (R$): <b>0,00</b></div>`)
