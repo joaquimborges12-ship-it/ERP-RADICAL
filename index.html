@@ -1716,6 +1716,51 @@
   .rm-user-nome small{font-weight:400; color:var(--rm-text-dim); font-size:11.5px;}
   .rm-user-acoes{display:flex; gap:6px; margin-top:6px;}
   .rm-user-acoes button{flex:1; padding:5px; font-size:12px; border:1px solid var(--rm-border); background:var(--rm-panel); color:var(--rm-text); cursor:pointer; border-radius:0;}
+  .rm-us-top{display:flex; align-items:center; margin-bottom:12px; max-width:900px;} .rm-us-top h3{margin:0; font-size:18px;}
+  .rm-us-top button{margin-left:auto; padding:10px 18px; background:var(--rm-accent); border:0; color:#fff; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit;}
+  .rm-us-lista{max-width:900px;}
+  .rm-us-row{display:grid; grid-template-columns:44px minmax(0,1fr) 140px 200px 210px; gap:14px; align-items:center; padding:12px 14px; border:1px solid var(--rm-border); background:var(--rm-panel); margin-bottom:-1px;}
+  .rm-us-row.off{opacity:.5;}
+  .rm-us-av{width:44px; height:44px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; background:var(--rm-panel-2); border:1px solid var(--rm-border);}
+  .rm-us-n b{font-size:15.5px; display:block;} .rm-us-n span{font-size:12.5px; color:var(--rm-text-dim);} .rm-us-n i{font-style:normal; font-size:11px; color:#4fc27a; font-weight:600;}
+  .rm-us-tag{font-size:12px; font-weight:700; padding:4px 9px; border:1px solid var(--rm-border); justify-self:start;}
+  .rm-us-tag.adm{border-color:var(--rm-accent); color:#ff8a84;}
+  .rm-us-res{font-size:12.5px; color:var(--rm-text-dim); line-height:1.4;}
+  .rm-us-bt{display:flex; gap:6px; justify-content:flex-end;}
+  .rm-us-bt button{padding:8px 13px; border:1px solid var(--rm-border); background:transparent; color:var(--rm-text); font-weight:600; font-size:13px; cursor:pointer; font-family:inherit;}
+  .rm-us-bt .a{border-color:#f2c230; color:#f2c230;}
+  .rm-us-nota{font-size:12px; color:var(--rm-text-dim); margin-top:12px;}
+  @media (max-width:900px){ .rm-us-row{grid-template-columns:44px 1fr; } .rm-us-tag, .rm-us-res{grid-column:2;} .rm-us-bt{grid-column:1 / -1; justify-content:flex-start;} }
+  .rm-ac{width:900px; max-width:96vw; height:620px; max-height:92vh; background:var(--rm-panel); border:1px solid var(--rm-border); display:flex; flex-direction:column; color:var(--rm-text);}
+  .rm-ac-hd{padding:18px 22px 14px; border-bottom:1px solid var(--rm-border); display:flex; align-items:flex-start; gap:14px; flex-wrap:wrap;}
+  .rm-ac-hd h3{margin:0; font-size:20px;} .rm-ac-hd .s{font-size:13px; color:var(--rm-text-dim); margin-top:3px;}
+  .rm-ac-mod{margin-left:auto; display:flex; gap:6px; align-items:center; font-size:12px; color:var(--rm-text-dim);}
+  .rm-ac-mod button{background:transparent; border:1px solid var(--rm-border); color:var(--rm-text); padding:6px 11px; font-weight:600; font-size:12.5px; cursor:pointer; font-family:inherit;}
+  .rm-ac-av{background:rgba(242,194,48,.08); border-bottom:1px solid var(--rm-border); padding:10px 22px; font-size:13px; color:#f2c230;}
+  .rm-ac-body{flex:1; display:grid; grid-template-columns:300px 1fr; min-height:0;}
+  .rm-ac-l{border-right:1px solid var(--rm-border); overflow:auto;}
+  .rm-ac-it{display:flex; align-items:center; gap:10px; padding:11px 16px; border-bottom:1px solid var(--rm-border); cursor:pointer; font-size:14.5px; font-weight:600; user-select:none;}
+  .rm-ac-it:hover{background:var(--rm-panel-2);}
+  .rm-ac-it small{margin-left:auto; font-size:11.5px; color:var(--rm-text-dim); font-weight:500;}
+  .rm-ac-it.sel{background:var(--rm-panel-2); box-shadow:inset 3px 0 0 var(--rm-accent);}
+  .rm-ac-it.off{color:var(--rm-text-dim);}
+  .rm-ac-it.esp{margin-top:8px; border-top:1px solid var(--rm-border);}
+  .rm-ac-sw{width:34px; height:19px; border:1px solid #555; position:relative; flex:none; background:transparent; cursor:pointer; padding:0;}
+  .rm-ac-sw::after{content:''; position:absolute; top:2px; left:2px; width:13px; height:13px; background:#777;}
+  .rm-ac-sw.on{background:#2f9e54; border-color:#2f9e54;} .rm-ac-sw.on::after{left:17px; background:#fff;}
+  .rm-ac-sw:disabled{opacity:.4; cursor:default;}
+  .rm-ac-r{overflow:auto; padding:18px 24px;}
+  .rm-ac-r h4{margin:0 0 3px; font-size:17px; display:flex; align-items:center; gap:10px;}
+  .rm-ac-r .s{font-size:12.5px; color:var(--rm-text-dim); margin-bottom:14px;}
+  .rm-ac-sub{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 4px; border-bottom:1px solid var(--rm-border); font-size:14.5px; cursor:pointer;}
+  .rm-ac-sub.off span{color:var(--rm-text-dim); text-decoration:line-through;}
+  .rm-ac-sub.dis{opacity:.45; cursor:default;}
+  .rm-ac-sub i{font-style:normal; font-size:11.5px; color:var(--rm-text-dim);}
+  .rm-ac-ft{border-top:1px solid var(--rm-border); padding:12px 22px; display:flex; gap:10px; justify-content:flex-end; align-items:center;}
+  .rm-ac-ft .t{margin-right:auto; font-size:12.5px; color:var(--rm-text-dim);}
+  .rm-ac-ft button{padding:11px 20px; border:1px solid var(--rm-border); background:transparent; color:var(--rm-text); font-weight:600; font-size:14px; cursor:pointer; font-family:inherit;}
+  .rm-ac-ft .pri{background:var(--rm-accent); border-color:var(--rm-accent); color:#fff;}
+  @media (max-width:760px){ .rm-ac-body{grid-template-columns:1fr; grid-template-rows:45% 55%;} .rm-ac-l{border-right:0; border-bottom:1px solid var(--rm-border);} }
   .rm-us-linha{display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--rm-border);}
   .rm-us-linha .rm-input{width:200px; margin:0;}
   .rm-us-info{flex:1; min-width:180px;}
@@ -3380,7 +3425,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 14/12 às 22:13</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 14/12 às 22:20</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -8873,7 +8918,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202612142213; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202612142220; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -9789,6 +9834,8 @@ const RM_PAPEIS = {
   personalizado: { nome:'Personalizado', perms: [] }
 };
 function rmEhAdmin(){ return !!(rmUsuario && rmUsuario.papel === 'admin'); }
+const RM_ADM_FIXO = ['configuracoes', 'rm-btn-cfg-usuarios'];
+function rmAdmEscondido(chave){ if(!rmEhAdmin() || RM_ADM_FIXO.includes(chave)) return false; const p = rmUsuario.permissoes || []; return p.includes(chave.startsWith('rm-') ? '!sub:' + chave : '!sec:' + chave); }
 function rmPode(sec){
   if(!rmUsuario) return false;
   if(rmEhAdmin()) return true;
@@ -10006,7 +10053,7 @@ async function rmAuthIniciar(){
 }
 
 function rmAplicarPermissoes(){
-  RM_PERMS.forEach(([sec]) => { const b = document.getElementById('rm-btn-' + sec); if(b) b.style.display = rmPode(sec) ? '' : 'none'; });
+  RM_PERMS.forEach(([sec]) => { const b = document.getElementById('rm-btn-' + sec); if(b) b.style.display = rmPode(sec) && !rmAdmEscondido(sec) ? '' : 'none'; });
   const box = document.getElementById('rm-user-box');
   if(box) box.innerHTML = `
     <div class="rm-user-nome">&#128100; ${rmEscapeHtml(rmNomeUsuario())}<small>${rmEscapeHtml((RM_PAPEIS[rmUsuario.papel] || {}).nome || rmUsuario.papel)}</small></div>
@@ -10014,7 +10061,7 @@ function rmAplicarPermissoes(){
 }
 function rmPrimeiraSecaoPermitida(){
   const ordem = ['oficina','pdv','financeiro','clientes','produtos','parafusos','ferramentas','visao-geral','relatorio','planilha','configuracoes'];
-  return ordem.find(s => rmPode(s)) || 'oficina';
+  return ordem.find(s => rmPode(s) && !rmAdmEscondido(s)) || ordem.find(s => rmPode(s)) || 'oficina';
 }
 
 async function rmSair(){
@@ -10039,38 +10086,54 @@ async function rmCarregarUsuarios(){
   rmUsuariosCache = error ? [] : (data || []);
   rmRenderConfigEmpresa();
 }
+// resumo do que a pessoa vê (abas e subabas)
+function rmUsResumo(u){
+  const adm = u.papel === 'admin', p = u.permissoes || [];
+  const secs = adm ? RM_PERMS.map(x => x[0]).filter(k => k === 'configuracoes' || !p.includes('!sec:' + k)) : (u.papel === 'personalizado' ? p : ((RM_PAPEIS[u.papel] || {}).perms || [])).filter(k => RM_PERMS.some(x => x[0] === k));
+  let subs = 0, esc = 0;
+  secs.forEach(k => rmSubBotoes(k).filter(b => b.id).forEach(b => {
+    const ve = adm ? (b.id === 'rm-btn-cfg-usuarios' || !p.includes('!sub:' + b.id)) : (!RM_SUB_SO_ADMIN.includes(b.id) && !rmSubNega(u, b.id));
+    ve ? subs++ : esc++;
+  }));
+  if(adm){ const escAbas = RM_PERMS.length - secs.length; return `Menu: ${secs.length} de ${RM_PERMS.length} abas` + (escAbas || esc ? `<br>${escAbas ? escAbas + ' aba' + (escAbas > 1 ? 's' : '') + ' escondida' + (escAbas > 1 ? 's' : '') : ''}${escAbas && esc ? ' · ' : ''}${esc ? esc + ' subaba' + (esc > 1 ? 's' : '') + ' escondida' + (esc > 1 ? 's' : '') : ''}` : '<br>vê tudo'); }
+  const ext = [['+cancelar','pode cancelar venda']].filter(x => p.includes(x[0])).map(x => x[1]);
+  return `${secs.length} aba${secs.length === 1 ? '' : 's'} · ${subs} subaba${subs === 1 ? '' : 's'}` + (ext.length ? '<br>' + ext.join(' · ') : '');
+}
 function rmUsuariosHtml(){
   if(!rmEhAdmin()) return '<div class="rm-cfg-card">Só o administrador pode gerenciar usuários.</div>';
-  const permsChk = (pref, sel) => RM_PERMS.map(([k, l]) => `<label class="rm-us-chk"><input type="checkbox" class="${pref}" value="${k}"${sel.includes(k)?' checked':''}> ${l}</label>`).join('');
+  const lista = rmUsuariosCache.slice().sort((a, b) => (b.id === rmUsuario.id) - (a.id === rmUsuario.id) || (b.ativo !== false) - (a.ativo !== false) || String(a.nome).localeCompare(String(b.nome)));
   return `
-    <div class="rm-cfg-card">
-      <div class="rm-cfg-tit">Novo usuário</div>
-      <div class="rm-cfg-grid">
-        <label class="rm-cfg-campo">Nome<input class="rm-input" id="rm-us-nome" placeholder="Ex.: EMERSON"></label>
-        <label class="rm-cfg-campo">Usuário (para entrar)<input class="rm-input" id="rm-us-user" placeholder="Ex.: emerson" autocapitalize="none"></label>
-        <label class="rm-cfg-campo">Senha (mínimo 6)<input class="rm-input" id="rm-us-pass" type="text"></label>
-        <label class="rm-cfg-campo">Tipo<select class="rm-input" id="rm-us-papel" onchange="document.getElementById('rm-us-perms').style.display = this.value==='personalizado' ? '' : 'none'">
-          ${Object.entries(RM_PAPEIS).map(([k, p]) => `<option value="${k}"${k==='balcao'?' selected':''}>${p.nome}</option>`).join('')}</select></label>
-      </div>
-      <div id="rm-us-perms" style="display:none; margin-bottom:12px;"><div style="font-size:12px; color:var(--rm-text-dim); margin-bottom:6px;">Pode acessar:</div>${permsChk('rm-us-novo-perm', [])}</div>
-      <div style="font-size:12px; color:var(--rm-text-dim); margin-bottom:12px;">Balcão: PDV, Oficina, Clientes e Produtos · Mecânico: só Oficina · Administrador: tudo, inclusive Financeiro, Configurações, usuários e registro.</div>
-      <button class="rm-primary" style="width:auto; padding:10px 22px;" onclick="rmCriarUsuario()">Criar usuário</button>
+    <div class="rm-us-top"><button onclick="rmUsNovoAbrir()">+ Novo usuário</button></div>
+    <div class="rm-us-lista">${lista.length ? lista.map(u => {
+      const eu = u.id === rmUsuario.id, adm = u.papel === 'admin';
+      return `<div class="rm-us-row${u.ativo ? '' : ' off'}">
+        <div class="rm-us-av">${rmEscapeHtml(String(u.nome || u.usuario || '?').trim().charAt(0).toUpperCase())}</div>
+        <div class="rm-us-n"><b>${rmEscapeHtml(u.nome)}${eu ? ' <i>· você</i>' : ''}</b><span>${rmEscapeHtml(u.usuario)}${u.ativo ? '' : ' · desativado'}</span></div>
+        <span class="rm-us-tag${adm ? ' adm' : ''}">${rmEscapeHtml(adm ? 'Administrador' : (RM_PAPEIS[u.papel] || {}).nome || u.papel)}</span>
+        <div class="rm-us-res">${u.ativo ? rmUsResumo(u) : '—'}</div>
+        <div class="rm-us-bt">${!u.ativo ? `<button onclick="rmAlterarUsuario('${u.id}', { ativo: true })">Reativar</button>`
+          : eu ? `<button class="a" onclick="rmPermAbrir('${u.id}')">&#9881; Meu menu</button>`
+          : `${adm ? '' : `<button class="a" onclick="rmPermAbrir('${u.id}')">&#9881; Acesso</button>`}<button onclick="rmAlterarUsuario('${u.id}', { ativo: false })">Desativar</button>`}</div>
+      </div>`;
+    }).join('') : '<div style="color:var(--rm-text-dim)">Carregando...</div>'}</div>
+    <div class="rm-us-nota">Para trocar a senha de alguém: a própria pessoa usa "Trocar senha" no menu, ou você redefine no painel do Supabase (Authentication → Users).</div>`;
+}
+function rmUsNovoAbrir(){
+  let ov = document.getElementById('rm-usn-ov'); if(ov) ov.remove();
+  ov = document.createElement('div'); ov.id = 'rm-usn-ov'; ov.className = 'cp-ov';
+  ov.onclick = e => { if(e.target === ov) ov.remove(); };
+  ov.innerHTML = `<div class="cp" onclick="event.stopPropagation()"><h3>+ Novo usuário</h3>
+    <div class="rm-cfg-grid" style="margin-top:12px;">
+      <label class="rm-cfg-campo">Nome<input class="rm-input" id="rm-us-nome" placeholder="Ex.: EMERSON"></label>
+      <label class="rm-cfg-campo">Usuário (para entrar)<input class="rm-input" id="rm-us-user" placeholder="Ex.: emerson" autocapitalize="none"></label>
+      <label class="rm-cfg-campo">Senha (mínimo 6)<input class="rm-input" id="rm-us-pass" type="text"></label>
+      <label class="rm-cfg-campo">Começar como<select class="rm-input" id="rm-us-papel">
+        ${Object.entries(RM_PAPEIS).filter(([k]) => k !== 'personalizado').map(([k, p]) => `<option value="${k}"${k === 'balcao' ? ' selected' : ''}>${p.nome}</option>`).join('')}</select></label>
     </div>
-    <div class="rm-cfg-card" style="margin-top:14px;">
-      <div class="rm-cfg-tit">Usuários cadastrados</div>
-      ${rmUsuariosCache.length ? rmUsuariosCache.map(u => {
-        const sel = u.papel === 'personalizado' ? (u.permissoes || []) : ((RM_PAPEIS[u.papel] || {}).perms || []);
-        return `<div class="rm-us-linha${u.ativo ? '' : ' rm-us-off'}">
-          <div class="rm-us-info"><b>${rmEscapeHtml(u.nome)}</b> <span>${rmEscapeHtml(u.usuario)}</span>${u.ativo ? '' : ' <span class="rm-prom-sit rm-prom-sit-vencida">desativado</span>'}${u.id === rmUsuario.id ? ' <span class="rm-prom-sit rm-prom-sit-aberta">você</span>' : ''}</div>
-          <select class="rm-input" onchange="rmAlterarUsuario('${u.id}', { papel: this.value })"${u.id === rmUsuario.id ? ' disabled' : ''}>
-            ${Object.entries(RM_PAPEIS).map(([k, p]) => `<option value="${k}"${k===u.papel?' selected':''}>${p.nome}</option>`).join('')}</select>
-          ${u.id === rmUsuario.id || u.papel === 'admin' ? '' : `<button class="rm-pe2-btn" onclick="rmPermAbrir('${u.id}')">&#9881; Abas e subabas${rmSubBloqueadas(u).length ? ' (' + rmSubBloqueadas(u).length + ' bloqueada' + (rmSubBloqueadas(u).length > 1 ? 's' : '') + ')' : ''}${(u.permissoes || []).includes('+cancelar') ? ' · pode cancelar' : ''}</button>`}
-          ${u.id === rmUsuario.id ? '' : `<button class="rm-pe2-btn" onclick="rmAlterarUsuario('${u.id}', { ativo: ${!u.ativo} })">${u.ativo ? 'Desativar' : 'Reativar'}</button>`}
-          ${u.papel === 'personalizado' ? `<div class="rm-us-perms-ed">${RM_PERMS.map(([k, l]) => `<label class="rm-us-chk"><input type="checkbox"${sel.includes(k)?' checked':''} onchange="rmTogglePermUsuario('${u.id}','${k}', this.checked)"> ${l}</label>`).join('')}</div>` : ''}
-        </div>`;
-      }).join('') : '<div style="color:var(--rm-text-dim)">Carregando...</div>'}
-      <div style="font-size:12px; color:var(--rm-text-dim); margin-top:10px;">Para trocar a senha de alguém: a própria pessoa usa "Trocar senha" no menu, ou você redefine no painel do Supabase (Authentication → Users).</div>
-    </div>`;
+    <div style="font-size:12px; color:var(--rm-text-dim); margin:4px 0 14px;">Balcão: PDV, Oficina, Clientes e Produtos · Mecânico: só Oficina · Administrador: tudo. Depois de criar, ajuste em "Acesso" o que ele vê.</div>
+    <div class="pe"><button onclick="document.getElementById('rm-usn-ov').remove()">Cancelar</button><button class="pri" onclick="rmCriarUsuario()">Criar usuário</button></div></div>`;
+  document.body.appendChild(ov);
+  setTimeout(() => { const n = document.getElementById('rm-us-nome'); if(n) n.focus(); }, 50);
 }
 
 async function rmCriarUsuario(){
@@ -10093,6 +10156,7 @@ async function rmCriarUsuario(){
   try{ const c = await rmSb.rpc('rm_confirmar_usuario', { uid: data.user.id }); if(c.error) console.warn('confirmar usuario', c.error); }catch(e){}
   rmLog('Criou usuário', usuario, nome + ' · ' + RM_PAPEIS[papel].nome);
   rmShowToast('Usuário ' + usuario + ' criado');
+  { const ov = document.getElementById('rm-usn-ov'); if(ov) ov.remove(); }
   rmCarregarUsuarios();
 }
 async function rmAlterarUsuario(id, campos){
@@ -10101,6 +10165,7 @@ async function rmAlterarUsuario(id, campos){
   const { error } = await rmSb.from('perfis').update(campos).eq('id', id);
   if(error){ alert('Erro: ' + error.message); return; }
   rmLog('Alterou usuário', u.usuario, JSON.stringify(campos));
+  if(rmUsuario && id === rmUsuario.id){ Object.assign(rmUsuario, campos); try{ rmAplicarPermissoes(); rmSubAplicar(); }catch(e){} }
   rmCarregarUsuarios();
 }
 function rmTogglePermUsuario(id, perm, marcado){
@@ -10119,7 +10184,8 @@ function rmSubNega(u, id){ return RM_SUB_OPTIN.includes(id) ? !((u && u.permisso
 const RM_SUB_PREFIXO = { 'rm-btn-pf-':'parafusos', 'rm-btn-vg-':'visao-geral', 'rm-btn-produtos-':'produtos', 'rm-btn-fin-':'financeiro', 'rm-btn-pla-':'planilha', 'rm-btn-rel-':'relatorio', 'rm-btn-cfg-':'configuracoes' };
 function rmSubBloqueadas(u){ return ((u && u.permissoes) || []).filter(x => typeof x === 'string' && x.startsWith('!sub:')).map(x => x.slice(5)); }
 function rmSubPode(id){
-  if(!rmUsuario || rmEhAdmin()) return true;
+  if(!rmUsuario) return true;
+  if(rmEhAdmin()) return !rmAdmEscondido(id);
   if(RM_SUB_SO_ADMIN.includes(id)) return false;
   return !rmSubNega(rmUsuario, id);
 }
@@ -10161,64 +10227,96 @@ rmSubTravar('rmAbrirRecepcaoRapida', () => 'rm-btn-reception');
 rmSubTravar('rmCliqueCadastroProduto', () => 'rm-btn-produtos-cadastro');
 { const orig = window.rmSetSection; window.rmSetSection = function(){ const r = orig.apply(this, arguments); try{ rmSubAplicar(); }catch(e){} try{ rmPdvCor(); }catch(e){} try{ if(!rmPag && rmPagPode()) rmPagCarregar(); else rmPagBadge(); }catch(e){} return r; }; }
 
-// ----- tela "Abas e subabas" de um usuário -----
+// ----- tela "Acesso" de um usuário (e "Meu menu" do administrador) -----
+const RM_AC_EXTRAS = [['+cancelar','Pode cancelar venda e OS paga'],['+retorno','Pode marcar OS como retorno de garantia (sem cobrança)'],['+compras','Pode ver o histórico de compras dos produtos (preço pago)'],['+gaveta','Pode abrir a gaveta de dinheiro pelo botão (sem venda)'],['+local3d','Pode mudar a localização dos produtos pelo 3D'],['+vendacasada','Pode cadastrar venda casada (PDV)']];
+let rmAc = null;
 function rmPermAbrir(uid){
   const u = rmUsuariosCache.find(x => x.id === uid); if(!u) return;
-  const secs = u.papel === 'personalizado' ? (u.permissoes || []) : ((RM_PAPEIS[u.papel] || {}).perms || []);
-  const bloq = rmSubBloqueadas(u);
-  const caixa = RM_PERMS.map(([k, l]) => {
-    const on = secs.includes(k);
-    const subs = rmSubBotoes(k).filter(b => b.id);
-    return `<div class="pm-sec${on ? '' : ' off'}" data-sec="${k}">
-      <label class="pm-cab"><input type="checkbox" class="pm-sec-chk"${on ? ' checked' : ''} onchange="this.closest('.pm-sec').classList.toggle('off', !this.checked); rmPermContar()"> ${l}<small></small></label>
-      ${subs.length ? `<div class="pm-subs">${subs.map(b => RM_SUB_SO_ADMIN.includes(b.id)
-        ? `<span class="pm-ch lock" title="Sempre só o administrador">&#128274; ${rmEscapeHtml(rmSubNome(b))}</span>`
-        : `<label class="pm-ch${rmSubNega(u, b.id) ? ' nao' : ''}"><input type="checkbox" class="pm-sub-chk" value="${b.id}"${rmSubNega(u, b.id) ? '' : ' checked'} onchange="this.parentElement.classList.toggle('nao', !this.checked); rmPermContar()"> <span>${rmEscapeHtml(rmSubNome(b))}</span></label>`).join('')}</div>` : ''}
-    </div>`;
-  }).join('');
+  const adm = u.papel === 'admin', p = u.permissoes || [];
+  const st = { uid, adm, papel: u.papel, nome: u.nome, sel: 'pdv', secs: new Set(), subOff: new Set(), extras: new Set(p.filter(x => RM_AC_EXTRAS.some(e => e[0] === x))) };
+  if(adm){ RM_PERMS.forEach(([k]) => { if(!p.includes('!sec:' + k)) st.secs.add(k); }); p.filter(x => x.startsWith('!sub:')).forEach(x => st.subOff.add(x.slice(5))); }
+  else {
+    (u.papel === 'personalizado' ? p : ((RM_PAPEIS[u.papel] || {}).perms || [])).forEach(k => { if(RM_PERMS.some(x => x[0] === k)) st.secs.add(k); });
+    RM_PERMS.forEach(([k]) => rmSubBotoes(k).filter(b => b.id).forEach(b => { if(rmSubNega(u, b.id)) st.subOff.add(b.id); }));
+  }
+  st.sel = (RM_PERMS.find(([k]) => st.secs.has(k)) || RM_PERMS[0])[0];
+  rmAc = st;
   let ov = document.getElementById('rm-perm-ov'); if(ov) ov.remove();
   ov = document.createElement('div'); ov.id = 'rm-perm-ov'; ov.className = 'cp-ov';
   ov.onclick = e => { if(e.target === ov) ov.remove(); };
-  ov.innerHTML = `<div class="cp pm" onclick="event.stopPropagation()"><h3>Acesso de ${rmEscapeHtml(u.nome)}</h3>
-    <div class="sub">Marque as abas e, dentro de cada uma, as subabas que ${rmEscapeHtml(u.nome)} pode ver. O que estiver desmarcado some do menu. Vale a partir da próxima vez que ele abrir o sistema.</div>
-    <div class="pm-grid">${caixa}</div>
-    <div class="pm-esp"><div class="pm-cab" style="cursor:default">Permissões especiais</div>
-      <div class="pm-subs"><label class="pm-ch"><input type="checkbox" id="pm-cancelar"${(u.permissoes || []).includes('+cancelar') ? ' checked' : ''}> <span>Pode cancelar venda e OS paga</span></label>
-        <label class="pm-ch"><input type="checkbox" id="pm-retorno"${(u.permissoes || []).includes('+retorno') ? ' checked' : ''}> <span>Pode marcar OS como retorno de garantia (sem cobrança)</span></label>
-        <label class="pm-ch"><input type="checkbox" id="pm-compras"${(u.permissoes || []).includes('+compras') ? ' checked' : ''}> <span>Pode ver o histórico de compras dos produtos (preço pago)</span></label>
-        <label class="pm-ch"><input type="checkbox" id="pm-gaveta"${(u.permissoes || []).includes('+gaveta') ? ' checked' : ''}> <span>Pode abrir a gaveta de dinheiro pelo botão (sem venda)</span></label>
-        <label class="pm-ch"><input type="checkbox" id="pm-local3d"${(u.permissoes || []).includes('+local3d') ? ' checked' : ''}> <span>Pode mudar a localização dos produtos pelo 3D</span></label>
-        <label class="pm-ch"><input type="checkbox" id="pm-vendacasada"${(u.permissoes || []).includes('+vendacasada') ? ' checked' : ''}> <span>Pode cadastrar venda casada (PDV)</span></label></div></div>
-    <div class="pe"><button onclick="document.getElementById('rm-perm-ov').remove()">Cancelar</button><button class="pri" onclick="rmPermSalvar('${rmJs(uid)}')">Salvar acesso</button></div></div>`;
   document.body.appendChild(ov);
-  rmPermContar();
+  rmAcRender();
 }
-function rmPermContar(){
-  document.querySelectorAll('#rm-perm-ov .pm-sec').forEach(sec => {
-    const on = sec.querySelector('.pm-sec-chk').checked, subs = [...sec.querySelectorAll('.pm-sub-chk')], marc = subs.filter(x => x.checked).length;
-    const tem = sec.querySelector('.pm-ch.lock');
-    sec.querySelector('small').textContent = !on ? 'sem acesso' : subs.length ? marc + ' de ' + subs.length + ' subabas' + (tem ? ' · 🔒 só administrador' : '') : '';
-    subs.forEach(x => x.disabled = !on);
-  });
+function rmAcFixo(id){ return rmAc.adm ? RM_ADM_FIXO.includes(id) : RM_SUB_SO_ADMIN.includes(id); }
+function rmAcRender(){
+  const st = rmAc, ov = document.getElementById('rm-perm-ov'); if(!st || !ov) return;
+  const subsDe = k => rmSubBotoes(k).filter(b => b.id).map(b => [b.id, rmSubNome(b)]);
+  const sw = (on, js, dis) => `<button type="button" class="rm-ac-sw${on ? ' on' : ''}"${dis ? ' disabled' : ` onclick="event.stopPropagation(); ${js}"`}></button>`;
+  const L = RM_PERMS.map(([k, l]) => {
+    const on = st.secs.has(k) || (st.adm && k === 'configuracoes'), subs = subsDe(k);
+    const liv = subs.filter(([id]) => !rmAcFixo(id) || st.adm);
+    const n = liv.filter(([id]) => st.adm && RM_ADM_FIXO.includes(id) ? true : !st.subOff.has(id)).length;
+    const info = !on ? (st.adm ? 'escondida' : 'sem acesso') : liv.length ? n + ' de ' + liv.length : '';
+    return `<div class="rm-ac-it${st.sel === k ? ' sel' : ''}${on ? '' : ' off'}" onclick="rmAc.sel='${k}'; rmAcRender()">${sw(on, `rmAcSec('${k}')`, st.adm && k === 'configuracoes')}${rmEscapeHtml(l)}<small>${info}</small></div>`;
+  }).join('') + (st.adm ? '' : `<div class="rm-ac-it esp${st.sel === '_extras' ? ' sel' : ''}" onclick="rmAc.sel='_extras'; rmAcRender()"><span style="width:34px; text-align:center;">&#9881;</span>O que pode fazer<small>${st.extras.size} de ${RM_AC_EXTRAS.length}</small></div>`);
+  let R;
+  if(st.sel === '_extras'){
+    R = `<h4>O que pode fazer</h4><div class="s">Permissões especiais de ${rmEscapeHtml(st.nome)}.</div>` + RM_AC_EXTRAS.map(([k, l]) => `<div class="rm-ac-sub${st.extras.has(k) ? '' : ' off'}" onclick="rmAcExtra('${k}')"><span>${l}</span>${sw(st.extras.has(k), `rmAcExtra('${k}')`)}</div>`).join('');
+  } else {
+    const k = st.sel, l = (RM_PERMS.find(x => x[0] === k) || [k, k])[1], on = st.secs.has(k) || (st.adm && k === 'configuracoes'), subs = subsDe(k);
+    R = `<h4>${rmEscapeHtml(l)} ${sw(on, `rmAcSec('${k}')`, st.adm && k === 'configuracoes')}</h4><div class="s">${!on ? (st.adm ? 'Esta aba está escondida do seu menu.' : rmEscapeHtml(st.nome) + ' não vê esta aba. Ligue a chave para liberar.') : st.adm ? 'Desligue o que ainda está em construção: some do seu menu.' : 'Desligue o que ' + rmEscapeHtml(st.nome) + ' não deve ver.'}</div>`
+      + (subs.length ? subs.map(([id, n]) => {
+          if(rmAcFixo(id)) return `<div class="rm-ac-sub${on ? '' : ' dis'}"><span>${rmEscapeHtml(n)}</span><i>&#128274; ${st.adm ? 'sempre visível para você' : 'só administrador'}</i></div>`;
+          const o = !st.subOff.has(id);
+          return `<div class="rm-ac-sub${o ? '' : ' off'}${on ? '' : ' dis'}"${on ? ` onclick="rmAcSub('${id}')"` : ''}><span>${rmEscapeHtml(n)}</span>${sw(o && on, `rmAcSub('${id}')`, !on)}</div>`;
+        }).join('') : '<div class="s" style="margin-top:20px;">Esta aba não tem subabas.</div>');
+  }
+  const r = ov.querySelector('.rm-ac-r'), topo = r ? r.scrollTop : 0, lt = ov.querySelector('.rm-ac-l'), ltopo = lt ? lt.scrollTop : 0;
+  ov.innerHTML = `<div class="rm-ac" onclick="event.stopPropagation()">
+    <div class="rm-ac-hd"><div><h3>${st.adm ? 'Meu menu' : 'Acesso de ' + rmEscapeHtml(st.nome)}</h3><div class="s">${st.adm ? 'Administrador' : rmEscapeHtml((RM_PAPEIS[st.papel] || {}).nome || st.papel)}</div></div>
+      ${st.adm ? '' : `<div class="rm-ac-mod">Começar de um modelo: <button onclick="rmAcModelo('balcao')">Balcão</button><button onclick="rmAcModelo('mecanico')">Mecânico</button><button onclick="rmAcModelo('tudo')">Tudo</button></div>`}</div>
+    ${st.adm ? '<div class="rm-ac-av">&#9888; Você é o administrador: desligar só <b>esconde do seu menu</b>, você continua podendo tudo. Configurações → Usuários fica sempre visível para você não se trancar fora.</div>' : ''}
+    <div class="rm-ac-body"><div class="rm-ac-l">${L}</div><div class="rm-ac-r">${R}</div></div>
+    <div class="rm-ac-ft"><span class="t">${st.adm ? 'Seu menu muda assim que salvar.' : 'Vale a partir da próxima vez que ' + rmEscapeHtml(st.nome) + ' abrir o sistema.'}</span><button onclick="document.getElementById('rm-perm-ov').remove()">Cancelar</button><button class="pri" onclick="rmPermSalvar()">Salvar</button></div></div>`;
+  const r2 = ov.querySelector('.rm-ac-r'); if(r2) r2.scrollTop = topo; const l2 = ov.querySelector('.rm-ac-l'); if(l2) l2.scrollTop = ltopo;
 }
-async function rmPermSalvar(uid){
-  const u = rmUsuariosCache.find(x => x.id === uid); if(!u) return;
-  const secs = [], bloq = [];
-  document.querySelectorAll('#rm-perm-ov .pm-sec').forEach(sec => {
-    const k = sec.dataset.sec, on = sec.querySelector('.pm-sec-chk').checked;
-    const subs = [...sec.querySelectorAll('.pm-sub-chk')];
-    if(on && subs.length && !subs.some(x => x.checked)){ return; } // nenhuma subaba: a aba toda fica fechada
-    if(on) secs.push(k);
-    subs.forEach(x => { if(RM_SUB_OPTIN.includes(x.value)){ if(x.checked) bloq.push('+sub:' + x.value); } else if(!x.checked) bloq.push('!sub:' + x.value); });
-  });
-  if(!secs.length){ alert('Marque pelo menos uma aba.'); return; }
-  const doPapel = ((RM_PAPEIS[u.papel] || {}).perms || []);
-  const mesmo = u.papel !== 'personalizado' && doPapel.length === secs.length && secs.every(k => doPapel.includes(k));
-  const extra = ((document.getElementById('pm-cancelar') || {}).checked ? ['+cancelar'] : []).concat((document.getElementById('pm-compras') || {}).checked ? ['+compras'] : []).concat((document.getElementById('pm-retorno') || {}).checked ? ['+retorno'] : []).concat((document.getElementById('pm-gaveta') || {}).checked ? ['+gaveta'] : []).concat((document.getElementById('pm-local3d') || {}).checked ? ['+local3d'] : []).concat((document.getElementById('pm-vendacasada') || {}).checked ? ['+vendacasada'] : []);
-  const campos = mesmo ? { permissoes: bloq.concat(extra) } : { papel: 'personalizado', permissoes: secs.concat(bloq, extra) };
+function rmAcSec(k){ const st = rmAc; if(st.adm && k === 'configuracoes') return; st.secs.has(k) ? st.secs.delete(k) : st.secs.add(k); st.sel = k; rmAcRender(); }
+function rmAcSub(id){ const st = rmAc; st.subOff.has(id) ? st.subOff.delete(id) : st.subOff.add(id); rmAcRender(); }
+function rmAcExtra(k){ const st = rmAc; st.extras.has(k) ? st.extras.delete(k) : st.extras.add(k); rmAcRender(); }
+function rmAcModelo(m){
+  const st = rmAc;
+  st.secs = new Set(m === 'tudo' ? RM_PERMS.map(x => x[0]) : (RM_PAPEIS[m] || {}).perms || []);
+  st.subOff = new Set(RM_SUB_OPTIN);
+  st.sel = (RM_PERMS.find(([k]) => st.secs.has(k)) || RM_PERMS[0])[0];
+  rmAcRender();
+}
+async function rmPermSalvar(){
+  const st = rmAc; if(!st) return;
+  const u = rmUsuariosCache.find(x => x.id === st.uid); if(!u) return;
+  let campos;
+  if(st.adm){
+    const outras = (u.permissoes || []).filter(x => !x.startsWith('!sec:') && !x.startsWith('!sub:'));
+    const esc = RM_PERMS.map(x => x[0]).filter(k => k !== 'configuracoes' && !st.secs.has(k)).map(k => '!sec:' + k)
+      .concat([...st.subOff].filter(id => !RM_ADM_FIXO.includes(id)).map(id => '!sub:' + id));
+    campos = { permissoes: outras.concat(esc) };
+  } else {
+    const secs = [], bloq = [];
+    RM_PERMS.forEach(([k]) => {
+      if(!st.secs.has(k)) return;
+      const subs = rmSubBotoes(k).filter(b => b.id && !RM_SUB_SO_ADMIN.includes(b.id));
+      if(subs.length && subs.every(b => st.subOff.has(b.id))) return; // nenhuma subaba: a aba toda fica fechada
+      secs.push(k);
+      subs.forEach(b => { if(RM_SUB_OPTIN.includes(b.id)){ if(!st.subOff.has(b.id)) bloq.push('+sub:' + b.id); } else if(st.subOff.has(b.id)) bloq.push('!sub:' + b.id); });
+    });
+    if(!secs.length){ alert('Ligue pelo menos uma aba.'); return; }
+    const extra = [...st.extras];
+    const doPapel = ((RM_PAPEIS[u.papel] || {}).perms || []);
+    const mesmo = u.papel !== 'personalizado' && doPapel.length === secs.length && secs.every(k => doPapel.includes(k));
+    campos = mesmo ? { permissoes: bloq.concat(extra) } : { papel: 'personalizado', permissoes: secs.concat(bloq, extra) };
+  }
   const ov = document.getElementById('rm-perm-ov'); if(ov) ov.remove();
-  await rmAlterarUsuario(uid, campos);
-  rmShowToast('Acesso de ' + u.nome + ' salvo');
+  await rmAlterarUsuario(st.uid, campos);
+  rmShowToast(st.adm ? 'Seu menu foi salvo' : 'Acesso de ' + u.nome + ' salvo');
 }
 
 // ----- Configurações > Registro (só administrador) -----
