@@ -1761,6 +1761,51 @@
   .rm-fi-ft button{padding:11px 20px; border:1px solid var(--rm-border); background:transparent; color:var(--rm-text); font-weight:600; font-size:14px; cursor:pointer; font-family:inherit;}
   .rm-fi-ft .pri{background:var(--rm-accent); border-color:var(--rm-accent); color:#fff; margin-left:auto;}
   @media (max-width:800px){ .rm-fi-body{grid-template-columns:1fr; overflow:auto;} .rm-fi-l{border-right:0; border-bottom:1px solid var(--rm-border); overflow:visible;} .rm-fi-r{overflow:visible;} }
+  .pg-sub{display:flex; border:1px solid var(--rm-border); margin:0 0 14px; width:max-content;}
+  .pg-sub button{padding:9px 18px; background:transparent; border:0; color:var(--rm-text-dim); font-weight:600; font-size:14px; cursor:pointer; font-family:inherit;}
+  .pg-sub button.on{background:var(--rm-accent); color:#fff;}
+  .kc-bar{display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;}
+  .kc-bar h2{margin:0; font-size:22px; min-width:220px; text-align:center;}
+  .kc-nav{width:40px; height:40px; border:1px solid var(--rm-border); background:var(--rm-panel); color:var(--rm-text); font-size:20px; cursor:pointer;}
+  .kc-hj{padding:9px 14px; border:1px solid var(--rm-border); background:transparent; color:var(--rm-text); font-weight:600; font-size:13px; cursor:pointer; font-family:inherit;}
+  .kc-fl{display:flex; border:1px solid var(--rm-border);}
+  .kc-fl button{padding:9px 13px; background:transparent; border:0; color:var(--rm-text-dim); font-weight:600; font-size:13px; display:flex; align-items:center; gap:6px; cursor:pointer; font-family:inherit;}
+  .kc-fl button.on{background:var(--rm-panel-2); color:var(--rm-text); box-shadow:inset 0 -2px 0 #f2c230;} .kc-fl i{width:10px; height:10px; display:inline-block;}
+  .kc-emp{margin-left:auto; display:flex; align-items:center; gap:8px; font-size:13px; color:var(--rm-text-dim);}
+  .kc-emp select{padding:9px 10px; background:var(--rm-panel); border:1px solid var(--rm-border); color:var(--rm-text); font-weight:600; font-size:14px; font-family:inherit; min-width:210px;}
+  .kc-tot{font-size:13.5px; color:var(--rm-text-dim); margin:0 0 8px;} .kc-tot b{color:var(--rm-text); font-size:15px;}
+  .kc-body{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:16px;}
+  .kc-cal{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; align-content:start;}
+  .kc-dw{font-size:11.5px; color:var(--rm-text-dim); text-align:center; padding:3px 0; text-transform:uppercase; letter-spacing:.04em;}
+  .kc-d{min-height:78px; border:1px solid var(--rm-border); background:var(--rm-panel); padding:5px 6px; display:flex; flex-direction:column; gap:2px; text-align:left; color:var(--rm-text); font-family:inherit; cursor:pointer;}
+  .kc-d.e{border:0; background:none; cursor:default;}
+  .kc-d .dn{font-size:13px; font-weight:600; color:var(--rm-text-dim);}
+  .kc-d.has{background:var(--rm-panel-2);} .kc-d.has .dn{color:var(--rm-text);}
+  .kc-d.today .dn{background:var(--rm-accent); color:#fff; padding:0 6px; align-self:flex-start;}
+  .kc-d.sel{outline:2px solid #f2c230; outline-offset:-2px;}
+  .kc-d .t{font-weight:800; font-size:14px; margin-top:auto;} .kc-d .c{font-size:11px; color:var(--rm-text-dim);}
+  .kc-d.late .t{color:#ff6b63;} .kc-d.done{opacity:.5;} .kc-d.done .t{text-decoration:line-through;}
+  .kc-dots{display:flex; flex-wrap:wrap; gap:3px;} .kc-dots i{width:9px; height:9px; display:inline-block;}
+  .kc-det{border:1px solid var(--rm-border); background:var(--rm-panel); padding:14px 16px; align-self:start;}
+  .kc-det h3{margin:0; font-size:17px;} .kc-det h3::first-letter{text-transform:uppercase;} .kc-det .s{font-size:13px; color:var(--rm-text-dim); margin:2px 0 10px;}
+  .kc-it{display:flex; align-items:center; gap:10px; padding:10px 0 10px 10px; border-bottom:1px solid var(--rm-border); border-left:4px solid transparent;}
+  .kc-it .nm{flex:1; font-weight:600; font-size:14px;} .kc-it .nm small{display:block; font-weight:400; font-size:12px; color:var(--rm-text-dim);} .kc-it .nm small.l{color:#ff6b63;}
+  .kc-it .v{font-weight:800; white-space:nowrap;}
+  .kc-it button{padding:7px 10px; background:transparent; border:1px solid var(--rm-border); color:var(--rm-text-dim); font-weight:700; font-size:12.5px; cursor:pointer; font-family:inherit;}
+  .kc-it button.ok{background:#2f9e54; border-color:#2f9e54; color:#fff;}
+  .kc-it.p{opacity:.55;} .kc-it.p .nm > span:first-child, .kc-it.p .v{text-decoration:line-through;}
+  .kc-tp{font-size:10.5px; font-weight:800; padding:1px 5px; margin-left:6px; vertical-align:1px;} .kc-tp.J{border:1px solid #9aa0a6; color:#cfd3d7;} .kc-tp.F{border:1px solid #ff6b63; color:#ff6b63;}
+  .kc-wk{margin-top:18px; border:1px solid var(--rm-border); background:var(--rm-panel); padding:14px 16px;}
+  .kc-wk h3{margin:0 0 8px; font-size:16px;} .kc-wk h3 small{font-weight:400; font-size:12px; color:var(--rm-text-dim);}
+  .kc-row{display:grid; grid-template-columns:8em minmax(0,1fr) 7em; gap:10px; align-items:center; font-size:13.5px; padding:4px 0;}
+  .kc-row .tr{height:12px; background:var(--rm-panel-2); display:flex;} .kc-row .tr span{display:block; height:100%;} .kc-row b{text-align:right;}
+  @media (max-width:1000px){ .kc-body{grid-template-columns:1fr;} .kc-emp{margin-left:0;} }
+  @media (max-width:560px){ .kc-d{min-height:56px; padding:3px;} .kc-d .c{display:none;} .kc-d .t{font-size:11px;} }
+  .pgf{width:560px;} .pgf-l{max-height:55vh; overflow:auto; margin:6px 0 4px;}
+  .pgf-r{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--rm-border); font-weight:600;}
+  .pgf-r small{display:block; font-weight:400; font-size:12px; color:var(--rm-text-dim);}
+  .pgf-sg{display:flex; border:1px solid var(--rm-border); flex:none;} .pgf-sg button{padding:6px 14px; font-size:13px; font-weight:700; color:var(--rm-text-dim); background:transparent; border:0; cursor:pointer; font-family:inherit;}
+  .pgf-sg button.j{background:#cfd3d7; color:#111;} .pgf-sg button.f{background:#ff6b63; color:#fff;}
   .rm-us-top{display:flex; align-items:center; margin-bottom:12px; max-width:900px;} .rm-us-top h3{margin:0; font-size:18px;}
   .rm-us-top button{margin-left:auto; padding:10px 18px; background:var(--rm-accent); border:0; color:#fff; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit;}
   .rm-us-lista{max-width:900px;}
@@ -3470,7 +3515,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 14/12 às 22:48</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 14/12 às 23:18</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -8970,7 +9015,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202612142248; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202612142318; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -13880,7 +13925,7 @@ function rmCopiaAbrir(){
   });
 }
 function rmCopiaMontar(){
-  const cfg = [['pedido', typeof rmPedido !== 'undefined' ? rmPedido : null], ['vale', typeof rmVale !== 'undefined' ? rmVale : null], ['lembretes', typeof rmLem !== 'undefined' ? rmLem : null], ['cobrancas', typeof rmCob !== 'undefined' ? rmCob : null], ['funcionarios', typeof rmFu !== 'undefined' ? rmFu : null],
+  const cfg = [['pedido', typeof rmPedido !== 'undefined' ? rmPedido : null], ['vale', typeof rmVale !== 'undefined' ? rmVale : null], ['lembretes', typeof rmLem !== 'undefined' ? rmLem : null], ['cobrancas', typeof rmCob !== 'undefined' ? rmCob : null], ['funcionarios', typeof rmFu !== 'undefined' ? rmFu : null], ['contas-fornecedores', typeof rmPagForn !== 'undefined' ? rmPagForn : null],
     ['familias', typeof rmFam !== 'undefined' ? rmFam : null], ['comissoes', typeof rmCom !== 'undefined' ? rmCom : null], ['conciliacao', typeof rmConc !== 'undefined' ? rmConc : null]]
     .filter(([, d]) => d).map(([id, dados]) => ({ id, dados: JSON.parse(JSON.stringify(dados)) }));
   return { app:'radical-motos', versao:2, geradoEm: new Date().toISOString(), origem:'copia-automatica', usuario: rmNomeUsuario(),
@@ -16937,9 +16982,9 @@ function rmPagDias(iso){ return Math.round((new Date(String(iso).slice(0, 10) + 
 function rmPagMesMais(mes, n){ const [a, m] = mes.split('-').map(Number); const d = new Date(a, m - 1 + n, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
 function rmPagVencMes(r, mes){ const [a, m] = mes.split('-').map(Number); return mes + '-' + String(Math.min(Number(r.dia) || 1, new Date(a, m, 0).getDate())).padStart(2, '0'); }
 // todas as contas (as que se repetem aparecem uma por mês, até uns 40 dias para frente)
-function rmPagContas(){
+function rmPagContas(diasFrente){
   const lista = rmPag || [], contas = lista.filter(c => c.tipo !== 'rec'), ids = new Set(contas.map(c => c.id));
-  const limite = rmAddDiasISO(rmHojeISO(), 40).slice(0, 7);
+  const limite = rmAddDiasISO(rmHojeISO(), diasFrente || 40).slice(0, 7);
   lista.filter(r => r.tipo === 'rec' && !r.removida && r.desde).forEach(r => {
     for(let mes = r.desde, k = 0; mes <= limite && k < 240; mes = rmPagMesMais(mes, 1), k++){
       if(r.ate && mes > r.ate) break;
@@ -16961,20 +17006,23 @@ function rmPagRender(){
   const el = document.getElementById('rm-pag-corpo'); if(!el) return;
   if(!document.getElementById('rm-pag-lista')){
     el.innerHTML = `<div class="pg-top"><h1 class="rm-title" style="margin:0">Contas a pagar</h1><button class="pg-nova" onclick="rmPagNovaAbrir()">&#65291; Lançar conta (luz, aluguel...)</button></div>
-      <div class="nf-cards" id="rm-pag-cards"></div>
+      <div class="pg-sub"><button data-v="lista" onclick="rmPagSetVista('lista')">&#9776; Lista</button><button data-v="cal" onclick="rmPagSetVista('cal')">&#128197; Calendário</button></div>
+      <div id="rm-pag-v-lista">
       <div class="nf-fil"><input id="rm-pag-busca" placeholder="Procurar fornecedor, nota..." oninput="rmPagBusca=this.value; rmPagRender()">
         <div class="pg-ch">${[['aberto', 'Em aberto'], ['pagas', 'Pagas'], ['todas', 'Todas']].map(([k, l]) => `<button data-f="${k}" onclick="rmPagFiltro='${k}'; rmPagRender()">${l}</button>`).join('')}</div></div>
-      <div id="rm-pag-lista"></div>`;
+      <div id="rm-pag-lista"></div></div>
+      <div id="rm-pag-cal" style="display:none"></div>`;
   }
+  el.querySelectorAll('.pg-sub button').forEach(b => b.classList.toggle('on', b.dataset.v === rmPagVista));
+  document.getElementById('rm-pag-v-lista').style.display = rmPagVista === 'cal' ? 'none' : '';
+  document.getElementById('rm-pag-cal').style.display = rmPagVista === 'cal' ? '' : 'none';
   el.querySelectorAll('.pg-ch button').forEach(b => b.classList.toggle('on', b.dataset.f === rmPagFiltro));
-  const lista = document.getElementById('rm-pag-lista'), cards = document.getElementById('rm-pag-cards');
-  if(!rmPag){ cards.innerHTML = ''; lista.innerHTML = '<div class="nf-vazio">Carregando contas...</div>'; return; }
+  const lista = document.getElementById('rm-pag-lista');
+  if(!rmPag){ lista.innerHTML = '<div class="nf-vazio">Carregando contas...</div>'; document.getElementById('rm-pag-cal').innerHTML = '<div class="nf-vazio">Carregando contas...</div>'; return; }
+  if(rmPagVista === 'cal'){ rmPagCalRender(); rmPagBadge(); return; }
   const todas = rmPagContas(), abertas = todas.filter(c => !c.pago);
   const soma = l => l.reduce((s, c) => s + (Number(c.valor) || 0), 0);
   const entre = (c, a, b) => { const d = rmPagDias(c.venc); return d >= a && d <= b; };
-  const card = (cls, t, l) => `<div class="nf-card ${cls}"><span>${t}</span><b>${rmFormatMoeda(soma(l))}</b><small>${l.length} conta${l.length === 1 ? '' : 's'}</small></div>`;
-  cards.innerHTML = card('pg-ven', 'Vencidas', abertas.filter(c => rmPagDias(c.venc) < 0)) + card('pg-sem', 'Vencem em 7 dias', abertas.filter(c => entre(c, 0, 7)))
-    + card('', 'Próximos 30 dias', abertas.filter(c => entre(c, 0, 30))) + card('', 'Total em aberto', abertas);
   const q = rmImpNorm(rmPagBusca || '');
   const casa = c => !q || rmBuscaBate([c.nome, c.desc, c.nf ? 'NF ' + c.nf : '', c.parc], q);
   const grupos = [];
@@ -17004,6 +17052,116 @@ function rmPagRender(){
   lista.innerHTML = `<div class="pg-tab"><div class="pg-cab"><div>Vencimento</div><div>Fornecedor / conta</div><div>Parcela</div><div class="r">Valor</div><div>Situação</div><div></div></div>
     ${corpo || `<div class="nf-vazio">${rmPagFiltro === 'pagas' ? 'Nenhuma conta paga ainda.' : q ? 'Nada encontrado.' : 'Nenhuma conta em aberto. Use o botão "Lançar conta" ou lance uma nota XML que tenha boletos.'}</div>`}</div>${recHtml}`;
   rmPagBadge();
+}
+// ===== Contas a pagar > Calendário =====
+let rmPagVista = (() => { try{ return localStorage.getItem('radicalMotos_pagVista') === 'cal' ? 'cal' : 'lista'; }catch(e){ return 'lista'; } })();
+let rmPagCalMes = null, rmPagCalSel = null, rmPagCalForn = '', rmPagCalTipo = 'A';
+function rmPagSetVista(v){ rmPagVista = v; try{ localStorage.setItem('radicalMotos_pagVista', v); }catch(e){} if(v === 'cal') rmPagFornSync(); rmPagRender(); }
+// CNPJ ou CPF de cada fornecedor (configuracoes 'contas-fornecedores'). Quem não está marcado é CNPJ.
+let rmPagForn = { mapa: {} };
+try{ rmPagForn = JSON.parse(localStorage.getItem('radicalMotos_pagForn')) || rmPagForn; }catch(e){}
+function rmPagFornJuntar(a, b){
+  const m = {}; [((a && a.mapa) || {}), ((b && b.mapa) || {})].forEach(x => Object.entries(x).forEach(([k, v]) => { if(!m[k] || String(v.em || '') > String(m[k].em || '')) m[k] = v; }));
+  return { mapa: m };
+}
+async function rmPagFornSync(){
+  try{ const { data } = await rmSb.from('configuracoes').select('*').eq('id', 'contas-fornecedores').maybeSingle(); if(data && data.dados){ rmPagForn = rmPagFornJuntar(data.dados, rmPagForn); try{ localStorage.setItem('radicalMotos_pagForn', JSON.stringify(rmPagForn)); }catch(e){} if(rmPagVista === 'cal') rmPagCalRender(); } }catch(e){}
+}
+function rmPagFornNome(n){ return String(n || '').trim().toUpperCase(); }
+function rmPagTipo(c){ const v = (rmPagForn.mapa || {})[rmPagFornNome(c.nome)]; return v && v.t === 'F' ? 'F' : 'J'; }
+const RM_PAG_PAL = ['#e57373','#64b5f6','#81c784','#ffb74d','#ba68c8','#4dd0e1','#f06292','#aed581','#ff8a65','#9fa8da','#4db6ac','#ffd54f','#bdbdbd','#a1887f','#90caf9','#ce93d8'];
+function rmPagCor(nome, nomes){ const i = nomes.indexOf(rmPagFornNome(nome)); return RM_PAG_PAL[(i < 0 ? 0 : i) % RM_PAG_PAL.length]; }
+function rmPagMil(v){ return v >= 1000 ? (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : String(Math.round(v)); }
+function rmPagCalRender(){
+  const box = document.getElementById('rm-pag-cal'); if(!box || !rmPag) return;
+  const hoje = rmHojeISO();
+  if(!rmPagCalMes) rmPagCalMes = hoje.slice(0, 7);
+  if(!rmPagCalSel) rmPagCalSel = hoje;
+  const [y, m] = rmPagCalMes.split('-').map(Number);
+  const fimMes = new Date(y, m, 0), diasAte = Math.max(40, Math.ceil((fimMes - new Date(hoje + 'T12:00:00')) / 864e5) + 2);
+  const todas = rmPagContas(diasAte).filter(c => c.venc);
+  const nomes = [...new Set(todas.map(c => rmPagFornNome(c.nome)))].sort();
+  if(rmPagCalForn && !nomes.includes(rmPagCalForn)) rmPagCalForn = '';
+  const V = todas.filter(c => (rmPagCalTipo === 'A' || rmPagTipo(c) === rmPagCalTipo) && (!rmPagCalForn || rmPagFornNome(c.nome) === rmPagCalForn));
+  const pagaveis = new Set(rmPagContas().map(c => c.id));
+  // vencidas em aberto aparecem no dia de hoje; pagas ficam no dia do vencimento
+  const dia = c => !c.pago && c.venc < hoje ? hoje : String(c.venc).slice(0, 10);
+  const pad = n => String(n).padStart(2, '0');
+  const mesNome = new Date(y, m - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+  let g = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(x => `<div class="kc-dw">${x}</div>`).join('');
+  const first = new Date(y, m - 1, 1).getDay(), dim = fimMes.getDate();
+  for(let i = 0; i < first; i++) g += '<div class="kc-d e"></div>';
+  let falta = 0;
+  for(let d = 1; d <= dim; d++){
+    const ds = y + '-' + pad(m) + '-' + pad(d), L = V.filter(c => dia(c) === ds), op = L.filter(c => !c.pago);
+    const tot = op.reduce((a, c) => a + (Number(c.valor) || 0), 0); falta += tot;
+    const late = op.some(c => c.venc < hoje);
+    g += `<button class="kc-d${L.length ? ' has' : ''}${ds === hoje ? ' today' : ''}${ds === rmPagCalSel ? ' sel' : ''}${L.length && !op.length ? ' done' : ''}${late ? ' late' : ''}" onclick="rmPagCalSel='${ds}'; rmPagCalRender()"><span class="dn">${d}</span>`
+      + (L.length ? `<span class="kc-dots">${[...new Set(L.map(c => rmPagFornNome(c.nome)))].map(n => `<i style="background:${rmPagCor(n, nomes)}" title="${rmEscapeHtml(n)}"></i>`).join('')}</span><span class="c">${L.length} conta${L.length > 1 ? 's' : ''}</span><span class="t">${op.length ? rmPagMil(tot) : 'pago'}</span>` : '') + '</button>';
+  }
+  const Ls = V.filter(c => dia(c) === rmPagCalSel).sort((a, b) => !!a.pago - !!b.pago || String(a.nome).localeCompare(String(b.nome)));
+  const opS = Ls.filter(c => !c.pago).reduce((a, c) => a + (Number(c.valor) || 0), 0);
+  const tit = new Date(rmPagCalSel + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const det = `<div class="kc-det"><h3>${tit}</h3><div class="s">${Ls.length ? Ls.length + ' conta' + (Ls.length > 1 ? 's' : '') + (opS > 0 ? ' · falta pagar ' + rmFormatMoeda(opS) : ' · tudo pago') : 'Nenhuma conta neste dia.'}</div>`
+    + Ls.map(c => { const t = rmPagTipo(c), sub = [c.nf ? 'NF ' + rmEscapeHtml(c.nf) : '', c.parc && c.parc !== 'Todo mês' ? 'parcela ' + rmEscapeHtml(c.parc) : c.recId ? 'todo mês' : '', c.desc ? rmEscapeHtml(c.desc) : ''].filter(Boolean).join(' · ');
+      return `<div class="kc-it${c.pago ? ' p' : ''}" style="border-left-color:${rmPagCor(c.nome, nomes)}"><div class="nm"><span onclick="rmPagEditar('${rmJs(c.id)}')" style="cursor:pointer">${rmEscapeHtml(c.nome)}</span><span class="kc-tp ${t}">${t === 'J' ? 'CNPJ' : 'CPF'}</span>
+        <small${!c.pago && c.venc < hoje ? ' class="l"' : ''}>${!c.pago && c.venc < hoje ? 'venceu em ' + rmDataBR(c.venc) + (sub ? ' · ' : '') : c.pago ? 'paga em ' + rmDataBR(c.pago.data) + (sub ? ' · ' : '') : ''}${sub}</small></div>
+        <div class="v">${rmFormatMoeda(c.valor)}</div>${c.pago ? `<button onclick="rmPagDesfazer('${rmJs(c.id)}')">desfazer</button>` : pagaveis.has(c.id) ? `<button class="ok" onclick="rmPagPagar('${rmJs(c.id)}', this)">&#10004; Pagar</button>` : ''}</div>`; }).join('') + '</div>';
+  const w = {};
+  V.filter(c => !c.pago).forEach(c => { const d = new Date(dia(c) + 'T12:00:00'); const mo = new Date(d); mo.setDate(d.getDate() - ((d.getDay() + 6) % 7)); const k = rmComIso(mo); w[k] = w[k] || { J: 0, F: 0 }; w[k][rmPagTipo(c)] += Number(c.valor) || 0; });
+  const ks = Object.keys(w).sort().slice(0, 10), mx = Math.max(1, ...ks.map(k => w[k].J + w[k].F));
+  const f5 = x => pad(x.getDate()) + '/' + pad(x.getMonth() + 1);
+  const sem = ks.length ? ks.map(k => { const a = new Date(k + 'T12:00:00'), z = new Date(a); z.setDate(a.getDate() + 6);
+    return `<div class="kc-row"><span>${f5(a)} a ${f5(z)}</span><div class="tr"><span style="width:${w[k].J / mx * 100}%;background:#cfd3d7"></span><span style="width:${w[k].F / mx * 100}%;background:#ff6b63"></span></div><b>${rmFormatMoeda(w[k].J + w[k].F)}</b></div>`; }).join('') : '<div class="nf-vazio">Nada em aberto.</div>';
+  const tipoBt = (k, l, cor) => `<button class="${rmPagCalTipo === k ? 'on' : ''}" onclick="rmPagCalTipo='${k}'; rmPagCalRender()">${cor ? `<i style="background:${cor}"></i>` : ''}${l}</button>`;
+  box.innerHTML = `<div class="kc-bar"><button class="kc-nav" onclick="rmPagCalMesMais(-1)" aria-label="Mês anterior">&#8249;</button><h2>${mesNome.charAt(0).toUpperCase() + mesNome.slice(1)}</h2><button class="kc-nav" onclick="rmPagCalMesMais(1)" aria-label="Próximo mês">&#8250;</button>
+      <button class="kc-hj" onclick="rmPagCalMes=null; rmPagCalSel=null; rmPagCalRender()">Hoje</button>
+      <div class="kc-fl">${tipoBt('A', 'Todos')}${tipoBt('J', 'Só CNPJ', '#cfd3d7')}${tipoBt('F', 'Só CPF', '#ff6b63')}</div>
+      <button class="kc-hj" onclick="rmPagFornAbrir()">&#9881; Fornecedores CNPJ/CPF</button>
+      <div class="kc-emp">Fornecedor <select onchange="rmPagCalForn=this.value; rmPagCalRender()"><option value="">Todos os fornecedores</option>${nomes.map(n => `<option value="${rmEscapeHtml(n)}"${n === rmPagCalForn ? ' selected' : ''}>${rmEscapeHtml(n)}</option>`).join('')}</select></div></div>
+    <div class="kc-tot">Falta pagar em ${new Date(y, m - 1, 1).toLocaleDateString('pt-BR', { month: 'long' })}: <b>${rmFormatMoeda(falta)}</b></div>
+    <div class="kc-body"><div class="kc-cal">${g}</div>${det}</div>
+    <div class="kc-wk"><h3>Quanto falta pagar por semana <small>&#9632; CNPJ &nbsp; <span style="color:#ff6b63">&#9632; CPF</span></small></h3>${sem}</div>`;
+}
+function rmPagCalMesMais(n){
+  const [y, m] = (rmPagCalMes || rmHojeISO().slice(0, 7)).split('-').map(Number);
+  const d = new Date(y, m - 1 + n, 1); rmPagCalMes = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  const hoje = rmHojeISO(); rmPagCalSel = hoje.slice(0, 7) === rmPagCalMes ? hoje : rmPagCalMes + '-01';
+  rmPagCalRender();
+}
+function rmPagFornAbrir(){
+  const todas = rmPagContas(400), cont = {};
+  todas.forEach(c => { const n = rmPagFornNome(c.nome); if(!n) return; cont[n] = cont[n] || { ab: 0, tot: 0 }; cont[n].tot++; if(!c.pago) cont[n].ab++; });
+  const nomes = Object.keys(cont).sort(), sel = {}; nomes.forEach(n => sel[n] = ((rmPagForn.mapa || {})[n] || {}).t === 'F' ? 'F' : 'J');
+  window.__rmPagFornSel = sel;
+  rmPagOv('rm-pagf-ov', `<div class="cp pgf" onclick="event.stopPropagation()"><h3>Fornecedores: CNPJ ou CPF</h3>
+    <div class="sub">Escolha uma vez por fornecedor. Todas as contas dele seguem essa escolha, inclusive as que chegarem depois. Quem não for marcado é CNPJ.</div>
+    <div class="pgf-l">${nomes.map(n => `<div class="pgf-r"><div>${rmEscapeHtml(n)}<small>${cont[n].ab ? cont[n].ab + ' conta' + (cont[n].ab > 1 ? 's' : '') + ' em aberto' : 'nenhuma em aberto'}</small></div>
+      <div class="pgf-sg" data-n="${rmEscapeHtml(n)}"><button class="${sel[n] === 'J' ? 'j' : ''}" onclick="rmPagFornMarca(this, 'J')">CNPJ</button><button class="${sel[n] === 'F' ? 'f' : ''}" onclick="rmPagFornMarca(this, 'F')">CPF</button></div></div>`).join('') || '<div class="nf-vazio">Nenhum fornecedor ainda.</div>'}</div>
+    <div class="pe"><button onclick="rmPagFechar('rm-pagf-ov')">Cancelar</button><button class="pri" onclick="rmPagFornSalvar()">Salvar</button></div></div>`);
+}
+function rmPagFornMarca(btn, t){
+  const g = btn.parentElement, n = g.dataset.n; window.__rmPagFornSel[n] = t;
+  g.children[0].className = t === 'J' ? 'j' : ''; g.children[1].className = t === 'F' ? 'f' : '';
+}
+async function rmPagFornSalvar(){
+  const sel = window.__rmPagFornSel || {}, em = new Date().toISOString(), mapa = Object.assign({}, rmPagForn.mapa || {}), mud = [];
+  Object.entries(sel).forEach(([n, t]) => { const atual = (mapa[n] || {}).t === 'F' ? 'F' : 'J'; if(atual !== t){ mapa[n] = { t, em, por: rmNomeUsuario() }; mud.push(n + ': ' + (t === 'F' ? 'CPF' : 'CNPJ')); } });
+  rmPagFechar('rm-pagf-ov');
+  if(!mud.length) return;
+  rmPagForn = { mapa };
+  try{ localStorage.setItem('radicalMotos_pagForn', JSON.stringify(rmPagForn)); }catch(e){}
+  rmPagCalRender();
+  try{
+    const { data } = await rmSb.from('configuracoes').select('*').eq('id', 'contas-fornecedores').maybeSingle();
+    rmPagForn = rmPagFornJuntar(data && data.dados, rmPagForn);
+    const { error } = await rmSb.from('configuracoes').upsert({ id: 'contas-fornecedores', dados: rmPagForn });
+    if(error) throw error;
+    try{ localStorage.setItem('radicalMotos_pagForn', JSON.stringify(rmPagForn)); }catch(e){}
+    rmLog('Fornecedores CNPJ/CPF', '', mud.join(', '));
+    rmShowToast('Fornecedores salvos');
+  }catch(e){ alert('Não consegui salvar no servidor: ' + (e.message || e) + '\nFicou salvo neste aparelho; tente de novo com internet.'); }
+  rmPagCalRender();
 }
 function rmPagOv(id, html){
   let ov = document.getElementById(id); if(ov) ov.remove();
