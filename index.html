@@ -1716,6 +1716,14 @@
   .rm-user-nome small{font-weight:400; color:var(--rm-text-dim); font-size:11.5px;}
   .rm-user-acoes{display:flex; gap:6px; margin-top:6px;}
   .rm-user-acoes button{flex:1; padding:5px; font-size:12px; border:1px solid var(--rm-border); background:var(--rm-panel); color:var(--rm-text); cursor:pointer; border-radius:0;}
+  .rm-ap-per{display:flex; align-items:center; gap:4px; border:1px solid var(--rm-border); padding:0 4px 0 10px; background:var(--rm-panel);}
+  .rm-ap-per.on{border-color:#f2c230;}
+  .rm-ap-per span{font-size:12px; color:var(--rm-text-dim); white-space:nowrap;}
+  .rm-ap-per select{border:0; background:transparent; color:var(--rm-text); font-weight:600; font-size:14px; font-family:inherit; padding:10px 4px; cursor:pointer;}
+  .rm-ap-per select option{background:var(--rm-panel); color:var(--rm-text);}
+  .rm-ap-res{display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--rm-border); margin:0 0 12px; background:var(--rm-panel);}
+  .rm-ap-res div{padding:12px 16px; border-left:1px solid var(--rm-border);} .rm-ap-res div:first-child{border-left:0;}
+  .rm-ap-res span{display:block; font-size:12px; color:var(--rm-text-dim);} .rm-ap-res b{font-size:22px;} .rm-ap-res .v b{color:#ff6b63;} .rm-ap-res .ok b{color:#4fc27a;}
   .rm-us-top{display:flex; align-items:center; margin-bottom:12px; max-width:900px;} .rm-us-top h3{margin:0; font-size:18px;}
   .rm-us-top button{margin-left:auto; padding:10px 18px; background:var(--rm-accent); border:0; color:#fff; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit;}
   .rm-us-lista{max-width:900px;}
@@ -3425,7 +3433,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 14/12 às 22:20</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 14/12 às 22:28</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -4287,7 +4295,12 @@ function rmCarregarLib(nome){
             <option value="paga">Pagas</option>
             <option value="todas">Todas</option>
           </select>
+          <div class="rm-ap-per"><span>Vencimento em</span>
+            <select id="rm-fin-prom-mes" onchange="rmApMes()"><option value="">Todos os meses</option><option value="01">Janeiro</option><option value="02">Fevereiro</option><option value="03">Março</option><option value="04">Abril</option><option value="05">Maio</option><option value="06">Junho</option><option value="07">Julho</option><option value="08">Agosto</option><option value="09">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option></select>
+            <select id="rm-fin-prom-ano" onchange="rmRenderFinProm()"><option value="">Todos os anos</option></select>
+          </div>
         </div>
+        <div class="rm-ap-res" id="rm-fin-prom-res" style="display:none"></div>
         <div class="rm-table-wrap">
           <table class="rm-table">
             <colgroup><col style="width:120px"><col style="width:105px"><col><col style="width:150px"><col style="width:70px"><col style="width:110px"><col style="width:190px"><col style="width:230px"></colgroup>
@@ -8918,7 +8931,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202612142220; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202612142228; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -17246,18 +17259,53 @@ function rmPromSituacao(p){
   return p.vencimento < rmHojeISO() ? 'vencida' : 'aberta';
 }
 
+// filtro por mês/ano do vencimento
+const RM_MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function rmApMes(){
+  const m = document.getElementById('rm-fin-prom-mes'), a = document.getElementById('rm-fin-prom-ano');
+  if(m && a && m.value && !a.value) a.value = String(new Date().getFullYear());
+  rmRenderFinProm();
+}
+function rmApAnos(proms){
+  const a = document.getElementById('rm-fin-prom-ano'); if(!a) return;
+  const anos = new Set([String(new Date().getFullYear())]);
+  proms.forEach(n => n.parcelas.forEach(p => { const y = String(p.vencimento || '').slice(0, 4); if(/^\d{4}$/.test(y)) anos.add(y); }));
+  const lista = [...anos].sort().reverse(), atual = a.value;
+  const html = '<option value="">Todos os anos</option>' + lista.map(y => `<option value="${y}"${y === atual ? ' selected' : ''}>${y}</option>`).join('');
+  if(a.innerHTML !== html) a.innerHTML = html;
+}
 function rmRenderFinProm(){
   const body = document.getElementById('rm-fin-prom-body');
   if(!body) return;
   const q = (document.getElementById('rm-fin-prom-busca').value||'').trim().toLowerCase();
   const filtro = document.getElementById('rm-fin-prom-status').value;
+  const proms = rmLoadProms();
+  rmApAnos(proms);
+  const mes = (document.getElementById('rm-fin-prom-mes') || {}).value || '', ano = (document.getElementById('rm-fin-prom-ano') || {}).value || '';
+  const pref = ano ? ano + (mes ? '-' + mes : '') : '';
+  { const w = document.querySelector('#rm-view-fin-prom .rm-ap-per'); if(w) w.classList.toggle('on', !!pref); }
   const linhas = [];
-  rmLoadProms().forEach(nota => nota.parcelas.forEach(p => linhas.push({ nota, p, sit: rmPromSituacao(p) })));
+  proms.forEach(nota => nota.parcelas.forEach(p => linhas.push({ nota, p, sit: rmPromSituacao(p) })));
   const lista = linhas.filter(l =>
     (filtro === 'todas' || (filtro === 'pendentes' ? l.sit !== 'paga' : l.sit === filtro)) &&
+    (!pref || String(l.p.vencimento || '').startsWith(pref)) &&
     (!q || rmBuscaBate([l.nota.clienteNome, l.nota.refCodigo], q))
   ).sort((a,b) => filtro === 'paga' ? String(b.p.pagoEm).localeCompare(String(a.p.pagoEm)) : a.p.vencimento.localeCompare(b.p.vencimento));
   document.getElementById('rm-fin-prom-empty').style.display = lista.length ? 'none' : '';
+  { const res = document.getElementById('rm-fin-prom-res');
+    if(res){
+      if(!pref){ res.style.display = 'none'; }
+      else {
+        const quando = mes ? RM_MESES[Number(mes) - 1] + '/' + ano : ano;
+        const tit = { vencida: 'Notas vencidas em ', pendentes: 'Notas a receber em ', paga: 'Notas pagas com vencimento em ', todas: 'Notas com vencimento em ' }[filtro] || 'Notas em ';
+        const tot = lista.reduce((s, l) => s + (l.sit === 'paga' ? (Number(l.p.valor) || 0) : rmParcRestante(l.p)), 0);
+        const cli = new Set(lista.map(l => l.nota.clienteId || l.nota.clienteNome)).size;
+        res.innerHTML = `<div><span>${tit}${quando}</span><b>${lista.length}</b></div>
+          <div class="${filtro === 'paga' ? 'ok' : 'v'}"><span>${filtro === 'paga' ? 'Total pago' : filtro === 'vencida' ? 'Total vencido' : 'Total'} ${mes ? 'no mês' : 'no ano'}</span><b>${rmFormatMoeda(tot)}</b></div>
+          <div><span>Clientes diferentes</span><b>${cli}</b></div>`;
+        res.style.display = '';
+      }
+    } }
   const rot = { aberta:'Em aberto', vencida:'Vencida', paga:'Paga' };
   const listaOrdP = rmOrdAplicar('prom', lista);
   body.innerHTML = rmLimitar('prom', listaOrdP).map(({nota, p, sit}) => {
