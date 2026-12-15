@@ -3515,7 +3515,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 14/12 às 23:18</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 14/12 às 23:30</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -9015,7 +9015,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202612142318; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202612142330; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -12871,18 +12871,56 @@ function rmValeStatus(t){ const e = document.getElementById('rm-vale-status'); i
 async function rmValeSync(){
   try{
     const { data } = await rmSb.from('configuracoes').select('*').eq('id','vale').maybeSingle();
-    if(data && data.dados) rmVale = rmValeJuntar(data.dados, rmVale);
+    if(data && data.dados){ if(Object.keys(rmValeBase).length) rmValeProteger(data.dados); rmVale = rmValeJuntar(data.dados, rmVale); }
     rmValeGuardarLocal();
   }catch(e){}
 }
 let rmValeTimer = null;
 function rmValeAgendarSalvar(){ rmValeGuardarLocal(); rmValeStatus('salvando...'); clearTimeout(rmValeTimer); rmValeTimer = setTimeout(rmValeSalvar, 700); }
+// ---- proteção: nunca escrever por cima de um vale lançado em outro computador ----
+// Guarda como cada célula estava quando a pessoa começou a mexer nela. Na hora de salvar, se o servidor já tem
+// outra coisa nessa célula (escrita por outro aparelho depois), o que foi digitado vai para a próxima linha vazia.
+let rmValeBase = {};
+try{ rmValeBase = JSON.parse(localStorage.getItem('radicalMotos_valeBase')) || {}; }catch(e){}
+function rmValeBaseGuardar(){ try{ localStorage.setItem('radicalMotos_valeBase', JSON.stringify(rmValeBase)); }catch(e){} }
+function rmValeProteger(srv){
+  const sc = (srv && srv.celulas) || {}, movidos = [];
+  Object.keys(rmValeBase).forEach(k => {
+    const base = rmValeBase[k] || {}, loc = rmVale.celulas[k], sv = sc[k];
+    if(!loc || !sv) return;
+    const svV = String(sv.v || '').trim(), locV = String(loc.v || '').trim(), baseV = String(base.v || '').trim();
+    if(!svV || String(sv.t || '') === String(base.t || '') || svV === locV || svV === baseV) return; // ninguém mexeu nela em outro aparelho
+    const [r0, cid] = k.split(':');
+    rmVale.celulas[k] = sv; // fica o que o outro computador lançou
+    delete rmValeBase[k];
+    if(!locV){ movidos.push({ cid, de: +r0, para: null, v: '' }); return; } // tentou apagar: não apaga o do outro
+    const linhas = Math.max(rmVale.linhas || 0, (srv && srv.linhas) || 0);
+    const ocupada = r => String((rmVale.celulas[r + ':' + cid] || {}).v || '').trim() || String((sc[r + ':' + cid] || {}).v || '').trim();
+    let r = 0; while(r < linhas && ocupada(r)) r++;
+    if(r >= rmVale.linhas - 1) rmVale.linhas = r + 6;
+    rmVale.celulas[r + ':' + cid] = { v: loc.v, t: new Date().toISOString() };
+    movidos.push({ cid, de: +r0, para: r, v: loc.v });
+    try{ rmValeHistReg({ tipo:'cel', k: r + ':' + cid, cid, col: rmValeNomeCol(cid), linha: r + 1, de: '', para: loc.v }); }catch(e){}
+  });
+  if(movidos.length){
+    rmValeBaseGuardar();
+    const txt = movidos.map(m => m.para == null
+      ? `${rmValeNomeCol(m.cid)}, linha ${m.de + 1}: não apaguei, porque outro computador lançou um vale nela.`
+      : `${rmValeNomeCol(m.cid)}: a linha ${m.de + 1} já tinha um vale lançado por outro computador; o seu (${m.v}) foi para a linha ${m.para + 1}.`).join('\n');
+    setTimeout(() => { try{ rmValeRenderSeLivre(); rmAlerta(txt, { titulo: 'Vale protegido' }); }catch(e){} }, 50);
+  }
+  return movidos;
+}
 async function rmValeSalvar(){
   try{
     const { data } = await rmSb.from('configuracoes').select('*').eq('id','vale').maybeSingle();
+    rmValeProteger(data && data.dados);
+    const enviados = {}; Object.keys(rmValeBase).forEach(k => { enviados[k] = (rmVale.celulas[k] || {}).t; });
     rmVale = rmValeJuntar(data && data.dados, rmVale);
     const { error } = await rmSb.from('configuracoes').upsert({ id:'vale', dados: rmVale });
     if(error) throw error;
+    Object.keys(enviados).forEach(k => { if((rmVale.celulas[k] || {}).t === enviados[k]) delete rmValeBase[k]; });
+    rmValeBaseGuardar();
     rmValeGuardarLocal(); rmValeStatus('✔ salvo');
   }catch(e){ rmValeStatus('sem conexão — salvo neste aparelho, envia quando voltar'); clearTimeout(rmValeTimer); rmValeTimer = setTimeout(rmValeSalvar, 30000); }
 }
@@ -12922,8 +12960,9 @@ document.addEventListener('input', e => {
   const t = new Date().toISOString();
   if(i.dataset.col){ const c = rmVale.colunas.find(x => x.id === i.dataset.col); if(c){ c.nome = i.value; c.t = t; } }
   else {
-    const r = +i.dataset.r, cid = i.dataset.c;
-    rmVale.celulas[r + ':' + cid] = { v: i.value, t };
+    const r = +i.dataset.r, cid = i.dataset.c, k = r + ':' + cid;
+    if(!rmValeBase[k]){ const b = rmVale.celulas[k] || {}; rmValeBase[k] = { v: b.v || '', t: b.t || '' }; rmValeBaseGuardar(); }
+    rmVale.celulas[k] = { v: i.value, t };
     const td = document.querySelector(`#rm-vale td[data-tot="${cid}"]`); if(td) td.textContent = rmValeTotal(cid);
     if(r >= rmVale.linhas - 1 && i.value){ const antes = i.dataset.antes; i.dataset.antes = i.value; rmVale.linhas += 5; rmRenderVale(); const n = document.querySelector(`#rm-vale input[data-r="${r}"][data-c="${cid}"]`); if(n){ n.focus(); n.dataset.antes = antes || ''; n.setSelectionRange(n.value.length, n.value.length); } }
   }
@@ -13057,8 +13096,8 @@ setInterval(() => {
   const v = document.getElementById('rm-view-pla-vale');
   if(!v || !v.classList.contains('active') || !v.offsetParent || typeof rmUsuario === 'undefined' || !rmUsuario) return;
   if(document.activeElement && document.activeElement.closest && document.activeElement.closest('#rm-vale')) return;
-  rmValeSync().then(rmRenderVale);
-}, 60000);
+  rmValeSync().then(rmValeRenderSeLivre);
+}, 10000);
 
 // ===================== CHAT ENTRE USUÁRIOS =====================
 // Tabela "mensagens" (chat-supabase.sql). Cada um só lê as próprias conversas; nada é apagado.
@@ -14937,6 +14976,7 @@ async function rmGhValeLancar(cid, txt){
   for(let tent = 0; tent < 4; tent++){
     const { data, error } = await rmSb.from('configuracoes').select('*').eq('id', 'vale').maybeSingle();
     if(error) throw error;
+    rmValeProteger(data && data.dados);
     rmVale = rmValeJuntar(data && data.dados, rmVale);
     let r = 0; while(r < rmVale.linhas && String((rmVale.celulas[r + ':' + cid] || {}).v || '').trim()) r++;
     if(r >= rmVale.linhas - 1) rmVale.linhas = r + 6;
