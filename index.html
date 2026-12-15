@@ -1724,6 +1724,43 @@
   .rm-ap-res{display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--rm-border); margin:0 0 12px; background:var(--rm-panel);}
   .rm-ap-res div{padding:12px 16px; border-left:1px solid var(--rm-border);} .rm-ap-res div:first-child{border-left:0;}
   .rm-ap-res span{display:block; font-size:12px; color:var(--rm-text-dim);} .rm-ap-res b{font-size:22px;} .rm-ap-res .v b{color:#ff6b63;} .rm-ap-res .ok b{color:#4fc27a;}
+  .rm-fu-top{display:flex; align-items:center; gap:10px; margin-bottom:14px;} .rm-fu-top input{flex:1; max-width:420px;}
+  .rm-fu-top .rm-fu-novo{padding:10px 18px; background:var(--rm-accent); border:0; color:#fff; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit;}
+  .rm-fu-h{font-size:12px; color:var(--rm-text-dim); margin:18px 0 6px; text-transform:uppercase; letter-spacing:.05em;}
+  .rm-fu-row{display:grid; grid-template-columns:44px minmax(0,1.4fr) 100px 120px 150px minmax(0,1.3fr) 140px; gap:14px; align-items:center; padding:12px 14px; border:1px solid var(--rm-border); background:var(--rm-panel); margin-bottom:-1px; cursor:pointer;}
+  .rm-fu-row:hover{background:var(--rm-panel-2);} .rm-fu-row.off{opacity:.55;}
+  .rm-fu-av{width:44px; height:44px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; background:var(--rm-panel-2); border:1px solid var(--rm-border);}
+  .rm-fu-n b{display:block; font-size:15px;} .rm-fu-n span{font-size:12.5px; color:var(--rm-text-dim);}
+  .rm-fu-tag{font-size:12px; font-weight:700; padding:4px 9px; border:1px solid var(--rm-border); justify-self:start;}
+  .rm-fu-c span{display:block; font-size:11px; color:var(--rm-text-dim); text-transform:uppercase; letter-spacing:.04em;} .rm-fu-c b{font-size:13.5px; font-weight:600; word-break:break-word;}
+  .rm-fu-pix{display:flex; align-items:center; gap:8px; flex-wrap:wrap;} .rm-fu-pix button, .rm-fu-cp{padding:3px 8px; border:1px solid #f2c230; background:transparent; color:#f2c230; font-weight:700; font-size:11.5px; cursor:pointer; font-family:inherit;}
+  @media (max-width:1000px){ .rm-fu-row{grid-template-columns:44px 1fr auto;} .rm-fu-row .rm-fu-c{grid-column:2 / -1;} }
+  .rm-fi{width:980px; max-width:96vw; height:680px; max-height:94vh; background:var(--rm-panel); border:1px solid var(--rm-border); display:flex; flex-direction:column; color:var(--rm-text);}
+  .rm-fi-hd{display:flex; align-items:center; gap:14px; padding:16px 22px; border-bottom:1px solid var(--rm-border);}
+  .rm-fi-hd .rm-fu-av{width:54px; height:54px; font-size:22px;} .rm-fi-hd h3{margin:0; font-size:20px;} .rm-fi-hd .s{font-size:13px; color:var(--rm-text-dim); margin-top:2px;}
+  .rm-fi-hd .x{margin-left:auto; font-size:28px; background:none; border:0; color:var(--rm-text-dim); cursor:pointer;}
+  .rm-fi-body{flex:1; display:grid; grid-template-columns:330px 1fr; min-height:0;}
+  .rm-fi-l{border-right:1px solid var(--rm-border); padding:10px 20px 16px; overflow:auto;}
+  .rm-fi-l label{display:block; font-size:12px; color:var(--rm-text-dim); margin:9px 0 3px;}
+  .rm-fi-l input, .rm-fi-l select{width:100%; box-sizing:border-box; padding:9px 10px; background:var(--rm-bg); border:1px solid var(--rm-border); color:var(--rm-text); font-weight:600; font-size:14px; font-family:inherit;}
+  .rm-fi-l .pix{display:grid; grid-template-columns:96px 1fr auto; gap:6px;} .rm-fi-l .pix .rm-fu-cp{padding:0 10px; font-size:13px;}
+  .rm-fi-l .two{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .rm-fi-l .info{font-size:12px; color:var(--rm-text-dim); margin-top:4px;}
+  .rm-fi-r{padding:14px 22px; overflow:auto;}
+  .rm-fi-tabs{display:flex; border-bottom:1px solid var(--rm-border); margin-bottom:8px; flex-wrap:wrap;}
+  .rm-fi-tabs button{padding:9px 14px; font-weight:600; font-size:13.5px; color:var(--rm-text-dim); background:none; border:0; cursor:pointer; font-family:inherit;}
+  .rm-fi-tabs button.on{color:var(--rm-text); box-shadow:inset 0 -2px 0 var(--rm-accent);}
+  .rm-fi-t{width:100%; border-collapse:collapse; font-size:13px;}
+  .rm-fi-t th{font-size:11px; text-transform:uppercase; color:var(--rm-text-dim); text-align:left; padding:7px 6px; border-bottom:1px solid var(--rm-border); font-weight:600;}
+  .rm-fi-t td{padding:9px 6px; border-bottom:1px solid var(--rm-border);} .rm-fi-t .r{text-align:right;} .rm-fi-t .neg{color:#ff6b63;} .rm-fi-t .fd{color:#f2c230;}
+  .rm-fi-vazio{color:var(--rm-text-dim); padding:18px 4px;}
+  .rm-fi-an{display:flex; gap:8px; margin:4px 0 12px;} .rm-fi-an textarea{flex:1; height:56px; padding:9px 10px; background:var(--rm-bg); border:1px solid var(--rm-border); color:var(--rm-text); font-size:14px; font-family:inherit; resize:vertical;}
+  .rm-fi-an button{padding:0 16px; background:var(--rm-accent); border:0; color:#fff; font-weight:700; font-size:13.5px; cursor:pointer; font-family:inherit;}
+  .rm-fi-nt{border-bottom:1px solid var(--rm-border); padding:10px 2px;} .rm-fi-nt .d{font-size:12px; color:var(--rm-text-dim); margin-bottom:3px;} .rm-fi-nt .d b{color:var(--rm-text); font-weight:600;} .rm-fi-nt .t{font-size:14px; line-height:1.4; white-space:pre-wrap;}
+  .rm-fi-ft{border-top:1px solid var(--rm-border); padding:12px 22px; display:flex; gap:10px; align-items:center;}
+  .rm-fi-ft button{padding:11px 20px; border:1px solid var(--rm-border); background:transparent; color:var(--rm-text); font-weight:600; font-size:14px; cursor:pointer; font-family:inherit;}
+  .rm-fi-ft .pri{background:var(--rm-accent); border-color:var(--rm-accent); color:#fff; margin-left:auto;}
+  @media (max-width:800px){ .rm-fi-body{grid-template-columns:1fr; overflow:auto;} .rm-fi-l{border-right:0; border-bottom:1px solid var(--rm-border); overflow:visible;} .rm-fi-r{overflow:visible;} }
   .rm-us-top{display:flex; align-items:center; margin-bottom:12px; max-width:900px;} .rm-us-top h3{margin:0; font-size:18px;}
   .rm-us-top button{margin-left:auto; padding:10px 18px; background:var(--rm-accent); border:0; color:#fff; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit;}
   .rm-us-lista{max-width:900px;}
@@ -3433,7 +3470,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 14/12 às 22:28</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 14/12 às 22:48</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -4336,6 +4373,7 @@ function rmCarregarLib(nome){
         <button class="rm-subnav-btn" id="rm-btn-rel-hist" onclick="rmComSetModo('hist')"><span class="rm-subnav-icon">&#128197;</span><span>Pagamentos de comissão</span></button>
         <button class="rm-subnav-btn" id="rm-btn-rel-prod" onclick="rmComSetModo('prod')"><span class="rm-subnav-icon">&#128230;</span><span>Vendas de produtos</span></button>
         <button class="rm-subnav-btn" id="rm-btn-rel-ret" onclick="rmComSetModo('ret')"><span class="rm-subnav-icon">&#128260;</span><span>Retornos</span></button>
+        <button class="rm-subnav-btn" id="rm-btn-rel-func" onclick="rmComSetModo('func')"><span class="rm-subnav-icon">&#128101;</span><span>Funcionários</span></button>
       </div>
       <div class="rm-view active">
         <h1 class="rm-title" id="rm-com-titulo">Comissão dos mecânicos</h1>
@@ -4369,6 +4407,7 @@ function rmCarregarLib(nome){
       </div>
       <div class="rm-view" id="rm-view-com-prod"><h1 class="rm-title">Vendas de produtos</h1><div id="rm-rp"></div></div>
       <div class="rm-view" id="rm-view-com-ret"><h1 class="rm-title">Relatório de retornos (garantia)</h1><div id="rm-ret-rel"></div></div>
+      <div class="rm-view" id="rm-view-com-func"><h1 class="rm-title">Funcionários</h1><div id="rm-fu-box"></div></div>
       <div class="rm-view" id="rm-view-com-hist">
         <h1 class="rm-title">Pagamentos de comissão</h1>
         <div id="rm-com-hist"></div>
@@ -8931,7 +8970,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202612142228; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202612142248; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -10190,7 +10229,7 @@ function rmTogglePermUsuario(id, perm, marcado){
 // ===================== SUBABAS POR USUÁRIO =====================
 // Em perfis.permissoes ficam, além das abas (tipo Personalizado), as subabas BLOQUEADAS: "!sub:<id do botão>".
 // Quem não tem nada bloqueado continua vendo tudo como antes.
-const RM_SUB_SO_ADMIN = ['rm-btn-fin-caixa', 'rm-btn-cfg-usuarios', 'rm-btn-cfg-registro', 'rm-btn-cfg-recuperar'];
+const RM_SUB_SO_ADMIN = ['rm-btn-fin-caixa', 'rm-btn-cfg-usuarios', 'rm-btn-cfg-registro', 'rm-btn-cfg-recuperar', 'rm-btn-rel-func'];
 // subabas que começam FECHADAS para funcionário: só vê quem o administrador liberar ("+sub:<id>")
 const RM_SUB_OPTIN = ['rm-btn-fin-pagar'];
 function rmSubNega(u, id){ return RM_SUB_OPTIN.includes(id) ? !((u && u.permissoes) || []).includes('+sub:' + id) : rmSubBloqueadas(u).includes(id); }
@@ -10239,6 +10278,219 @@ rmSubTravar('rmCliqueNovaRecepcao', () => 'rm-btn-reception');
 rmSubTravar('rmAbrirRecepcaoRapida', () => 'rm-btn-reception');
 rmSubTravar('rmCliqueCadastroProduto', () => 'rm-btn-produtos-cadastro');
 { const orig = window.rmSetSection; window.rmSetSection = function(){ const r = orig.apply(this, arguments); try{ rmSubAplicar(); }catch(e){} try{ rmPdvCor(); }catch(e){} try{ if(!rmPag && rmPagPode()) rmPagCarregar(); else rmPagBadge(); }catch(e){} return r; }; }
+
+// ===================== RELATÓRIO > FUNCIONÁRIOS =====================
+// Cadastro de cada funcionário em configuracoes('funcionarios'). Nada é apagado: quem sai fica marcado com a data de saída.
+// O histórico vem da comissão: pagamentos (rmCom.pagamentos), comissões por quinzena e o fundo, pelo "nome no sistema".
+let rmFu = { lista: [] };
+try{ rmFu = JSON.parse(localStorage.getItem('radicalMotos_funcionarios')) || rmFu; }catch(e){}
+let rmFuBusca = '', rmFuAtual = null, rmFuAba = 'pag';
+function rmFuJuntar(a, b){
+  const m = new Map();
+  [...((a && a.lista) || []), ...((b && b.lista) || [])].forEach(x => {
+    if(!x || !x.id) return; const y = m.get(x.id);
+    if(!y){ m.set(x.id, x); return; }
+    const novo = String(x.atualizadoEm || '') > String(y.atualizadoEm || '') ? x : y, velho = novo === x ? y : x;
+    const notas = new Map(); [...(velho.notas || []), ...(novo.notas || [])].forEach(n => { if(n && n.id) notas.set(n.id, n); });
+    m.set(x.id, Object.assign({}, novo, { notas: [...notas.values()] }));
+  });
+  return { lista: [...m.values()] };
+}
+function rmFuGuardarLocal(){ try{ localStorage.setItem('radicalMotos_funcionarios', JSON.stringify(rmFu)); }catch(e){} }
+async function rmFuSync(){
+  try{ const { data } = await rmSb.from('configuracoes').select('*').eq('id', 'funcionarios').maybeSingle(); if(data && data.dados) rmFu = rmFuJuntar(data.dados, rmFu); rmFuGuardarLocal(); }catch(e){}
+}
+async function rmFuSalvarItem(item){
+  item.atualizadoEm = new Date().toISOString();
+  rmFu.lista = rmFu.lista.filter(x => x.id !== item.id).concat([item]);
+  rmFuGuardarLocal();
+  try{
+    const { data } = await rmSb.from('configuracoes').select('*').eq('id', 'funcionarios').maybeSingle();
+    rmFu = rmFuJuntar(data && data.dados, rmFu);
+    const { error } = await rmSb.from('configuracoes').upsert({ id: 'funcionarios', dados: rmFu });
+    if(error) throw error;
+    rmFuGuardarLocal();
+  }catch(e){ console.warn('funcionários (fica no aparelho, envia depois):', e); }
+}
+function rmFuAbrirAba(){ rmFuRender(); rmFuSync().then(() => { const v = document.getElementById('rm-view-com-func'); if(v && v.classList.contains('active')) rmFuRender(); }); }
+const RM_FU_PIX = ['CPF', 'CNPJ', 'Telefone', 'E-mail', 'Aleatória'];
+function rmFuNomesSistema(){
+  return [...new Set(rmLoadMecanicos().map(m => rmComNome(typeof m === 'string' ? m : m.nome))
+    .concat(rmLoad().map(o => rmComNome(o.mecanico))).concat(Object.keys(rmCom.mecanicos || {})).concat(Object.keys(rmCom.vendedores || {}))
+    .concat(rmLoadVendas().map(v => rmComNome(v.vendedor))).concat((rmCom.pagamentos || []).map(p => p.mecanico))
+    .concat((rmUsuariosCache || []).map(u => rmComNome(u.nome))).filter(Boolean))].sort();
+}
+function rmFuTempo(de, ate){
+  if(!de) return ''; const a = new Date(de + 'T12:00:00'), b = ate ? new Date(ate + 'T12:00:00') : new Date();
+  let m = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth()); if(b.getDate() < a.getDate()) m--;
+  if(m < 0) return ''; const y = Math.floor(m / 12), r = m % 12;
+  return y ? y + ' ano' + (y > 1 ? 's' : '') + (r ? ' e ' + r + (r > 1 ? ' meses' : ' mês') : '') : r ? r + (r > 1 ? ' meses' : ' mês') : 'menos de 1 mês';
+}
+function rmFuMesAno(d){ return d ? String(d).slice(5, 7) + '/' + String(d).slice(0, 4) : '—'; }
+function rmFuEhMec(f){ return f.funcao === 'Mecânico'; }
+function rmFuSalario(f){ if(rmFuEhMec(f) && f.salTipo !== 'mes'){ const s = rmComSalario(f.sis); if(s > 0) return s; } return Number(f.salario) || 0; }
+function rmFuRecebeTxt(f){ return f.recebe === '5' ? 'todo dia 5' : f.recebe === 'outro' ? (f.recebeDia ? 'todo dia ' + f.recebeDia : '') : 'dia 15 e dia 1º'; }
+function rmFuPagamentos(f){ return f.sis ? (rmCom.pagamentos || []).filter(p => rmComAlvo(p.mecanico) === f.sis || p.mecanico === f.sis).sort((a, b) => String(b.de || b.em).localeCompare(String(a.de || a.em))) : []; }
+function rmFuCopiar(txt){
+  const ok = () => rmShowToast('Chave Pix copiada');
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(() => rmFuCopiarVelho(txt, ok));
+  else rmFuCopiarVelho(txt, ok);
+}
+function rmFuCopiarVelho(txt, ok){ const t = document.createElement('textarea'); t.value = txt; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){ alert(txt); } t.remove(); }
+function rmFuRender(){
+  const box = document.getElementById('rm-fu-box'); if(!box) return;
+  if(!rmComLiberado()){ box.innerHTML = rmComTravaHtml(); if(!rmVgSenhaHash) rmVgSyncSenha().then(() => { if(rmVgSenhaHash && !rmComLiberado()) box.innerHTML = rmComTravaHtml(); }); setTimeout(() => { const i = document.getElementById('rm-com-senha-in'); if(i && box.offsetParent) i.focus(); }, 30); return; }
+  const q = rmFuBusca.trim().toLowerCase();
+  const todos = rmFu.lista.filter(f => !q || rmBuscaBate([f.nome, f.sis, f.funcao], q)).sort((a, b) => String(a.nome).localeCompare(String(b.nome)));
+  const ativos = todos.filter(f => !f.saida), sairam = todos.filter(f => f.saida);
+  const linha = f => {
+    const ult = rmFuPagamentos(f).slice().sort((a, b) => String(b.em).localeCompare(String(a.em)))[0];
+    const sal = rmFuSalario(f);
+    return `<div class="rm-fu-row${f.saida ? ' off' : ''}" onclick="rmFuAbrir('${rmJs(f.id)}')">
+      <div class="rm-fu-av">${rmEscapeHtml(String(f.nome || '?').trim().charAt(0))}</div>
+      <div class="rm-fu-n"><b>${rmEscapeHtml(f.nome || '')}</b><span>${f.sis ? 'no sistema: ' + rmEscapeHtml(f.sis) : 'sem nome no sistema'}</span></div>
+      <span class="rm-fu-tag">${rmEscapeHtml(f.funcao || '—')}</span>
+      <div class="rm-fu-c">${f.saida ? `<span>Trabalhou</span><b>${rmFuMesAno(f.entrada)} a ${rmFuMesAno(f.saida)}</b>` : `<span>Na loja desde</span><b>${rmFuMesAno(f.entrada)}${f.entrada ? ' · ' + rmFuTempo(f.entrada) : ''}</b>`}</div>
+      <div class="rm-fu-c"><span>Salário · recebe</span><b>${!f.saida && sal > 0 ? rmFormatMoeda(sal).replace(',00', '') + (f.salTipo === 'mes' ? '/mês' : '/quinz.') + ' · ' + rmFuRecebeTxt(f) : '—'}</b></div>
+      <div class="rm-fu-c"><span>Pix</span><b class="rm-fu-pix">${f.pix ? rmEscapeHtml(f.pix) + ` <button onclick="event.stopPropagation(); rmFuCopiar('${rmJs(f.pix)}')">Copiar</button>` : '—'}</b></div>
+      <div class="rm-fu-c"><span>Último pagamento</span><b>${ult ? rmDataBR(String(ult.em).slice(0, 10)).slice(0, 5) + ' · ' + rmFormatMoeda(ult.valor) : '—'}</b></div>
+    </div>`;
+  };
+  box.innerHTML = `<div class="rm-fu-top"><input class="rm-search" placeholder="Buscar funcionário..." value="${rmEscapeHtml(rmFuBusca)}" oninput="rmFuBusca=this.value; rmFuRender(); const i=document.querySelector('#rm-fu-box .rm-search'); i.focus(); i.setSelectionRange(i.value.length, i.value.length);">
+      <div style="display:flex; gap:8px; margin-left:auto; align-items:center;">${rmComLkHtml()}<button class="rm-fu-novo" onclick="rmFuAbrir('')">+ Novo funcionário</button></div></div>
+    ${rmFu.lista.length ? `<div class="rm-fu-h">Ativos · ${ativos.length}</div>${ativos.map(linha).join('') || '<div class="rm-fi-vazio">Ninguém encontrado.</div>'}
+      ${sairam.length ? `<div class="rm-fu-h">Saíram da loja · ${sairam.length}</div>${sairam.map(linha).join('')}` : ''}`
+      : '<div class="rm-fi-vazio" style="padding:30px 4px;">Nenhum funcionário cadastrado ainda. Clique em "+ Novo funcionário".</div>'}`;
+}
+function rmFuAbrir(id){
+  const f = id ? rmFu.lista.find(x => x.id === id) : null;
+  rmFuAtual = f ? JSON.parse(JSON.stringify(f)) : { id: 'fu' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), novo: true, nome: '', sis: '', funcao: 'Mecânico', pixTipo: 'CPF', pix: '', entrada: '', tel: '', salario: 0, salTipo: 'quinzena', recebe: '15e1', recebeDia: '', notas: [] };
+  if(f && rmFuEhMec(f) && f.salTipo !== 'mes' && rmComSalario(f.sis) > 0) rmFuAtual.salario = rmComSalario(f.sis);
+  rmFuAba = 'pag';
+  let ov = document.getElementById('rm-fi-ov'); if(ov) ov.remove();
+  ov = document.createElement('div'); ov.id = 'rm-fi-ov'; ov.className = 'cp-ov';
+  ov.onclick = e => { if(e.target === ov) ov.remove(); };
+  document.body.appendChild(ov);
+  rmFuFicha();
+}
+function rmFuLer(){
+  const g = id => (document.getElementById(id) || {}).value || '', f = rmFuAtual; if(!f) return;
+  f.nome = g('rm-fi-nome').trim().toUpperCase(); f.sis = g('rm-fi-sis'); f.funcao = g('rm-fi-funcao');
+  f.pixTipo = g('rm-fi-pixtipo'); f.pix = g('rm-fi-pix').trim(); f.entrada = g('rm-fi-entrada'); f.tel = g('rm-fi-tel').trim();
+  f.salario = Math.max(0, rmParseMoeda(g('rm-fi-sal')) || 0); f.salTipo = g('rm-fi-saltipo'); f.recebe = g('rm-fi-recebe'); f.recebeDia = g('rm-fi-recdia').replace(/\D/g, '').slice(0, 2);
+}
+function rmFuFicha(){
+  const ov = document.getElementById('rm-fi-ov'), f = rmFuAtual; if(!ov || !f) return;
+  const r = ov.querySelector('.rm-fi-r'), topo = r ? r.scrollTop : 0;
+  const nomes = rmFuNomesSistema(); if(f.sis && !nomes.includes(f.sis)) nomes.unshift(f.sis);
+  const sel = (id, ops, v, extra) => `<select id="${id}"${extra || ''}>${ops.map(o => Array.isArray(o) ? o : [o, o]).map(([k, l]) => `<option value="${rmEscapeHtml(k)}"${k === v ? ' selected' : ''}>${rmEscapeHtml(l)}</option>`).join('')}</select>`;
+  const sal = rmFuSalario(f);
+  const sub = [f.funcao, f.entrada ? (f.saida ? 'trabalhou de ' + rmDataBR(f.entrada) + ' a ' + rmDataBR(f.saida) : 'na loja desde ' + rmDataBR(f.entrada) + ' (' + rmFuTempo(f.entrada) + ')') : '', !f.saida && sal > 0 ? rmFormatMoeda(sal) + (f.salTipo === 'mes' ? ' por mês' : ' por quinzena') + ' · recebe ' + rmFuRecebeTxt(f) : ''].filter(Boolean).join(' · ');
+  let R = '';
+  if(f.novo) R = '<div class="rm-fi-vazio">Preencha o cadastro e clique em Salvar. O histórico aparece aqui depois.</div>';
+  else if(rmFuAba === 'pag'){
+    const pg = rmFuPagamentos(f);
+    R = pg.length ? `<table class="rm-fi-t"><thead><tr><th>Período</th><th class="r">Comissão</th><th class="r">Salário</th><th class="r">Desconto</th><th class="r">Vale</th><th class="r">Recebeu</th><th>Pago em</th></tr></thead><tbody>${pg.map(p => {
+        const com = p.comissao != null ? Number(p.comissao) : (p.salario ? Number(p.valor) - Number(p.salario) : Number(p.valor));
+        return `<tr><td>${p.de ? rmDataBR(p.de).slice(0, 5) + ' a ' + rmDataBR(p.ate) : '—'}${(p.modo || 'mec') === 'vend' ? ' <small style="color:var(--rm-text-dim)">(vendas)</small>' : ''}</td><td class="r">${rmFmtNum(com)}</td><td class="r">${Number(p.salario) > 0 ? rmFmtNum(p.salario) : '—'}</td>
+          <td class="r neg">${Number(p.desconto) > 0 ? rmFmtNum(p.desconto) : '—'}</td><td class="r neg">${Number(p.vale) > 0 ? rmFmtNum(p.vale) : '—'}</td><td class="r"><b>${rmFmtNum(p.valor)}</b></td><td>${rmDataBR(String(p.em).slice(0, 10)).slice(0, 5)}${p.por ? ' por ' + rmEscapeHtml(p.por) : ''}</td></tr>`; }).join('')}</tbody></table>`
+      : `<div class="rm-fi-vazio">${f.sis ? 'Nenhum pagamento registrado para ' + rmEscapeHtml(f.sis) + '.' : 'Escolha o "Nome no sistema" para ver o histórico.'}</div>`;
+  } else if(rmFuAba === 'com'){
+    R = f.sis ? rmFuComissoesHtml(f) : '<div class="rm-fi-vazio">Escolha o "Nome no sistema" para ver as comissões.</div>';
+  } else if(rmFuAba === 'fundo'){
+    const mov = [];
+    Object.entries(rmCom.ajustes || {}).forEach(([per, p]) => { const v = Number((p[f.sis] || {}).fundo) || 0; if(v > 0) mov.push({ ord: per.split('|')[0], txt: 'Quinzena ' + per.split('|').map(rmDataBR).join(' a '), v }); });
+    (rmCom.fundoEntregas || []).filter(x => x.mecanico === f.sis).forEach(x => mov.push({ ord: String(x.em).slice(0, 10), txt: 'Presente entregue em ' + rmDataHoraBR(x.em) + (x.por ? ' por ' + x.por : ''), v: -Number(x.valor) || 0 }));
+    mov.sort((a, b) => b.ord.localeCompare(a.ord));
+    R = `<div style="display:flex; justify-content:space-between; align-items:center; border:1px solid #f2c230; padding:12px 14px; margin:4px 0 10px;"><span style="font-size:12px; text-transform:uppercase; color:var(--rm-text-dim);">Guardado até hoje</span><b style="font-size:24px; color:#f2c230;">${rmFormatMoeda(f.sis ? rmComFundoSaldo(f.sis) : 0)}</b></div>`
+      + (mov.length ? `<table class="rm-fi-t"><tbody>${mov.map(m => `<tr><td>${rmEscapeHtml(m.txt)}</td><td class="r ${m.v < 0 ? 'neg' : 'fd'}"><b>${m.v < 0 ? '- ' + rmFmtNum(-m.v) : '+ ' + rmFmtNum(m.v)}</b></td></tr>`).join('')}</tbody></table>` : '<div class="rm-fi-vazio">Nada guardado ainda. O fundo é lançado na Comissão mecânicos.</div>');
+  } else {
+    const ns = (f.notas || []).slice().sort((a, b) => String(b.em).localeCompare(String(a.em)));
+    R = `<div class="rm-fi-an"><textarea id="rm-fi-nota" placeholder="Escreva uma anotação: combinado, advertência, adiantamento..."></textarea><button onclick="rmFuAnotar()">+ Anotar</button></div>`
+      + (ns.length ? ns.map(n => `<div class="rm-fi-nt"><div class="d"><b>${rmDataBR(String(n.em).slice(0, 10))}</b>${n.por ? ' · por ' + rmEscapeHtml(n.por) : ''}</div><div class="t">${rmEscapeHtml(n.txt)}</div></div>`).join('') : '<div class="rm-fi-vazio">Nenhuma anotação ainda.</div>');
+  }
+  const tab = (k, l) => `<button class="${rmFuAba === k ? 'on' : ''}" onclick="rmFuLer(); rmFuAba='${k}'; rmFuFicha()">${l}</button>`;
+  ov.innerHTML = `<div class="rm-fi" onclick="event.stopPropagation()">
+    <div class="rm-fi-hd"><div class="rm-fu-av">${rmEscapeHtml(String(f.nome || '+').trim().charAt(0) || '+')}</div><div><h3>${f.novo ? 'Novo funcionário' : rmEscapeHtml(f.nome)}</h3><div class="s">${rmEscapeHtml(sub)}</div></div><button class="x" onclick="document.getElementById('rm-fi-ov').remove()" aria-label="Fechar">&times;</button></div>
+    <div class="rm-fi-body"><div class="rm-fi-l">
+      <label>Nome completo</label><input id="rm-fi-nome" value="${rmEscapeHtml(f.nome)}" autocapitalize="characters" placeholder="Ex.: KAWAN SOUZA ALVES">
+      <label>Nome no sistema</label>${sel('rm-fi-sis', [['', '— escolha —']].concat(nomes), f.sis, ` onchange="rmFuLer(); rmFuFicha()"`)}<div class="info">O nome usado nas OS e na comissão. É assim que o histórico aparece aqui.</div>
+      <label>Função</label>${sel('rm-fi-funcao', ['Mecânico', 'Vendedor', 'Outro'], f.funcao)}
+      <label>Chave Pix</label><div class="pix">${sel('rm-fi-pixtipo', RM_FU_PIX, f.pixTipo)}<input id="rm-fi-pix" value="${rmEscapeHtml(f.pix || '')}" autocapitalize="none"><button type="button" class="rm-fu-cp" onclick="const v=document.getElementById('rm-fi-pix').value.trim(); if(v) rmFuCopiar(v)">&#128203; Copiar</button></div>
+      <label>Salário atual</label><div class="two"><input id="rm-fi-sal" inputmode="decimal" value="${rmFormatMoeda(f.salario || 0)}" onfocus="this.select()">${sel('rm-fi-saltipo', [['quinzena', 'por quinzena'], ['mes', 'por mês']], f.salTipo)}</div>
+      <label>Recebe o pagamento</label>${sel('rm-fi-recebe', [['15e1', 'Dia 15 e dia 1º (quinzena)'], ['5', 'Todo dia 5 (mês)'], ['outro', 'Outro dia...']], f.recebe, ` onchange="document.getElementById('rm-fi-recdia').style.display = this.value === 'outro' ? '' : 'none'"`)}
+      <input id="rm-fi-recdia" inputmode="numeric" placeholder="Dia do mês (ex.: 10)" value="${rmEscapeHtml(f.recebeDia || '')}" style="margin-top:6px;${f.recebe === 'outro' ? '' : ' display:none;'}">
+      ${f.funcao === 'Mecânico' ? '<div class="info">Para mecânico pago por quinzena, o salário é o mesmo de "Porcentagens e salários" da comissão: mudou aqui, muda lá.</div>' : ''}
+      <label>Data que entrou na loja</label><input id="rm-fi-entrada" type="date" value="${rmEscapeHtml(f.entrada || '')}">
+      <label>Telefone <small>(opcional)</small></label><input id="rm-fi-tel" inputmode="tel" value="${rmEscapeHtml(f.tel || '')}">
+    </div><div class="rm-fi-r">${f.novo ? '' : `<div class="rm-fi-tabs">${tab('pag', 'Pagamentos')}${tab('com', 'Comissões por quinzena')}${tab('fundo', 'Fundo')}${tab('notas', 'Anotações')}</div>`}${R}</div></div>
+    <div class="rm-fi-ft">${f.novo ? '' : f.saida ? `<button onclick="rmFuSaida(false)">Voltou para a loja</button>` : `<button onclick="rmFuSaida(true)">Saiu da loja</button>`}<button onclick="document.getElementById('rm-fi-ov').remove()" style="${f.novo ? 'margin-left:auto;' : 'margin-left:auto;'}">Cancelar</button><button class="pri" style="margin-left:0" onclick="rmFuSalvar()">Salvar</button></div></div>`;
+  const r2 = ov.querySelector('.rm-fi-r'); if(r2) r2.scrollTop = topo;
+}
+// comissões das últimas 12 quinzenas (calcula sem mexer no período escolhido na tela)
+function rmFuComissoesHtml(f){
+  const h = new Date(); let y = h.getFullYear(), m = h.getMonth(), q = h.getDate() <= 14 ? 1 : 2;
+  const modo = rmFuEhMec(f) ? 'mec' : 'vend', linhas = [];
+  const salvoModo = rmComModo, salvoR = rmComRangeForcado;
+  try{
+    rmComModo = modo;
+    for(let i = 0; i < 12; i++){
+      const r = rmQuinzena(y, m, q); rmComRangeForcado = r;
+      const g = rmComCalcular().find(x => x.mec === f.sis);
+      const de = rmComIso(r.start), ate = rmComIso(new Date(r.end.getTime() - 1));
+      const pago = (rmCom.pagamentos || []).find(p => (p.mecanico === f.sis) && p.de === de && p.ate === ate && (p.modo || 'mec') === modo);
+      linhas.push({ de, ate, base: g ? g.base : 0, com: g ? g.com : 0, notas: g ? g.docs.length : 0, pago, atual: i === 0 });
+      if(q === 2) q = 1; else { q = 2; m--; if(m < 0){ m = 11; y--; } }
+    }
+  } finally { rmComModo = salvoModo; rmComRangeForcado = salvoR; }
+  return `<table class="rm-fi-t"><thead><tr><th>Quinzena</th><th class="r">Notas</th><th class="r">${modo === 'mec' ? 'Mão de obra' : 'Peças'}</th><th class="r">Comissão</th><th>Situação</th></tr></thead><tbody>${linhas.map(l => `<tr><td>${rmDataBR(l.de).slice(0, 5)} a ${rmDataBR(l.ate)}</td><td class="r">${l.notas}</td><td class="r">${rmFmtNum(l.base)}</td><td class="r"><b>${rmFmtNum(l.com)}</b></td>
+    <td>${l.pago ? `<span class="rm-prom-sit rm-prom-sit-paga">Pago ${rmDataBR(String(l.pago.em).slice(0, 10)).slice(0, 5)}</span>` : l.atual ? '<span class="rm-prom-sit rm-prom-sit-aberta">Em andamento</span>' : l.com > 0 ? '<span class="rm-prom-sit rm-prom-sit-vencida">A pagar</span>' : '—'}</td></tr>`).join('')}</tbody></table>
+    <div class="info" style="font-size:12px; color:var(--rm-text-dim); margin-top:8px;">Mesma conta da ${modo === 'mec' ? 'Comissão mecânicos' : 'Comissão vendedores'}, quinzena por quinzena.</div>`;
+}
+async function rmFuSalvar(){
+  rmFuLer(); const f = rmFuAtual; if(!f) return;
+  if(!f.nome){ alert('Digite o nome completo.'); document.getElementById('rm-fi-nome').focus(); return; }
+  if(f.recebe === 'outro' && !(Number(f.recebeDia) >= 1 && Number(f.recebeDia) <= 31)){ alert('Digite o dia do pagamento (1 a 31).'); return; }
+  if(f.sis && rmFu.lista.some(x => x.id !== f.id && x.sis === f.sis && !x.saida)){ alert('Já tem outro funcionário com o nome no sistema ' + f.sis + '.'); return; }
+  const era = rmFu.lista.find(x => x.id === f.id), novo = !!f.novo; delete f.novo;
+  // mecânico por quinzena: o salário é o mesmo da comissão
+  if(f.sis && rmFuEhMec(f) && f.salTipo === 'quinzena' && Math.abs(rmComSalario(f.sis) - f.salario) > 0.004){
+    rmCom.mecanicos = rmCom.mecanicos || {}; rmCom.mecanicos[f.sis] = Object.assign({}, rmCom.mecanicos[f.sis] || {}, { salario: f.salario || '' });
+    rmComSalvar(); rmLog('Alterou salário do mecânico', f.sis, (f.salario ? rmFormatMoeda(f.salario) : 'sem salário') + ' por quinzena (Funcionários)');
+  }
+  await rmFuSalvarItem(f);
+  rmLog(novo ? 'Cadastrou funcionário' : 'Alterou funcionário', f.nome, f.sis || '');
+  rmShowToast(novo ? 'Funcionário cadastrado' : 'Funcionário salvo');
+  if(novo){ rmFuAtual = JSON.parse(JSON.stringify(f)); rmFuFicha(); } else { const ov = document.getElementById('rm-fi-ov'); if(ov) ov.remove(); }
+  rmFuRender();
+  void era;
+}
+async function rmFuAnotar(){
+  const t = (document.getElementById('rm-fi-nota') || {}).value || ''; if(!t.trim()) return;
+  rmFuLer();
+  const base = rmFu.lista.find(x => x.id === rmFuAtual.id); if(!base){ alert('Salve o cadastro antes de anotar.'); return; }
+  const n = { id: 'an' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), em: new Date().toISOString(), por: rmNomeUsuario(), txt: t.trim().toUpperCase() };
+  const item = Object.assign({}, base, { notas: (base.notas || []).concat([n]) });
+  await rmFuSalvarItem(item);
+  rmFuAtual.notas = item.notas; rmFuFicha();
+  rmLog('Anotação de funcionário', base.nome, n.txt.slice(0, 80));
+}
+async function rmFuSaida(sai){
+  const base = rmFu.lista.find(x => x.id === (rmFuAtual || {}).id); if(!base) return;
+  let data = '';
+  if(sai){
+    data = await rmPerguntar('Data em que ' + base.nome + ' saiu da loja (dd/mm/aaaa):', { titulo: 'Saiu da loja', sim: 'Confirmar', valor: rmDataBR(rmHojeISO()) });
+    if(data == null) return;
+    const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(data).trim()); if(!m){ alert('Data inválida. Use dd/mm/aaaa.'); return; }
+    data = m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+  } else if(!(await rmConfirmar(base.nome + ' voltou a trabalhar na loja?', { titulo: 'Voltou para a loja', sim: 'Voltou' }))) return;
+  const item = Object.assign({}, base, { saida: sai ? data : '' });
+  if(!sai) item.notas = (base.notas || []).concat([{ id: 'an' + Date.now().toString(36), em: new Date().toISOString(), por: rmNomeUsuario(), txt: 'VOLTOU PARA A LOJA (SAÍDA ANTERIOR: ' + rmDataBR(base.saida) + ')' }]);
+  await rmFuSalvarItem(item);
+  rmLog(sai ? 'Funcionário saiu da loja' : 'Funcionário voltou para a loja', base.nome, sai ? rmDataBR(data) : '');
+  const ov = document.getElementById('rm-fi-ov'); if(ov) ov.remove();
+  rmFuRender();
+}
 
 // ----- tela "Acesso" de um usuário (e "Meu menu" do administrador) -----
 const RM_AC_EXTRAS = [['+cancelar','Pode cancelar venda e OS paga'],['+retorno','Pode marcar OS como retorno de garantia (sem cobrança)'],['+compras','Pode ver o histórico de compras dos produtos (preço pago)'],['+gaveta','Pode abrir a gaveta de dinheiro pelo botão (sem venda)'],['+local3d','Pode mudar a localização dos produtos pelo 3D'],['+vendacasada','Pode cadastrar venda casada (PDV)']];
@@ -10373,11 +10625,13 @@ function rmComSetModo(m){
   if(bPr) bPr.classList.toggle('active', m === 'prod'); if(vPr) vPr.classList.toggle('active', m === 'prod');
   const bRet = document.getElementById('rm-btn-rel-ret'), vRet = document.getElementById('rm-view-com-ret');
   if(bRet) bRet.classList.toggle('active', m === 'ret'); if(vRet) vRet.classList.toggle('active', m === 'ret');
+  const bFu = document.getElementById('rm-btn-rel-func'), vFu = document.getElementById('rm-view-com-func');
+  if(bFu) bFu.classList.toggle('active', m === 'func'); if(vFu) vFu.classList.toggle('active', m === 'func');
   const vCom = document.getElementById('rm-com-conteudo').closest('.rm-view'), vHist = document.getElementById('rm-view-com-hist');
-  vCom.classList.toggle('active', m !== 'hist' && m !== 'ret' && m !== 'prod'); vHist.classList.toggle('active', m === 'hist');
-  if(m === 'hist' || m === 'ret' || m === 'prod'){
+  vCom.classList.toggle('active', m !== 'hist' && m !== 'ret' && m !== 'prod' && m !== 'func'); vHist.classList.toggle('active', m === 'hist');
+  if(m === 'hist' || m === 'ret' || m === 'prod' || m === 'func'){
     document.getElementById('rm-btn-rel-mec').classList.remove('active'); document.getElementById('rm-btn-rel-vend').classList.remove('active');
-    if(m === 'hist') rmComHistRender(); else if(m === 'prod') rmRpRender(); else rmRetRelRender();
+    if(m === 'hist') rmComHistRender(); else if(m === 'prod') rmRpRender(); else if(m === 'func') rmFuAbrirAba(); else rmRetRelRender();
     return;
   }
   rmComModo = m; rmComAberto = null;
@@ -10429,7 +10683,9 @@ function rmComPerc(mec){
 
 // quinzenas: 1 a 14 (paga dia 15) e 15 ao último dia (paga dia 1º do mês seguinte)
 function rmQuinzena(ano, mes, q){ return q === 1 ? { start:new Date(ano, mes, 1), end:new Date(ano, mes, 15) } : { start:new Date(ano, mes, 15), end:new Date(ano, mes + 1, 1) }; }
+let rmComRangeForcado = null;
 function rmComRange(){
+  if(rmComRangeForcado) return rmComRangeForcado;
   const modo = (document.getElementById('rm-com-periodo') || {}).value || 'q:atual';
   const h = new Date(), y = h.getFullYear(), m = h.getMonth(), q = h.getDate() <= 14 ? 1 : 2;
   if(modo === 'q:atual') return rmQuinzena(y, m, q);
@@ -10579,7 +10835,7 @@ async function rmComConferirSenha(){
   rmComRenderAtual();
 }
 function rmComTrancar(){ rmComLiberadoAte = 0; rmComOcultos.clear(); rmComSoTotal = false; rmComVista = 'ctl'; rmComRenderAtual(); }
-function rmComRenderAtual(){ const ia = document.getElementById('rm-ia'); if(ia && ia.offsetParent) rmRenderIa(); const vp = document.getElementById('rm-view-com-prod'); if(vp && vp.classList.contains('active')){ rmRpRender(); return; } if(rmComModo === 'hist') rmComHistRender(); else rmRenderComissao(); }
+function rmComRenderAtual(){ const ia = document.getElementById('rm-ia'); if(ia && ia.offsetParent) rmRenderIa(); { const vf = document.getElementById('rm-view-com-func'); if(vf && vf.classList.contains('active')){ rmFuRender(); return; } } const vp = document.getElementById('rm-view-com-prod'); if(vp && vp.classList.contains('active')){ rmRpRender(); return; } if(rmComModo === 'hist') rmComHistRender(); else rmRenderComissao(); }
 setInterval(() => {
   if(rmComLiberadoAte && !rmComLiberado()){ rmComLiberadoAte = 0; rmComRenderAtual(); return; }
   if(!rmComLiberado()) return;
@@ -13624,7 +13880,7 @@ function rmCopiaAbrir(){
   });
 }
 function rmCopiaMontar(){
-  const cfg = [['pedido', typeof rmPedido !== 'undefined' ? rmPedido : null], ['vale', typeof rmVale !== 'undefined' ? rmVale : null], ['lembretes', typeof rmLem !== 'undefined' ? rmLem : null], ['cobrancas', typeof rmCob !== 'undefined' ? rmCob : null],
+  const cfg = [['pedido', typeof rmPedido !== 'undefined' ? rmPedido : null], ['vale', typeof rmVale !== 'undefined' ? rmVale : null], ['lembretes', typeof rmLem !== 'undefined' ? rmLem : null], ['cobrancas', typeof rmCob !== 'undefined' ? rmCob : null], ['funcionarios', typeof rmFu !== 'undefined' ? rmFu : null],
     ['familias', typeof rmFam !== 'undefined' ? rmFam : null], ['comissoes', typeof rmCom !== 'undefined' ? rmCom : null], ['conciliacao', typeof rmConc !== 'undefined' ? rmConc : null]]
     .filter(([, d]) => d).map(([id, dados]) => ({ id, dados: JSON.parse(JSON.stringify(dados)) }));
   return { app:'radical-motos', versao:2, geradoEm: new Date().toISOString(), origem:'copia-automatica', usuario: rmNomeUsuario(),
@@ -15651,6 +15907,7 @@ const RM_ABA_ICONES = {
   'rm-btn-rel-vend':'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L21 7H6"/>',
   'rm-btn-rel-prod':'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
   'rm-btn-rel-ret':'<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>',
+  'rm-btn-rel-func':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   'rm-btn-fin-pagar':'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
   'rm-btn-rel-hist':'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M9 15l2 2 4-4"/>',
   'rm-btn-cfg-empresa':'<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2 21h20"/><path d="M8 8h3M8 12h3M8 16h3"/>',
