@@ -3380,7 +3380,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 12/12 às 22:47</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 14/12 às 22:13</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -8873,7 +8873,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202612122247; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202612142213; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -16546,7 +16546,6 @@ function rmOsPromMudou(id){
 // Conta que se repete: um modelo "pagar-rec-<id>"; cada mês aparece sozinho e só vira linha
 // ("pagar-r-<modelo>-<AAAA-MM>") quando é paga, alterada ou pulada. Boletos de nota: "pagar-nf-<chave>-<n>".
 let rmPag = null, rmPagFiltro = 'aberto', rmPagBusca = '', rmPagNfDups = null, rmPagNfGravar = null;
-const RM_PAG_FORMAS = ['Pix / transferência', 'Boleto no banco', 'Dinheiro do caixa', 'Cartão'];
 function rmPagPode(){ return !!rmUsuario && rmSubPode('rm-btn-fin-pagar'); }
 async function rmPagCarregar(){
   if(!rmSb || !rmPagPode()) return;
@@ -16628,7 +16627,7 @@ function rmPagRender(){
       <div class="pg-pc">${rmEscapeHtml(c.parc || '—')}</div>
       <div class="pg-vl">${rmFormatMoeda(c.valor)}</div>
       <div class="pg-st"><span class="pg-tag ${s}">${sitTxt[s]}</span></div>
-      <div class="pg-ac">${p ? `<button class="pg-des" onclick="rmPagDesfazer('${rmJs(c.id)}')">desfazer</button>` : `<button class="pg-bt" onclick="rmPagPagarAbrir('${rmJs(c.id)}')">&#10004; Pagar</button>`}</div></div>`;
+      <div class="pg-ac">${p ? `<button class="pg-des" onclick="rmPagDesfazer('${rmJs(c.id)}')">desfazer</button>` : `<button class="pg-bt" onclick="rmPagPagar('${rmJs(c.id)}', this)">&#10004; Pagar</button>`}</div></div>`;
   };
   const corpo = grupos.filter(g => g[1].length).map(([t, l]) => `<div class="pg-grp">${t}<small>${l.length} · ${rmFormatMoeda(soma(l))}</small></div>${l.map(linha).join('')}`).join('');
   const recs = (rmPag || []).filter(r => r.tipo === 'rec' && !r.removida && !(r.ate && r.ate < rmHojeISO().slice(0, 7)));
@@ -16646,53 +16645,26 @@ function rmPagOv(id, html){
 }
 function rmPagFechar(id){ const ov = document.getElementById(id); if(ov) ov.remove(); }
 function rmPagChip(btn){ btn.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn)); }
-// ----- pagar -----
-function rmPagPagarAbrir(id){
-  const c = rmPagContas().find(x => x.id === id); if(!c) return;
-  rmPagOv('rm-pag-ov', `<div class="cp pgm" onclick="event.stopPropagation()"><h3>&#10004; Pagar conta</h3>
-    <div class="sub">${rmEscapeHtml(c.nome)}${c.nf ? ' · NF ' + rmEscapeHtml(c.nf) : ''}${c.parc && c.parc !== 'Todo mês' ? ' · parcela ' + rmEscapeHtml(c.parc) : ''} · vence ${rmDataBR(c.venc)}</div>
-    <label class="rt-lab">Valor pago</label><input class="rt-txt pg-val" id="rm-pag-val" inputmode="decimal" autocomplete="off" value="${rmFormatMoeda(c.valor)}">
-    <label class="rt-lab">Como pagou?</label><div class="rt-chips pg-chips" id="rm-pag-forma">${RM_PAG_FORMAS.map(f => `<button type="button" onclick="rmPagChip(this); rmPagInfo()">${f}</button>`).join('')}</div>
-    <label class="rt-lab">Data do pagamento</label><input class="rt-txt" type="date" id="rm-pag-data" value="${rmHojeISO()}" max="${rmHojeISO()}" onchange="rmPagInfo()">
-    <div class="rt-info" id="rm-pag-info"></div>
-    <div class="pe"><button onclick="rmPagFechar('rm-pag-ov')">Voltar</button><button class="pri pg-ok" id="rm-pag-ok" onclick="rmPagPagar('${rmJs(id)}')">&#10004; Confirmar pagamento</button></div></div>`);
-  rmPagInfo();
-}
-function rmPagInfo(){
-  const el = document.getElementById('rm-pag-info'); if(!el) return;
-  const f = document.querySelector('#rm-pag-forma button.on'), dia = (document.getElementById('rm-pag-data') || {}).value || rmHojeISO();
-  el.innerHTML = f && f.textContent === 'Dinheiro do caixa' ? '&#128176; A saída entra no <b>Caixa do dia ' + rmDataBR(dia).slice(0, 5) + '</b>, como despesa "Conta paga".'
-    : 'Fica registrado quem pagou, quando e como. Se pagar um valor diferente (juros ou desconto), mude o valor acima.';
-}
-async function rmPagPagar(id){
-  const c = rmPagContas().find(x => x.id === id); if(!c) return;
-  const v = rmParseMoeda(document.getElementById('rm-pag-val').value);
-  if(!(v > 0)){ alert('Digite o valor pago.'); document.getElementById('rm-pag-val').focus(); return; }
-  const fb = document.querySelector('#rm-pag-forma button.on'); if(!fb){ alert('Escolha como pagou.'); return; }
-  const data = document.getElementById('rm-pag-data').value || rmHojeISO();
+// ----- pagar: um clique (todas as contas são pagas pelo banco) -----
+let rmPagPagando = new Set();
+async function rmPagPagar(id, btn){
+  const c = rmPagContas().find(x => x.id === id); if(!c || rmPagPagando.has(id)) return;
   if(navigator.onLine === false){ alert('Para pagar precisa de internet.'); return; }
-  const btn = document.getElementById('rm-pag-ok'); btn.disabled = true;
+  rmPagPagando.add(id); if(btn){ btn.disabled = true; btn.textContent = 'Pagando...'; }
   try{
-    const { data: r } = await rmSb.from('configuracoes').select('*').eq('id', c.id).maybeSingle();
-    if(r && r.dados && r.dados.pago){ alert('Essa conta já foi paga por ' + (r.dados.pago.por || 'outro aparelho') + '.'); rmPagFechar('rm-pag-ov'); rmPagCarregar(); return; }
-  }catch(e){}
-  const pago = { valor: v, forma: fb.textContent, data, por: rmNomeUsuario(), em: new Date().toISOString() };
-  if(pago.forma === 'Dinheiro do caixa'){
-    const cx = rmCxDados && rmCxDados[data];
-    if(cx && cx.fechamento){ alert('O caixa do dia ' + rmDataBR(data) + ' já foi fechado. Escolha outra forma ou outra data.'); btn.disabled = false; return; }
-    const m = { tipo: 'despesa', valor: v, motivo: 'Conta paga', desc: (c.nome + (c.nf ? ' · NF ' + c.nf : '') + (c.parc && c.parc !== 'Todo mês' ? ' · ' + c.parc : '')).toUpperCase(), por: rmNomeUsuario(), em: new Date().toISOString(), conta: c.id };
-    const mid = rmUid(), cid = rmCxId(data) + '-r-' + mid;
-    const { error } = await rmSb.from('configuracoes').upsert({ id: cid, dados: m });
-    if(error){ alert('Não consegui lançar no caixa: ' + (error.message || error)); btn.disabled = false; return; }
-    pago.caixaId = cid; pago.caixaMov = m;
-    try{ if(cx) (cx.retiradas = cx.retiradas || []).push(Object.assign({ id: mid, dia: data }, m)); }catch(e){}
+    try{
+      const { data: r } = await rmSb.from('configuracoes').select('*').eq('id', c.id).maybeSingle();
+      if(r && r.dados && r.dados.pago){ alert('Essa conta já foi paga por ' + (r.dados.pago.por || 'outro aparelho') + '.'); rmPagCarregar(); return; }
+    }catch(e){}
+    const v = Number(c.valor) || 0;
+    const pago = { valor: v, forma: 'Boleto no banco', data: rmHojeISO(), por: rmNomeUsuario(), em: new Date().toISOString() };
+    if(!await rmPagGravar(Object.assign({}, c, { pago }))) return;
+    rmLog('Pagou conta', c.nome, rmFormatMoeda(v) + ' · ' + pago.forma + (c.nf ? ' · NF ' + c.nf : '') + (c.parc ? ' · ' + c.parc : '') + ' · venc. ' + rmDataBR(c.venc));
+    rmShowToast('Conta paga: ' + c.nome + ' · ' + rmFormatMoeda(v));
+  } finally {
+    rmPagPagando.delete(id);
+    rmPagRender();
   }
-  const nova = Object.assign({}, c, { pago });
-  if(!await rmPagGravar(nova)){ btn.disabled = false; return; }
-  rmLog('Pagou conta', c.nome, rmFormatMoeda(v) + ' · ' + pago.forma + (c.nf ? ' · NF ' + c.nf : '') + (c.parc ? ' · ' + c.parc : '') + ' · venc. ' + rmDataBR(c.venc));
-  rmPagFechar('rm-pag-ov');
-  rmShowToast('Conta paga: ' + c.nome + ' · ' + rmFormatMoeda(v));
-  rmPagRender();
 }
 async function rmPagDesfazer(id){
   const c = (rmPag || []).find(x => x.id === id); if(!c || !c.pago) return;
