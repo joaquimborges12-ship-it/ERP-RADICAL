@@ -54,7 +54,6 @@
     flex-shrink:0;
   }
 
-
   .rm-nav{
     display:flex; gap:2px; align-items:center; background:var(--rm-panel-2);
     border:1px solid var(--rm-border); border-radius:10px; padding:3px;
@@ -66,8 +65,6 @@
   .rm-sync-dot.rm-sync-offline{background:var(--rm-red);}
   .rm-settings-wrap{position:relative;}
 
-
-
   .rm-sidebar-toggle svg, .rm-sidebar-expand svg{width:18px; height:18px; fill:currentColor; display:block;}
   .rm-settings-menu{
     display:none; position:absolute; top:44px; right:0; background:var(--rm-panel);
@@ -75,9 +72,6 @@
     box-shadow:0 8px 20px rgba(0,0,0,0.12); z-index:30; flex-direction:column; gap:2px;
   }
   .rm-settings-menu.show{display:flex;}
-
-
-
 
   .rm-nav-btn{
     font-family:var(--rm-font-body); font-size:13px; font-weight:600;
@@ -123,18 +117,9 @@
     font-weight:700; padding:3px 9px; border-radius:20px; text-transform:uppercase; letter-spacing:0.03em;
   }
 
-
-
   /* Barra de adicionar item */
   .rm-pdv-toggles-row{display:flex; gap:28px; flex-wrap:wrap; margin-bottom:22px;}
   .rm-pdv-toggles-row .rm-pdv-modo-toggle{margin-bottom:0;}
-
-
-
-
-
-
-
 
   .rm-pdv-add-btn{
     background:var(--rm-accent); color:var(--rm-accent-ink); border:none; border-radius:9px;
@@ -171,10 +156,6 @@
 
   .rm-pdv-cart-item-subtotal{font-weight:700; font-size:14px;}
 
-
-
-
-
   .rm-pdv-hero-lines{
     width:100%; margin-top:12px; padding-top:12px; border-top:1px solid var(--rm-border);
     display:flex; flex-direction:column; gap:6px;
@@ -183,19 +164,12 @@
   .rm-pdv-hero-line b{color:var(--rm-text); font-weight:700; font-size:15px;}
   .rm-pdv-hero-line#rm-pdv-desconto-line.rm-pdv-desconto-ativo b{color:var(--rm-red);}
 
-
-
-
-
-
-
   .rm-pdv-pagamento-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
   .rm-pdv-pag-btn{
     background:var(--rm-panel); border:1px solid var(--rm-border); border-radius:9px; padding:12px 10px;
     font-size:13px; font-weight:700; color:var(--rm-text-dim); cursor:pointer; text-align:center;
   }
   .rm-pdv-pag-btn.active{background:var(--rm-accent); color:var(--rm-accent-ink); border-color:var(--rm-accent);}
-
 
   #rm-pdv-troco-linha{font-weight:500;}
   #rm-pdv-troco-linha.rm-pdv-troco-ok{color:var(--rm-green); font-weight:700;}
@@ -214,10 +188,6 @@
   }
   .rm-pdv-finalizar:active{transform:scale(0.99);}
 
-  @media (max-width:900px){
-
-
-  }
   .rm-subnav{
     display:flex; gap:4px; align-items:stretch; background:var(--rm-panel);
     border:1px solid var(--rm-border); border-radius:12px; padding:8px;
@@ -496,9 +466,7 @@
   .cc-it{display:flex; gap:12px; align-items:center; background:var(--rm-panel); border:1px solid var(--rm-border); padding:8px; cursor:pointer}
   .cc-it:hover{border-color:var(--rm-text)}
   .cc-it img, .cc-sf{width:72px; height:54px; object-fit:cover; flex-shrink:0; background:var(--rm-bg); display:flex; align-items:center; justify-content:center; font-size:24px}
-  .cc-tx{min-width:0; flex:1} .cc-tx b{display:block; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .cc-tx span{display:block; font-size:13px; color:var(--rm-text-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .cc-dir{text-align:right; flex-shrink:0; font-size:12.5px} .cc-dir b{display:block; font-size:14px}
+
   .cc-st{display:inline-block; font-size:11px; font-weight:800; padding:2px 7px; text-transform:uppercase; margin-top:3px}
   .cc-st.p{background:#fff1d6; color:#9a6a00} .cc-st.e{background:#e3f4ea; color:#2e8b57} .cc-st.r{background:#e7eefb; color:#2e6fd0}
   .cc-mais{width:100%; padding:12px; font-weight:700; cursor:pointer}
@@ -676,8 +644,6 @@
   table.rm-table tbody tr:last-child td{border-bottom:none;}
   table.rm-table tbody tr:nth-child(even){background:rgba(0,0,0,0.018);}
   table.rm-table tbody tr:hover{background:var(--rm-panel-2);}
-
-
 
   .rm-lista-foto-icon{
     display:inline-flex; align-items:center; justify-content:center; font-size:11px;
@@ -888,8 +854,7 @@
   .rm-com-ver-chip{padding:6px 11px; border:1px solid var(--rm-border); background:transparent; color:var(--rm-text-dim); font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; margin:0; width:auto;}
   .rm-com-ver-chip.on{border-color:var(--rm-text); color:var(--rm-text); background:var(--rm-panel);}
   .rm-com-ver-todos{padding:6px 10px; border:0; background:transparent; color:var(--rm-accent); font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; margin:0; width:auto;}
-  .rm-com-ver-so{margin-left:auto; display:flex; align-items:center; gap:7px; padding:6px 11px; border:1px solid var(--rm-border); font-size:13px; font-weight:600; cursor:pointer; color:var(--rm-text); text-transform:none;}
-  .rm-com-ver-so input{margin:0; width:15px; height:15px;}
+
   .rm-com-vista{display:inline-flex; border:1px solid var(--rm-border); margin-left:auto;}
   .rm-com-vista button{background:transparent; border:0; color:var(--rm-text-dim); padding:7px 13px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit;}
   .rm-com-vista button.on{background:var(--rm-accent); color:#fff;}
@@ -908,9 +873,7 @@
   .rm-cm-wrap{max-width:560px; margin:4px auto 0;}
   .rm-cm-esc{display:block; width:100%; margin:8px 0; padding:14px; font-size:18px; font-weight:800; background:transparent; border:1px solid #f2c230; color:var(--rm-text); cursor:pointer; font-family:inherit;}
   .rm-cm-esc:hover{background:rgba(242,194,48,.1);}
-  .rm-cm-sel{display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-bottom:14px;}
-  .rm-cm-sel button{padding:9px 16px; border:1px solid var(--rm-border); background:transparent; color:var(--rm-text-dim); font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;}
-  .rm-cm-sel button.on{border-color:#f2c230; color:var(--rm-text); box-shadow:inset 0 0 0 1px #f2c230;}
+
   .rm-cm-card{border:1px solid var(--rm-border); background:var(--rm-panel);}
   .rm-cm-top{padding:22px 26px 18px; border-bottom:1px solid var(--rm-border);}
   .rm-cm-nome{font-size:30px; font-weight:800;}
@@ -938,7 +901,7 @@
   .rm-fd-ent input{width:120px; text-align:right; font-weight:700; font-size:15px; padding:9px 10px; background:var(--rm-bg); border:1px solid #f2c230; color:#f2c230; font-family:inherit;}
   .rm-fd-ent button{padding:11px 18px; border:1px solid var(--rm-border); background:transparent; color:var(--rm-text); font-size:14px; font-weight:600; cursor:pointer; font-family:inherit;}
   .rm-fd-ent .pri{background:#f2c230; color:#111; border-color:#f2c230; font-weight:800;}
-  .rm-com-ver-so.on{border-color:var(--rm-accent);}
+
   .rs-pg .n b{font-weight:700;} .rs-pg .n small{display:block; color:#888; font-size:12.5px; margin-top:2px;}
   .rs-pg .n i{font-style:normal; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.03em; margin-left:8px; padding:2px 6px; vertical-align:2px;}
   .rs-pg .n i.ok{background:#e3f4e8; color:#1e7d3a;} .rs-pg .n i.pa{background:#fdf1d8; color:#9a6b00;}
@@ -1011,7 +974,6 @@
   .rm-modal.rm-modal-large .rm-modal-body{display:grid; grid-template-columns:1fr 1fr; gap:0 32px; align-items:start;}
   .rm-modal.rm-modal-large .rm-modal-col{display:flex; flex-direction:column;}
   .rm-modal-header-actions{display:flex; align-items:center; gap:8px; flex-shrink:0;}
-
 
   .rm-modal-header{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;}
   .rm-modal-title{font-family:var(--rm-font-display); font-size:20px; font-weight:600;}
@@ -1231,7 +1193,6 @@
 
     .rm-header-right{ flex-direction:column; align-items:stretch; width:100%; gap:0; flex:1; min-height:0; flex-wrap:nowrap; }
 
-
     /* itens do menu: ícone + título + descrição, separados por linhas */
     .rm-nav{
       flex-direction:column; align-items:stretch; background:transparent; padding:0; gap:0;
@@ -1438,11 +1399,6 @@
   .rm-os-item .rm-autocomplete-item:hover{background:#f2f2f2;}
   .rm-os-item .rm-autocomplete-tel, .rm-os-item .rm-autocomplete-empty{color:#777;}
 
-
-
-
-
-
   .rm-prom-cfg{margin-top:10px; border:1px solid var(--rm-border); background:var(--rm-panel); padding:10px;}
   .rm-prom-cfg-row{display:flex; gap:10px; flex-wrap:wrap;}
   .rm-prom-cfg-row label{display:flex; flex-direction:column; font-size:12px; gap:4px; flex:1; min-width:110px; color:var(--rm-text);}
@@ -1455,17 +1411,6 @@
   .rm-prom-sit-parcial{background:#fff3cd; color:#7a5b00;}
   .rm-prom-pg-hist{margin-top:8px; border-top:1px dashed var(--rm-border); padding-top:6px; font-size:13px;}
   .rm-prom-pg-hist div{display:flex; justify-content:space-between; padding:2px 0; color:var(--rm-text-dim);}
-
-
-
-
-
-
-
-
-
-
-  .rm-pe-soma{font-size:13px; padding:8px 10px; background:#dff0d8; color:#3c763d; margin-bottom:12px;}
 
   .rm-pe2-resumo{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px;}
   .rm-pe2-resumo div{border:1px solid var(--rm-border); padding:8px 10px; display:flex; flex-direction:column; gap:2px;}
@@ -1547,29 +1492,7 @@
   .rm-fmt-card button{padding:12px; font-size:15px; border:1px solid var(--rm-border); background:var(--rm-panel); color:var(--rm-text); cursor:pointer; text-align:left; border-radius:0; font-family:inherit;}
   .rm-fmt-card button:hover{background:var(--rm-panel-2);}
   .rm-fmt-card .rm-fmt-cancel{text-align:center; font-size:13px; color:var(--rm-text-dim);}
-  .rm-ped-grid{display:grid; grid-template-columns:1.15fr 1fr; gap:20px; align-items:start;}
-  .rm-ped-col{background:var(--rm-panel); border:1px solid var(--rm-border); padding:14px;}
-  .rm-ped-tit{font-weight:700; font-size:15px; margin-bottom:10px;}
-  .rm-ped-tit span{font-weight:400; font-size:13px; color:var(--rm-text-dim);}
-  .rm-ped-livre-row{display:flex; gap:6px; margin-bottom:12px;}
-  .rm-ped-livre-row .rm-input{margin:0;}
-  .rm-ped-item{display:flex; align-items:flex-start; gap:8px; padding:8px 0; border-bottom:1px solid var(--rm-border);}
-  .rm-ped-item input[type=checkbox]{width:18px; height:18px; margin-top:8px;}
-  .rm-ped-ok{opacity:0.5;} .rm-ped-ok b{text-decoration:line-through;}
-  .rm-ped-qtd{width:58px; padding:7px 6px; text-align:center; font-size:15px; font-weight:700; border:1px solid var(--rm-border); border-radius:0; background:#fff; color:#333;}
-  .rm-ped-nome{flex:1; min-width:0; font-size:13px;}
-  .rm-ped-det{font-size:11.5px; color:var(--rm-text-dim); margin-top:2px;}
-  .rm-ped-obs{width:100%; margin-top:4px; padding:4px 6px; font-size:12px; border:1px dashed var(--rm-border); background:transparent; color:var(--rm-text); border-radius:0; box-sizing:border-box;}
-  .rm-ped-livre{font-size:10px; font-weight:700; text-transform:uppercase; background:#e8f1fb; color:#1f4e79; padding:1px 6px;}
-  .rm-ped-acoes{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
-  .rm-ped-sug-lista{max-height:65vh; overflow-y:auto;}
-  .rm-ped-sug-item{display:flex; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid var(--rm-border);}
-  .rm-ped-est{font-size:12px; color:var(--rm-text-dim); white-space:nowrap;}
-  .rm-ped-zero{color:#b3261e; font-weight:700;}
-  @media (max-width:900px){ .rm-ped-grid{grid-template-columns:1fr;} }
 
-
-  @media (max-width:760px){ }
   .rm-fab{position:fixed; right:18px; bottom:18px; width:48px; height:48px; border-radius:50%; border:1px solid #ddd; background:#fff; color:#333; font-size:22px; cursor:pointer; z-index:10050; box-shadow:0 4px 14px rgba(0,0,0,0.25); display:flex; align-items:center; justify-content:center; padding:0;}
   .rm-fab:hover{transform:scale(1.06);}
   #rm-chat-fab{right:76px;}
@@ -1639,13 +1562,7 @@
   #rm-fab-txt{flex:1; text-transform:uppercase;}
   .rm-fab-add{width:100%; margin-top:8px; background:#5cb85c; color:#fff; border:none; padding:9px; font-weight:700; cursor:pointer; border-radius:0;}
 
-
-
-
   @media print{ .rm-fab, .rm-fab-painel{display:none !important;} }
-
-
-
 
   .rm-o2s-aviso{background:#e8f1fb; border-left:4px solid #2f6fb5; color:#1f4e79; padding:10px 14px; margin:-4px 0 14px; font-size:14px;}
   .rm-o2s-aviso span{display:block; font-size:12.5px; margin-top:4px; opacity:0.85;}
@@ -1681,9 +1598,6 @@
   .rm-os-status-topo{margin:10px 0 0; flex-wrap:wrap;}
   .rm-os-problemas{border:1px solid var(--rm-border); padding:12px 14px; margin-bottom:14px;}
 
-
-
-
   .rm-osl-tag{display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; margin-right:4px; color:#fff; text-transform:uppercase; letter-spacing:0.03em;}
   .rm-osl-tag-ent{background:#1a73e8;}
   .rm-osl-tag-bus{background:#e8710a;}
@@ -1698,9 +1612,6 @@
   .rm-osl td:nth-child(-n+2){overflow:visible; position:relative;}
   .rm-osl-svg{width:22px; height:22px; display:inline-block; vertical-align:middle;}
   .rm-osl-foto{font-size:18px; cursor:zoom-in;}
-
-
-
 
   html.rm-sem-login #rm-app, html.rm-sem-login #rm-bancada, html.rm-sem-login .rm-fab, html.rm-sem-login .rm-chat{visibility:hidden;}
   #rm-login{position:fixed; inset:0; z-index:20000; display:flex; align-items:center; justify-content:center; background:var(--rm-bg);}
@@ -1851,13 +1762,7 @@
   .rm-ac-ft button{padding:11px 20px; border:1px solid var(--rm-border); background:transparent; color:var(--rm-text); font-weight:600; font-size:14px; cursor:pointer; font-family:inherit;}
   .rm-ac-ft .pri{background:var(--rm-accent); border-color:var(--rm-accent); color:#fff;}
   @media (max-width:760px){ .rm-ac-body{grid-template-columns:1fr; grid-template-rows:45% 55%;} .rm-ac-l{border-right:0; border-bottom:1px solid var(--rm-border);} }
-  .rm-us-linha{display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--rm-border);}
-  .rm-us-linha .rm-input{width:200px; margin:0;}
-  .rm-us-info{flex:1; min-width:180px;}
-  .rm-us-info span{color:var(--rm-text-dim); font-size:12.5px;}
-  .rm-us-off{opacity:0.55;}
-  .rm-us-chk{display:inline-flex; align-items:center; gap:4px; margin:0 12px 6px 0; font-size:13px;}
-  .rm-us-perms-ed{flex-basis:100%;}
+
   .rm-com-resumo{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px;}
   .rm-com-resumo div{background:var(--rm-panel); border:1px solid var(--rm-border); padding:10px 14px; display:flex; flex-direction:column; gap:2px;}
   .rm-com-resumo span{font-size:12px; color:var(--rm-text-dim);}
@@ -2287,7 +2192,6 @@
   .rm-pdv-item-info{display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; font-size:13px; color:var(--rm-text-dim); margin:-4px 0 8px;}
   .rm-pdv-item-info:empty{display:none;}
 
-
   .rm-pdv-loc-tab{font-size:11px; font-weight:700; color:var(--rm-text-dim); border:1px solid var(--rm-border); padding:0 5px; margin-left:4px; white-space:nowrap;}
   .rm-sep-btn{float:right; font-size:12px; font-weight:600; padding:4px 10px; border:1px solid var(--rm-border); background:var(--rm-panel); color:var(--rm-text-dim); cursor:pointer; border-radius:0; font-family:var(--rm-font-body); text-transform:none; letter-spacing:0;}
   .rm-sep-btn:hover{color:var(--rm-text); border-color:var(--rm-text-dim);}
@@ -2402,35 +2306,15 @@
     .rm-mob-sheet-acoes{display:flex; gap:8px; margin-top:12px;}
     .rm-mob-sheet-acoes button{flex:1; padding:12px; border:1px solid var(--rm-border); background:var(--rm-panel-2); color:var(--rm-text); font-family:inherit;}
   }
-  .rm-imp-drop{display:flex; flex-direction:column; align-items:center; gap:4px; border:2px dashed var(--rm-border); padding:22px; cursor:pointer; text-align:center; margin-bottom:12px;}
-  .rm-imp-drop:hover{border-color:var(--rm-accent);}
-  .rm-imp-drop input{display:none;} .rm-imp-drop span{font-size:12.5px; color:var(--rm-text-dim);}
-  .rm-imp-sec{font-weight:700; margin:14px 0 6px;}
-  .rm-imp-tab{width:100%; border-collapse:collapse; font-size:13px;}
-  .rm-imp-tab th{text-align:left; color:var(--rm-text-dim); font-weight:600; padding:5px 8px; border-bottom:1px solid var(--rm-border);}
-  .rm-imp-tab td{padding:5px 8px; border-bottom:1px solid var(--rm-border); vertical-align:top;}
-  .rm-imp-tab .r{text-align:right;}
+
   .rm-imp-acoes{display:flex; justify-content:flex-end; align-items:center; gap:14px; margin-top:14px; position:sticky; bottom:0; background:var(--rm-panel); padding:10px 0;}
   .rm-fin-tag-Antigo{background:#6b6b6b; color:#fff;}
-  .rm-conc-card{background:var(--rm-panel); border:1px solid var(--rm-border); border-left:5px solid #c9961a; padding:12px 16px; margin-top:10px;}
-  .rm-conc-card.ok{border-left-color:#2e8b57; opacity:0.8;}
-  .rm-conc-topo{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
-  .rm-conc-topo b{font-size:16px;}
-  .rm-conc-fato{display:inline-block; background:#1d1f24; color:#fff; font-weight:800; padding:2px 8px; margin-right:6px; letter-spacing:0.03em;}
-  .rm-conc-valor{font-family:var(--rm-font-display); font-size:24px; font-weight:800;}
-  .rm-conc-passos{display:grid; grid-template-columns:repeat(auto-fill, minmax(190px,1fr)); gap:8px 16px; background:var(--rm-panel-2); padding:10px 12px;}
-  .rm-conc-passos div{display:flex; flex-direction:column;} .rm-conc-passos span{font-size:11.5px; color:var(--rm-text-dim);}
-  .rm-conc-dest{font-size:17px; color:var(--rm-accent);}
-  .rm-conc-acoes{display:flex; justify-content:flex-end; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap;}
-  .rm-conc-btn{width:auto !important; margin:0 !important; padding:10px 20px !important;}
-  .rm-conc-feito{color:#2e8b57; font-weight:700; font-size:13.5px;}
-  .rm-conc-sumido{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:6px;}
   .rm-cr-h{position:absolute; top:4px; bottom:4px; right:0; width:9px; cursor:col-resize; z-index:6; touch-action:none;}
   .rm-cr-h::after{content:''; position:absolute; right:0; top:0; bottom:0; width:1px; background:var(--rm-border);}
   .rm-cr-h:hover::after, .rm-cr-h.ativo::after{width:3px; background:var(--rm-accent);}
   body.rm-cr-arrastando, body.rm-cr-arrastando *{cursor:col-resize !important; user-select:none !important;}
   @media (max-width:760px){ .rm-cr-h{display:none;} }
-  .rm-cmp-acao{grid-column:1 / -1;} .rm-cmp-acao small{display:block; font-size:12px; color:var(--rm-text-dim); margin-top:2px;}
+
   .rm-prom-btn-parc{background:#fff6e0; color:#7a5b00; border-color:#f0dca4;}
   html[data-tema="dark"] .rm-prom-btn-parc{background:#3a321a; color:#f0d27a; border-color:#5c4d1f;}
   th.rm-ord-th{cursor:pointer; user-select:none;}
@@ -2439,10 +2323,9 @@
   .rm-ord-seta{font-size:10px;}
   .rm-versao{font-size:10.5px; color:var(--rm-text-dim); padding:4px 14px; opacity:0.75;}
   .rm-nav-btn{position:relative;}
-  .rm-nav-badge{position:absolute; right:16px; top:50%; transform:translateY(-50%); min-width:22px; height:22px; padding:0 6px; border-radius:11px; background:#e53935; color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px #fff; animation:rmLemPulso 1.6s infinite;}
-  .rm-nav-btn.active .rm-nav-badge{background:#fff; color:#e53935; box-shadow:none;}
+
   .rm-subnav-btn{position:relative;}
-  .rm-sub-badge{position:absolute; top:4px; right:6px; min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:#e53935; color:#fff; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center;}
+
   #rm-mob-nav button{position:relative;}
   @keyframes rmLemPulso{0%,100%{transform:translateY(-50%) scale(1)} 50%{transform:translateY(-50%) scale(1.12)}}
   .rm-lem-grade{display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:18px; align-items:start; margin-top:6px;}
@@ -2464,8 +2347,6 @@
   .rm-lem-form{transform:none !important; border:2px dashed rgba(0,0,0,0.18);}
   .rm-lem-form textarea{flex:1; min-height:150px; border:none; background:transparent; resize:vertical; font-family:inherit; font-size:15.5px; color:#2b2b2b; outline:none;}
   .rm-lem-form textarea::placeholder{color:rgba(0,0,0,0.4);}
-
-
 
   .rm-lem-quando{display:flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:#444;}
   .rm-lem-quando input{flex:1; min-width:0;}
@@ -2609,24 +2490,7 @@
   }
   .rm-sub-negada{display:none !important;}
   .pm{width:1000px; max-width:96vw;} .pm .sub{margin-bottom:12px}
-  .pm-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
-  .pm-sec{border:1px solid var(--rm-border); padding:12px 14px; background:var(--rm-panel-2)}
-  .pm-sec.off .pm-subs{opacity:.45}
-  .pm-cab{display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; cursor:pointer; text-transform:none; letter-spacing:0}
-  .pm-cab input, .pm-ch input{accent-color:#d9433a; width:17px; height:17px; margin:0}
-  .pm-cab small{margin-left:auto; font-weight:600; color:var(--rm-text-dim); font-size:12px; text-align:right}
-  .pm-subs{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0 27px}
-  .pm-ch{display:flex; align-items:center; gap:6px; border:1px solid var(--rm-border); padding:6px 10px; font-size:13px; background:var(--rm-panel); cursor:pointer; text-transform:none; letter-spacing:0; font-weight:600}
-  .pm-ch.nao span{color:var(--rm-text-dim); text-decoration:line-through}
-  .pm-ch.lock{color:var(--rm-text-dim); border-style:dashed; cursor:default}
-  @media (max-width:760px){ .pm-grid{grid-template-columns:1fr} }
-  .cp.pm label.pm-cab{display:flex !important; text-transform:none !important; font-size:15px !important; font-weight:800 !important; letter-spacing:0 !important; color:var(--rm-text) !important; margin:0 !important;}
-  .cp.pm .pm-cab small{margin-left:auto !important; text-transform:none !important; font-size:12px !important; font-weight:600 !important; color:var(--rm-text-dim) !important;}
-  .cp.pm .pm-ch, .cp.pm label.pm-ch{display:flex !important; text-transform:none !important; font-size:13px !important; font-weight:600 !important; letter-spacing:0 !important; color:var(--rm-text) !important; margin:0 !important;}
-  .cp.pm .pm-ch.lock{color:var(--rm-text-dim) !important;}
-  .cp.pm .pm-ch.nao span{color:var(--rm-text-dim) !important;}
-  .pm-grid{align-items:start;}
-  .pm-esp{margin-top:8px; border:1px solid #d9433a; padding:12px 14px; background:var(--rm-panel-2);}
+
   /* ===== contagem no celular (tela simples) ===== */
   body.rm-invc-on #rm-view-produtos-inventario > h1{display:none;}
   .invc-top{position:sticky; top:0; z-index:20; background:var(--rm-panel); border-bottom:1px solid var(--rm-border); margin:-8px -14px 0; padding:10px 14px 10px;}
@@ -2744,9 +2608,8 @@
   .cp.gh{width:680px;}
   .gh-saldo{display:flex; align-items:center; gap:14px; margin:14px 0 4px; padding:12px 14px; background:rgba(46,139,87,.08); border:1px solid rgba(46,139,87,.4); flex-wrap:wrap;}
   .gh-saldo .gh-sico{font-size:28px; line-height:1;} .gh-saldo > div{min-width:0;} .gh-saldo small{display:block; color:var(--rm-text-dim); font-size:12px; line-height:1.4;} .gh-saldo b{display:block; font-size:24px; color:#2e8b57; line-height:1.2;}
-  .gh-saldo .gh-dep{margin-left:auto; text-align:right;} .gh-saldo .gh-dep b{font-size:19px; color:var(--rm-text);}
-  .gh-saldo-r{background:rgba(217,67,58,.06); border-color:rgba(217,67,58,.45);} .gh-saldo-r .gh-dep b{color:#d9433a;}
-  .gh-saldo-x{background:rgba(201,150,26,.08); border-color:rgba(201,150,26,.5);} .gh-saldo-x b{color:#9a7210; font-size:19px;} .gh-saldo-c b{color:var(--rm-text-dim); font-size:19px;}
+
+  .gh-saldo-x{background:rgba(201,150,26,.08); border-color:rgba(201,150,26,.5);} .gh-saldo-x b{color:#9a7210; font-size:19px;}
   .gh-abrecx{margin-left:auto; display:flex; align-items:center; gap:6px; flex-wrap:wrap;} .gh-abrecx small{width:100%;}
   .gh-abrecx input{width:110px; padding:9px 10px; font-size:15px; font-weight:800; border:1px solid var(--rm-border); background:var(--rm-bg); color:var(--rm-text); font-family:inherit; box-sizing:border-box; margin:0; height:auto;}
   .gh-abrecx button{padding:9px 14px; border:0; background:#2e8b57; color:#fff; font-weight:800; font-family:inherit; cursor:pointer; width:auto; margin:0;}
@@ -2867,7 +2730,7 @@
   @media (max-width:640px){ .na-imp .res{grid-template-columns:1fr;} }
   .gh-tiles{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;}
   .gh-t{display:flex; gap:12px; align-items:flex-start; text-align:left; padding:16px; border:1px solid var(--rm-border); background:var(--rm-panel); color:var(--rm-text); font-family:inherit; cursor:pointer; width:100%; margin:0; min-width:0;}
-  .gh-t:hover{filter:brightness(.97);} .gh-t .gh-i{font-size:30px; line-height:1;} .gh-t b{display:block; font-size:16px;} .gh-t small{display:block; color:var(--rm-text-dim); font-size:12.5px; line-height:1.4; margin-top:3px; font-weight:400;}
+  .gh-t:hover{filter:brightness(.97);} .gh-t b{display:block; font-size:16px;} .gh-t small{display:block; color:var(--rm-text-dim); font-size:12.5px; line-height:1.4; margin-top:3px; font-weight:400;}
   .cp.gh{width:640px;}
   .cp.gh .gh-tiles{grid-template-columns:repeat(4, 1fr); gap:10px;}
   .cp.gh .gh-t{flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:26px 10px; gap:14px; min-height:130px; background:transparent;}
@@ -2879,8 +2742,7 @@
   .dn-tg button{padding:13px 10px; font-size:15px; font-weight:700; border:1px solid var(--rm-border); background:transparent; color:var(--rm-text-dim); font-family:inherit; cursor:pointer; margin:0; width:100%;}
   .dn-tg button.on{background:var(--rm-text); border-color:var(--rm-text); color:var(--rm-bg);}
   @media (max-width:640px){ .cp.gh .gh-tiles{grid-template-columns:1fr 1fr;} }
-  .gh-r{border-color:#c9961a; background:rgba(201,150,26,.07);} .gh-v{border-color:#2f6fb5; background:rgba(47,111,181,.06);} .gh-s{border-color:#6a4fc4; background:rgba(106,79,196,.06);} .gh-e{border-color:#2e8b57; background:rgba(46,139,87,.06);}
-  .gh-so{display:flex; align-items:center; gap:10px; width:100%; margin:12px 0 0; padding:11px 14px; border:1px dashed var(--rm-border); background:transparent; color:var(--rm-text-dim); font-size:14px; font-family:inherit; cursor:pointer; text-align:left;} .gh-so b{color:var(--rm-text);}
+
   .gh-pend{margin-top:12px; padding:10px 12px; border:1px solid #c9961a; background:rgba(201,150,26,.08); font-size:13px;}
   .gh-aberta{display:flex; align-items:center; gap:10px; background:#2e8b57; color:#fff; padding:10px 14px; font-weight:800; font-size:15px; margin:-22px -24px 14px;} .gh-aberta small{margin-left:auto; font-weight:600; opacity:.9; font-size:12.5px;}
   .gh-naoabriu{background:#c9961a; color:#1b1b1b;}
@@ -2889,10 +2751,9 @@
   .gh-func button{padding:10px 8px; border:1px solid var(--rm-border); background:var(--rm-panel); color:var(--rm-text); font-weight:800; font-size:14px; font-family:inherit; cursor:pointer; margin:0; width:100%; min-width:0;}
   .gh-func button small{display:block; font-weight:600; color:var(--rm-text-dim); font-size:11.5px; margin-top:3px;} .gh-func button.on{border:2px solid #2f6fb5; background:rgba(47,111,181,.1);}
   .cp input.rt-val.gh-vale-val{border-color:#2f6fb5 !important;}
-  .gh-pl{width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; border:1px solid var(--rm-border);} .gh-pl th, .gh-pl td{padding:6px 8px; border-bottom:1px solid var(--rm-border); text-align:left;} .gh-pl .r{text-align:right;}
-  .gh-pl th{font-size:11px; color:var(--rm-text-dim); text-transform:uppercase;} .gh-pl tr.nv td{background:rgba(47,111,181,.1); font-weight:800; color:#2f6fb5;} .gh-pl tr.tt td{font-weight:800;}
+
   .cp.rt .pe .pri.gh-pri-v{background:#2f6fb5; border-color:#2f6fb5; color:#fff;}
-  @media (max-width:640px){ .gh-tiles{grid-template-columns:1fr;} .gh-aberta small{display:none;} .gh-saldo .gh-dep, .gh-abrecx{margin-left:0;} }
+  @media (max-width:640px){ .gh-tiles{grid-template-columns:1fr;} .gh-aberta small{display:none;} .gh-abrecx{margin-left:0;} }
   .rt-lab, .cp .rt-lab{display:block; font-size:13.5px !important; text-transform:none !important; letter-spacing:0 !important; color:var(--rm-text) !important; font-weight:700 !important; margin:14px 0 6px !important;}
   .rt-val{width:100%; box-sizing:border-box; font-size:34px; font-weight:900; text-align:center; padding:12px; background:var(--rm-bg); color:var(--rm-text); border:2px solid #c9961a; font-family:inherit; margin:0;}
   .rt-chips{display:flex; flex-wrap:wrap; gap:6px;}
@@ -2908,8 +2769,7 @@
   .cp input.rt-txt{text-transform:none; font-size:14px !important; padding:11px 12px !important;}
   .rm-ret-grupo{margin-left:auto; display:flex; gap:6px; align-items:stretch;}
   .gv-pdv{display:inline-flex; align-items:center; gap:10px; margin-left:4px;}
-  .gv-bt{display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border:1px solid #2e8b57; background:rgba(46,139,87,.1); color:#2e8b57; font-weight:800; font-size:14px; font-family:inherit; cursor:pointer; white-space:nowrap;}
-  .gv-bt:hover{background:rgba(46,139,87,.18);}
+
   .gv-dot{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--rm-text-dim); white-space:nowrap;} .gv-dot em{font-style:normal;}
   .gv-dot i{width:9px; height:9px; border-radius:50%; background:#9aa0a6; display:inline-block;} .gv-dot.on i{background:#2e8b57;} .gv-dot.off i{background:#d9433a;} .gv-dot.off{color:#d9433a;}
   .gv-st{display:flex; align-items:center; gap:14px; padding:12px 14px; border:1px solid var(--rm-border); margin:4px 0 14px;} .gv-st .gv-ico{font-size:26px; line-height:1;}
@@ -2924,7 +2784,7 @@
   .gv-baixar{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:16px; font-size:13px; color:var(--rm-text-dim);}
   .gv-lnk{margin-left:auto; background:none; border:0; color:var(--rm-text-dim); text-decoration:underline; cursor:pointer; font-family:inherit; font-size:12px;}
   .gv-tab tr{cursor:default;} .gv-tab tr.gv-man td{color:#b7791f;}
-  @media (max-width:760px){ .gv-g{grid-template-columns:1fr;} .gv-st{flex-wrap:wrap;} .gv-st button{margin-left:0; width:100%;} .gv-pdv{margin-left:0; width:100%;} .gv-bt{flex:1; justify-content:center;} }
+  @media (max-width:760px){ .gv-g{grid-template-columns:1fr;} .gv-st{flex-wrap:wrap;} .gv-st button{margin-left:0; width:100%;} .gv-pdv{margin-left:0; width:100%;} }
   .rm-ret-grupo .rm-ret-btn{margin-left:0;}
   .rm-ret-imp{width:44px; padding:0; border:1px solid var(--rm-border); background:var(--rm-panel); color:var(--rm-text); font-size:18px; cursor:pointer; margin:0;}
   .rm-ret-imp:hover{border-color:var(--rm-text-dim);}
@@ -2945,7 +2805,6 @@
   .rm-ret-btn:hover{border-color:var(--rm-text-dim);}
   @media (max-width:760px){ .rm-ret-btn{justify-content:center;} }
 
-
   #rm-ret-alerta{display:flex; flex-direction:column; gap:6px; margin-bottom:10px;}
   #rm-ret-alerta:empty{display:none;}
   .rm-ret-al{display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:rgba(217,67,58,.12); border:1px solid #d9433a; border-left:5px solid #d9433a; padding:9px 12px; font-size:14px; color:var(--rm-text);}
@@ -2962,7 +2821,7 @@
   html[data-tema="dark"][data-grafite]{--rm-bg:#2b2d31; --rm-panel:#35383d; --rm-panel-2:#404349; --rm-border:#53575e; --rm-text:#eceef1; --rm-text-dim:#aab0b9; --rm-input:#3c3f45; --rm-input-ro:#33363b;}
   html[data-tema="dark"][data-grafite] .rm-header{background:#232529 !important;}
   html[data-tema="dark"][data-grafite] .rm-nav-btn:hover:not(.active){background:#33363b;}
-  html[data-tema="dark"][data-grafite] .vg-hero, html[data-tema="dark"][data-grafite] .rm-conc-fato{background:#3a3d42;}
+  html[data-tema="dark"][data-grafite] .vg-hero{background:#3a3d42;}
   html[data-tema="dark"][data-grafite] body.rm-pdv-parc{--rm-bg:#3b3d42; --rm-panel:#46494f; --rm-panel-2:#51545b; --rm-border:#62666e; --rm-input:#4b4e55;}
   html[data-tema="dark"][data-grafite] body.rm-pdv-orc{--rm-bg:#2a3240; --rm-panel:#334050; --rm-panel-2:#3d4a5c; --rm-border:#52607a; --rm-input:#3a4658;}
   /* cancelamento */
@@ -3082,11 +2941,7 @@
   .rm-sel-ativo{background:var(--rm-accent) !important; color:#fff !important; border-color:var(--rm-accent) !important;}
   .rm-sel-todas{display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:8px; cursor:pointer;}
   .rm-sel-lista{display:flex; flex-direction:column; gap:4px; max-height:55vh; overflow-y:auto; margin-bottom:12px;}
-  .rm-sel-item{display:flex; align-items:center; gap:10px; padding:8px 10px; border:1px solid var(--rm-border); cursor:pointer; font-size:13px; background:var(--rm-panel);}
-  .rm-sel-item:hover{background:var(--rm-panel-2);}
-  .rm-sel-item input{width:16px; height:16px;}
-  .rm-sel-desc{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--rm-text-dim);}
-  .rm-sel-data{color:var(--rm-text-dim); white-space:nowrap;}
+
   .rm-ver-ov{position:fixed; inset:0; z-index:20000; background:rgba(0,0,0,.74); display:flex; flex-direction:column; align-items:center; padding:16px 12px 0;}
   .rm-ver-top{width:min(860px,100%); display:flex; align-items:center; justify-content:space-between; color:#fff; font-size:17px; margin-bottom:10px;}
   .rm-ver-x{background:none; border:0; color:#fff; font-size:28px; line-height:1; cursor:pointer; padding:0 4px;}
@@ -3174,7 +3029,6 @@
   .rm-os-bt-excluir:hover{background:#d9433a; color:#fff;}
   @media (max-width:640px){ .rm-os-salvar-bar .rm-os-auto{width:100%; text-align:right;} .rm-os-bt{flex:1; justify-content:center;} .rm-os-bt-excluir{order:9; flex-basis:100%;} }
 
-
   .rm-os-finalizada{background:#dff0d8; color:#3c763d; border:1px solid #c3e6cb; padding:14px 16px; font-size:16px; font-weight:600; margin-bottom:18px;}
   .rm-os-box{border:1px solid #ddd; margin-bottom:18px; color:var(--rm-text);}
   .rm-os-box-head{background:#f4f4f4; color:#555; padding:14px 18px; font-size:18px; border-bottom:1px solid #ddd;}
@@ -3227,14 +3081,14 @@
   html[data-tema="dark"] .rm-osl-at-pronta{background:#1d3324; border-color:#2c5a3a; color:#8fd19e;}
   html[data-tema="dark"] .rm-fab{background:#2a2e35; color:#fff; border-color:#444;}
   html[data-tema="dark"] .rm-pe2-aviso, html[data-tema="dark"] .rm-pdv-edicao-banner{background:#3a321a; color:#f0d27a; border-color:#5c4d1f;}
-  html[data-tema="dark"] .rm-pe-soma{background:#1d3324; color:#8fd19e;}
+
   html[data-tema="dark"] .rm-av-linha.rm-av-quita{background:#1d3324; border-color:#2c5a3a;}
   html[data-tema="dark"] .rm-av-linha.rm-av-parcial{background:#3a321a; border-color:#5c4d1f;}
   html[data-tema="dark"] .rm-prom-sit-aberta{background:#1b2c40; color:#8ab8ec;}
   html[data-tema="dark"] .rm-prom-sit-vencida{background:#3a1f1e; color:#f19a93;}
   html[data-tema="dark"] .rm-prom-sit-paga{background:#1d3324; color:#8fd19e;}
   html[data-tema="dark"] .rm-prom-sit-parcial{background:#3a321a; color:#f0d27a;}
-  html[data-tema="dark"] .rm-ped-livre{background:#1b2c40; color:#8ab8ec;}
+
   html[data-tema="dark"] .rm-tl-divida .rm-tl-dot{background:#3a1f1e;}
   html[data-tema="dark"] .rm-tl-pagamento .rm-tl-dot{background:#1d3324;}
   html[data-tema="dark"] .rm-tl-avista .rm-tl-dot{background:#1b2c40;}
@@ -3262,8 +3116,8 @@
   html[data-tema="dark"] .rm-os-finalizada{color:#8fd19e;}
   html[data-tema="dark"] .rm-osl-at-pronta:hover{background:#244030;}
   html[data-tema="dark"] .rm-osl-naopago:hover{background:#4a2624;}
-  html[data-tema="dark"] .rm-ped-zero, html[data-tema="dark"] .rm-pe2-btn-del, html[data-tema="dark"] #rm-login-msg{color:#f19a93;}
-  html[data-tema="dark"] .rm-cfg-card, html[data-tema="dark"] .rm-ped-col, html[data-tema="dark"] .rm-org-grupo{background:var(--rm-panel);}
+  html[data-tema="dark"] .rm-pe2-btn-del, html[data-tema="dark"] #rm-login-msg{color:#f19a93;}
+  html[data-tema="dark"] .rm-cfg-card, html[data-tema="dark"] .rm-org-grupo{background:var(--rm-panel);}
   html[data-tema="dark"] [style*="background:#fff"]:not(img), html[data-tema="dark"] [style*="background: #fff"]:not(img){background:var(--rm-panel) !important;}
   html[data-tema="dark"] [style*="color:#3c763d"]{color:#8fd19e !important;}
   html[data-tema="dark"] [style*="color:#b3261e"]{color:#f19a93 !important;}
@@ -3335,9 +3189,6 @@
   .eq-cus{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px;} .eq-cus label{font-size:11.5px; color:var(--rm-text-dim);} .eq-cus input{width:100%; box-sizing:border-box; padding:7px; margin-top:3px; background:var(--rm-bg); border:1px solid var(--rm-border); color:var(--rm-text); font-family:inherit;}
   .eq-start{font-size:13px; color:var(--rm-text-dim); margin-top:10px;} .eq-start input{width:52px; padding:5px; text-align:center; background:var(--rm-bg); border:1px solid var(--rm-border); color:var(--rm-text); font-weight:800; margin:0 2px;}
   .eq-pos{margin-top:10px; padding:9px 12px; background:rgba(46,139,87,.12); border:1px solid #2e8b57; font-size:13px;}
-
-
-
 
   .eq-adj{display:flex; gap:8px; align-items:center; font-size:13px; color:var(--rm-text-dim); margin-top:12px; flex-wrap:wrap;} .eq-adj input{width:56px; padding:6px; background:var(--rm-bg); border:1px solid var(--rm-border); color:var(--rm-text); text-align:center; margin:0;}
   .eq-prev{padding:14px; background:#3a3f47; overflow:hidden; box-sizing:border-box;} .eq-scale{transform-origin:top left; box-shadow:0 6px 24px rgba(0,0,0,.4);}
@@ -3515,7 +3366,7 @@ function rmCarregarLib(nome){
         <button class="rm-nav-btn" id="rm-btn-caixa" onclick="rmSetSection('caixa')" title="Caixa"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Caixa</span><span class="rm-nav-sub">Em construção</span></span><span class="fc-badge" id="rm-fc-badge" style="display:none">0</span></button>
         <button class="rm-nav-btn" id="rm-btn-configuracoes" onclick="rmSetSection('configuracoes')" title="Configurações"><span class="rm-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span><span class="rm-nav-text"><span class="rm-nav-label">Configurações</span><span class="rm-nav-sub">Dados da oficina</span></span></button>
       </nav>
-      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 14/12 às 23:34</div>
+      <div class="rm-versao" title="Versão do sistema instalada neste aparelho">Atualizado em 17/12 às 22:45</div>
       <div class="rm-user-box" id="rm-user-box"></div>
       <div class="rm-settings-wrap" style="display:none;">
         <input type="file" id="rm-import-file" accept="application/json" style="display:none;" onchange="rmImportarBackup(this)">
@@ -4324,11 +4175,6 @@ function rmCarregarLib(nome){
           <div class="rm-problema-empty" id="rm-fin-vendas-empty" style="display:none; padding:20px;">Nenhuma venda no período</div>
         </div>
       </div>
-      <div id="rm-view-fin-conc" class="rm-view">
-        <h1 class="rm-title">Conciliação com o sistema antigo</h1>
-        <div id="rm-conc"></div>
-      </div>
-
       <div id="rm-view-fin-org" class="rm-view">
         <h1 class="rm-title">Organizar notas</h1>
         <p style="color:var(--rm-text-dim); font-size:13px; margin:-6px 0 14px;">Notas a prazo já quitadas. Junte as notas assinadas de cada cliente e marque como entregue quando devolver.</p>
@@ -4486,7 +4332,7 @@ function rmCarregarLib(nome){
 <img id="rm-foto-preview-float" src="">
 
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 const RM_KEY = 'radicalMotos_recepcoes_v1';
 const RM_COUNTER_KEY = 'radicalMotos_recepcoes_counter';
@@ -4547,6 +4393,8 @@ let rmProdutoEmEdicao = null;
 
 // para colocar texto dentro de onclick="fn('...')" sem quebrar com apóstrofo (ex.: D'ÁVILA)
 function rmJs(s){ return rmEscapeHtml(String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")); }
+// grava no armazenamento do aparelho sem travar: se estiver cheio, o envio ao servidor continua normalmente
+function rmLsSet(k, v){ try{ localStorage.setItem(k, v); return true; }catch(e){ console.warn('Armazenamento do aparelho cheio (' + k + '): os dados seguem para o servidor.'); return false; } }
 function rmEscapeHtml(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
@@ -6327,10 +6175,10 @@ function rmRenderProdutos(){
     if(p.ativo === false) tr.style.opacity = '0.5';
     tr.innerHTML = `
       <td data-label="Curva">${rmBadgeCurva(p.curva) || '—'}</td>
-      <td data-label="Nome">${p.nome || '—'}${(f => f ? `<div class="rm-fam-tag" title="Família">&#128106; ${rmEscapeHtml(f.nome)}</div>` : '')(rmFamDoProduto(p.id))}</td>
-      <td data-label="Código">${p.codigo || '—'}</td>
-      <td data-label="Marca">${p.marca || '—'}</td>
-      <td data-label="Localização">${p.localizacao || '—'}</td>
+      <td data-label="Nome">${rmEscapeHtml(p.nome || '—')}${(f => f ? `<div class="rm-fam-tag" title="Família">&#128106; ${rmEscapeHtml(f.nome)}</div>` : '')(rmFamDoProduto(p.id))}</td>
+      <td data-label="Código">${rmEscapeHtml(p.codigo || '—')}</td>
+      <td data-label="Marca">${rmEscapeHtml(p.marca || '—')}</td>
+      <td data-label="Localização">${rmEscapeHtml(p.localizacao || '—')}</td>
       <td data-label="Preço consumidor">${rmFormatMoeda(p.precoConsumidor)}</td>
       <td data-label="Preço parceiro">${rmFormatMoeda(p.precoParceiro)}</td>
       <td data-label="Estoque"><span class="${estoqueBaixo?'rm-produto-estoque-baixo':''}">${p.estoqueAtual}${estoqueBaixo?' ⚠':''}</span></td>
@@ -6532,9 +6380,9 @@ function rmBuscarProdutoPdv(query){
       const preco = rmPdvTabelaPreco==='parceiro' ? p.precoParceiro : p.precoConsumidor;
       return `
         <div class="rm-autocomplete-item rm-ac-pv" onclick="rmEscolherProdutoPdv('${p.id}')"><div class="rm-ac-pv-txt">
-          <div class="rm-autocomplete-nome">${p.nome}${p.codigo?` <span class="rm-autocomplete-apelido">(${p.codigo})</span>`:''}</div>
-          <div class="rm-autocomplete-tel">estoque: ${p.estoqueAtual}${p.unidade?' '+p.unidade:''} ${rmInvSelo(p.id)}${p.aplicacao?' · '+p.aplicacao:''}</div>
-          ${(p.marca||p.localizacao)?`<div class="rm-autocomplete-tel">${[p.marca,p.localizacao?('Local: '+p.localizacao):''].filter(Boolean).join(' · ')}</div>`:''}</div>
+          <div class="rm-autocomplete-nome">${rmEscapeHtml(p.nome || '')}${p.codigo?` <span class="rm-autocomplete-apelido">(${rmEscapeHtml(p.codigo)})</span>`:''}</div>
+          <div class="rm-autocomplete-tel">estoque: ${p.estoqueAtual}${p.unidade?' '+p.unidade:''} ${rmInvSelo(p.id)}${p.aplicacao?' · '+rmEscapeHtml(p.aplicacao):''}</div>
+          ${(p.marca||p.localizacao)?`<div class="rm-autocomplete-tel">${rmEscapeHtml([p.marca,p.localizacao?('Local: '+p.localizacao):''].filter(Boolean).join(' · '))}</div>`:''}</div>
           <div class="rm-ac-preco">${rmFormatMoeda(preco)}</div>
         </div>
       `;
@@ -6775,7 +6623,7 @@ function rmRenderAtalhosPdv(){
   const atalhos = rmLoadAtalhosPdv();
   wrap.innerHTML = atalhos.map((a,i) => `
     <span class="rm-pdv-atalho-btn">
-      <button class="rm-pdv-atalho-usar" onclick="rmUsarAtalhoPdv(${i})">${a.nome}<span class="rm-pdv-atalho-preco">${rmFormatMoeda(a.preco)}</span></button>
+      <button class="rm-pdv-atalho-usar" onclick="rmUsarAtalhoPdv(${i})">${rmEscapeHtml(a.nome || '')}<span class="rm-pdv-atalho-preco">${rmFormatMoeda(a.preco)}</span></button>
       <button class="rm-pdv-atalho-remove" onclick="rmRemoverAtalhoPdv(${i})" title="Remover atalho">&times;</button>
     </span>
   `).join('') + `<button class="rm-pdv-atalho-add" onclick="rmNovoAtalhoPdv()">+ Atalho</button>`;
@@ -7387,7 +7235,16 @@ async function rmFcAtualizar(){
   }catch(e){}
   finally{ rmFcLendo = false; rmFcPintar(); }
 }
-function rmFcIniciar(){ clearInterval(rmFcTimer); rmFcTimer = setInterval(rmFcAtualizar, 5000); setTimeout(rmFcAtualizar, 1500); }
+// a cada 5 s: com a tela do Caixa aberta, atualiza sempre; fora dela, só a cada 30 s e com o sistema visível
+let rmFcUltimaLeitura = 0;
+function rmFcTique(){
+  if(document.visibilityState === 'hidden') return;
+  const sec = document.getElementById('rm-section-caixa'), naTela = !!(sec && sec.classList.contains('active'));
+  if(!naTela && Date.now() - rmFcUltimaLeitura < 30000) return;
+  rmFcUltimaLeitura = Date.now();
+  rmFcAtualizar();
+}
+function rmFcIniciar(){ clearInterval(rmFcTimer); rmFcTimer = setInterval(rmFcTique, 5000); setTimeout(rmFcAtualizar, 1500); }
 function rmFcPintar(){
   const n = rmFcLista(RM_FC_ABERTOS).length, b = document.getElementById('rm-fc-badge');
   if(b){ b.textContent = n; b.style.display = n ? '' : 'none'; }
@@ -8266,7 +8123,7 @@ function rmBuscarClienteModal(query){
   } else {
     lista.innerHTML = clientes.map(c => `
       <div class="rm-autocomplete-item" onclick="rmEscolherClienteModal('${c.id}')">
-        <div class="rm-autocomplete-nome">${c.nome}${c.apelido?` <span class="rm-autocomplete-apelido">(${c.apelido})</span>`:''}</div>
+        <div class="rm-autocomplete-nome">${rmEscapeHtml(c.nome || '')}${c.apelido?` <span class="rm-autocomplete-apelido">(${rmEscapeHtml(c.apelido)})</span>`:''}</div>
         ${c.telefone?`<div class="rm-autocomplete-tel">${c.telefone}</div>`:''}
       </div>
     `).join('');
@@ -8309,7 +8166,7 @@ function rmBuscarClientePdv(query){
   } else {
     lista.innerHTML = clientes.map(c => `
       <div class="rm-autocomplete-item" onclick="rmEscolherClientePdv('${c.id}')">
-        <div class="rm-autocomplete-nome">${c.nome}${c.apelido?` <span class="rm-autocomplete-apelido">(${c.apelido})</span>`:''}</div>
+        <div class="rm-autocomplete-nome">${rmEscapeHtml(c.nome || '')}${c.apelido?` <span class="rm-autocomplete-apelido">(${rmEscapeHtml(c.apelido)})</span>`:''}</div>
         ${c.limiteCredito?`<div class="rm-autocomplete-tel">Limite: ${rmFormatMoeda(c.limiteCredito)}</div>`:''}
       </div>
     `).join('');
@@ -8615,7 +8472,7 @@ function rmRenderVendasHoje(){
     <tr onclick="rmAbrirDetalheVenda('${v.id}')"${v.cancelamento ? ' class="rm-cn-linha"' : ''}>
       <td data-label="Código"><b>${v.codigoVenda||''}</b></td>
       <td data-label="Hora">${new Date(v.criadoEm).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'})}</td>
-      <td data-label="Cliente">${v.clienteNome || '—'}${v.cancelamento ? `<span class="rm-cn-mot">${rmEscapeHtml(v.cancelamento.motivo || '')} · por ${rmEscapeHtml(v.cancelamento.por || '')} ${new Date(v.cancelamento.em).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'})}</span>` : ''}</td>
+      <td data-label="Cliente">${rmEscapeHtml(v.clienteNome || '—')}${v.cancelamento ? `<span class="rm-cn-mot">${rmEscapeHtml(v.cancelamento.motivo || '')} · por ${rmEscapeHtml(v.cancelamento.por || '')} ${new Date(v.cancelamento.em).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'})}</span>` : ''}</td>
       <td data-label="Pagamento">${v.cancelamento ? '<span class="rm-cn-tag">CANCELADA</span>' : v.tipo==='orcamento' ? '<span class="rm-pdv-tag-orcamento">Orçamento</span>' : (v.formaPagamento || '—')}</td>
       <td data-label="Total" class="rm-cn-r"><b>${rmFormatMoeda(v.total)}</b></td>
     </tr>
@@ -8631,7 +8488,7 @@ function rmAbrirDetalheVenda(id){
   const itensHtml = (v.itens||[]).map(item => `
     <div class="rm-pdv-cart-item">
       <div>
-        <div class="rm-pdv-cart-item-nome">${item.nome}</div>
+        <div class="rm-pdv-cart-item-nome">${rmEscapeHtml(item.nome || '')}</div>
         <div class="rm-pdv-cart-item-detalhe">${item.quantidade} × ${rmFormatMoeda(item.precoUnit)}${item.desconto > 0 ? ' · desc. -' + rmFormatMoeda(item.desconto) : ''}</div>
       </div>
       <span class="rm-pdv-cart-item-subtotal">${rmFormatMoeda(item.subtotal)}</span>
@@ -8672,13 +8529,13 @@ function rmAbrirDetalheVenda(id){
     ${v.clienteNome?`
     <div class="rm-modal-section">
       <span class="rm-modal-section-label">Cliente</span>
-      <div style="font-size:14px;">${v.clienteNome}</div>
+      <div style="font-size:14px;">${rmEscapeHtml(v.clienteNome)}</div>
     </div>`:''}
 
     ${v.vendedor?`
     <div class="rm-modal-section">
       <span class="rm-modal-section-label">Vendedor</span>
-      <div style="font-size:14px;">${v.vendedor}</div>
+      <div style="font-size:14px;">${rmEscapeHtml(v.vendedor)}</div>
     </div>`:''}
 
     ${v.observacao?`
@@ -8700,7 +8557,6 @@ function rmAbrirDetalheVenda(id){
 }
 
 // ===== Orçamento / carrinho do PDV -> Ordem de serviço (usa a mesma tela de Nova recepção) =====
-let rmOrcOSOrigem = null;
 let rmOsItensPendentes = null; // itens que vão entrar na OS quando a recepção for salva
 let rmOsAbrirDepois = null;
 function rmOrcamentoParaOS(origem){
@@ -9015,7 +8871,7 @@ function rmToDbRow(r){
 // somando as diferenças) em vez de uma apagar a outra.
 const RM_OUTBOX_KEY = 'radicalMotos_filaEnvio';
 // número desta versão do sistema (ano mês dia hora minuto) — o servidor não deixa gravar quem tem versão mais velha
-const RM_APP_VERSAO = 202612142334; // data e hora real da atualização (ano mês dia hora minuto)
+const RM_APP_VERSAO = 202612172245; // data e hora real da atualização (ano mês dia hora minuto)
 try{ document.querySelectorAll('.rm-versao').forEach(e => e.textContent = 'Atualizado em ' + rmVersaoTexto(RM_APP_VERSAO)); }catch(e){}
 const RM_SYNC_TABS = ['recepcoes', 'vendas', 'clientes', 'produtos'];
 // tabelas gravadas com versão (o servidor recusa gravar por cima de quem gravou antes; o aparelho junta as duas alterações)
@@ -9447,7 +9303,7 @@ function rmOutboxEnviar(){
             if(RM_VERSAO_TABS.includes(tab)) r = await rmGravarLinhas(tab, rows, bases);
             else { const { error } = await rmSb.from(tab).upsert(rows); r = error ? { erro: error } : { ok: true, data: [], juntou: new Map() }; }
           }catch(e){ r = { erro: e }; }
-          if(r.erro){ console.warn('fila de envio (' + tab + '):', r.erro); tudoOk = false; break; }
+          if(r.erro){ console.warn('fila de envio (' + tab + '):', r.erro); rmSeSessaoVencida(r.erro); tudoOk = false; break; }
           rmAposGravar(tab, lote, rows, r);
           rmOutboxGravar();
         }
@@ -10106,28 +9962,6 @@ async function rmCarregarPerfil(user){
   return true;
 }
 
-// Quando o banco é limpo pelo SQL de limpeza, ele grava a data em configuracoes('limpeza').
-// Cada aparelho, ao entrar, vê que houve limpeza e apaga a SUA cópia local (para não reenviar dados de teste).
-async function rmChecarLimpeza(){
-  // DESLIGADO por segurança: a limpeza geral do sistema nunca mais será usada.
-  // Antes, se aparecesse o registro "limpeza" no servidor, cada computador apagava os dados guardados nele
-  // (inclusive o que ainda não tinha sido enviado). Agora nunca apaga nada.
-  return;
-  try{
-    const { data } = await rmSb.from('configuracoes').select('*').eq('id','limpeza').maybeSingle();
-    const em = data && data.dados && data.dados.em;
-    if(!em || localStorage.getItem('radicalMotos_limpezaVista') === em) return;
-    [RM_KEY, RM_VENDAS_KEY, RM_CLIENTES_KEY, RM_PROM_KEY, RM_INV_KEY].forEach(k => rmStoreSalvar(k, []));
-    rmStoreGravarPendentes();
-    [RM_PROM_PEND_KEY, RM_LEDGER_PEND_KEY, RM_PEDIDO_KEY, 'radicalMotos_comissoes', RM_AVISOS_KEY].forEach(k => { try{ localStorage.removeItem(k); }catch(e){} });
-    localStorage.setItem(RM_COUNTER_KEY, '0');
-    try{ rmPedido = { itens: [] }; }catch(e){}
-    try{ rmCom.pagamentos = []; }catch(e){}
-    localStorage.setItem('radicalMotos_limpezaVista', em);
-    console.info('Dados locais apagados após a limpeza do sistema em ' + em);
-  }catch(e){ console.warn('Não consegui conferir a limpeza:', e); }
-}
-
 async function rmAuthIniciar(){
   // o app fica escondido até confirmar o login
   document.documentElement.classList.add('rm-sem-login');
@@ -10135,7 +9969,6 @@ async function rmAuthIniciar(){
   try{ const { data } = await rmSb.auth.getSession(); sessao = data && data.session; }catch(e){}
   if(!sessao){ rmMostrarLogin(); return; }
   if(!(await rmCarregarPerfil(sessao.user))) return;
-  await rmChecarLimpeza();
   document.documentElement.classList.remove('rm-sem-login');
   const l = document.getElementById('rm-login'); if(l) l.style.display = 'none';
   rmAplicarPermissoes();
@@ -10265,12 +10098,6 @@ async function rmAlterarUsuario(id, campos){
   if(rmUsuario && id === rmUsuario.id){ Object.assign(rmUsuario, campos); try{ rmAplicarPermissoes(); rmSubAplicar(); }catch(e){} }
   rmCarregarUsuarios();
 }
-function rmTogglePermUsuario(id, perm, marcado){
-  const u = rmUsuariosCache.find(x => x.id === id); if(!u) return;
-  const lista = new Set(u.permissoes || []); marcado ? lista.add(perm) : lista.delete(perm);
-  rmAlterarUsuario(id, { permissoes: [...lista] });
-}
-
 // ===================== SUBABAS POR USUÁRIO =====================
 // Em perfis.permissoes ficam, além das abas (tipo Personalizado), as subabas BLOQUEADAS: "!sub:<id do botão>".
 // Quem não tem nada bloqueado continua vendo tudo como antes.
@@ -10278,7 +10105,6 @@ const RM_SUB_SO_ADMIN = ['rm-btn-fin-caixa', 'rm-btn-cfg-usuarios', 'rm-btn-cfg-
 // subabas que começam FECHADAS para funcionário: só vê quem o administrador liberar ("+sub:<id>")
 const RM_SUB_OPTIN = ['rm-btn-fin-pagar'];
 function rmSubNega(u, id){ return RM_SUB_OPTIN.includes(id) ? !((u && u.permissoes) || []).includes('+sub:' + id) : rmSubBloqueadas(u).includes(id); }
-const RM_SUB_PREFIXO = { 'rm-btn-pf-':'parafusos', 'rm-btn-vg-':'visao-geral', 'rm-btn-produtos-':'produtos', 'rm-btn-fin-':'financeiro', 'rm-btn-pla-':'planilha', 'rm-btn-rel-':'relatorio', 'rm-btn-cfg-':'configuracoes' };
 function rmSubBloqueadas(u){ return ((u && u.permissoes) || []).filter(x => typeof x === 'string' && x.startsWith('!sub:')).map(x => x.slice(5)); }
 function rmSubPode(id){
   if(!rmUsuario) return true;
@@ -10699,12 +10525,14 @@ async function rmComSync(){
   try{
     if(localStorage.getItem('radicalMotos_comPend')){ await rmComSalvar(); if(localStorage.getItem('radicalMotos_comPend')) return; }
     const { data, error } = await rmSb.from('configuracoes').select('*').eq('id','comissoes').maybeSingle();
-    if(!error && data && data.dados){ rmCom = Object.assign({ padraoServ:30, padraoPecas:0, abaterDesconto:true, mecanicos:{}, pagamentos:[] }, data.dados); localStorage.setItem('radicalMotos_comissoes', JSON.stringify(rmCom)); }
+    if(!error && data && data.dados){ rmCom = Object.assign({ padraoServ:30, padraoPecas:0, abaterDesconto:true, mecanicos:{}, pagamentos:[] }, data.dados); rmLsSet('radicalMotos_comissoes', JSON.stringify(rmCom)); }
   }catch(e){}
 }
+let rmComPendMem = false; // pendente também na memória (se o aparelho estiver cheio, o aviso no armazenamento falha)
 async function rmComSalvar(){
-  localStorage.setItem('radicalMotos_comissoes', JSON.stringify(rmCom));
-  localStorage.setItem('radicalMotos_comPend', '1');
+  rmComPendMem = true;
+  rmLsSet('radicalMotos_comissoes', JSON.stringify(rmCom));
+  rmLsSet('radicalMotos_comPend', '1');
   try{
     // junta os pagamentos de comissão feitos em outro aparelho (nenhum some)
     const { data, error: e1 } = await rmSb.from('configuracoes').select('*').eq('id','comissoes').maybeSingle();
@@ -10716,9 +10544,10 @@ async function rmComSalvar(){
     rmComJuntarAjustes(data && data.dados);
     const { error } = await rmSb.from('configuracoes').upsert({ id:'comissoes', dados: rmCom });
     if(error) throw error;
-    localStorage.setItem('radicalMotos_comissoes', JSON.stringify(rmCom));
-    localStorage.removeItem('radicalMotos_comPend');
-  }catch(e){ console.warn('comissões (fica no aparelho, envia depois):', e); setTimeout(() => { if(localStorage.getItem('radicalMotos_comPend')) rmComSalvar(); }, 30000); }
+    rmComPendMem = false;
+    rmLsSet('radicalMotos_comissoes', JSON.stringify(rmCom));
+    try{ localStorage.removeItem('radicalMotos_comPend'); }catch(e){}
+  }catch(e){ console.warn('comissões (fica no aparelho, envia depois):', e); setTimeout(() => { if(rmComPendMem || localStorage.getItem('radicalMotos_comPend')) rmComSalvar(); }, 30000); }
 }
 function rmComPerc(mec){
   const c = rmComCfg(); const m = c.mapa[mec] || {};
@@ -10879,7 +10708,7 @@ async function rmComConferirSenha(){
   rmLog('Liberou as comissões');
   rmComRenderAtual();
 }
-function rmComTrancar(){ rmComLiberadoAte = 0; rmComOcultos.clear(); rmComSoTotal = false; rmComVista = 'ctl'; rmComRenderAtual(); }
+function rmComTrancar(){ rmComLiberadoAte = 0; rmComOcultos.clear(); rmComVista = 'ctl'; rmComRenderAtual(); }
 function rmComRenderAtual(){ const ia = document.getElementById('rm-ia'); if(ia && ia.offsetParent) rmRenderIa(); { const vf = document.getElementById('rm-view-com-func'); if(vf && vf.classList.contains('active')){ rmFuRender(); return; } } const vp = document.getElementById('rm-view-com-prod'); if(vp && vp.classList.contains('active')){ rmRpRender(); return; } if(rmComModo === 'hist') rmComHistRender(); else rmRenderComissao(); }
 setInterval(() => {
   if(rmComLiberadoAte && !rmComLiberado()){ rmComLiberadoAte = 0; rmComRenderAtual(); return; }
@@ -10912,7 +10741,7 @@ function rmComEhQuinzena(r){
 function rmComTemSalario(){ return rmComModo === 'mec' && rmComEhQuinzena(rmComRange()); }
 
 // mostrar para um mecânico: esconder os outros e/ou mostrar só o valor total (vale só nesta tela, volta ao normal ao trancar)
-let rmComOcultos = new Set(), rmComSoTotal = false;
+let rmComOcultos = new Set();
 // ---- desconto, vale e fundo por quinzena (só mecânicos) ----
 // rmCom.ajustes['2026-12-01|2026-12-14'].KAWAN = { desc, vale, fundo, em }  ·  rmCom.fundoEntregas = [{ id, mecanico, valor, em, por }]
 let rmComVista = 'ctl', rmComMecSel = '';
@@ -11024,7 +10853,6 @@ function rmComImprimirMec(mec){
 }
 function rmComOcultar(nome){ rmComOcultos.has(nome) ? rmComOcultos.delete(nome) : rmComOcultos.add(nome); rmComAberto = null; rmRenderComissao(); }
 function rmComMostrarTodos(){ rmComOcultos.clear(); rmRenderComissao(); }
-function rmComSoTotalTroca(){ rmComSoTotal = !rmComSoTotal; rmRenderComissao(); }
 function rmRenderComissao(){
   const box = document.getElementById('rm-com-conteudo'); if(!box) return;
   { const bt = document.getElementById('rm-com-cfg-btn'); if(bt) bt.innerHTML = rmComModo === 'mec' ? '&#9881; Porcentagens e salários' : '&#9881; Porcentagens'; }
@@ -12187,66 +12015,6 @@ function rmMobMsgCliente(id){
 // abre o modo celular quando a tela é pequena
 window.addEventListener('resize', () => { if(rmUsuario && rmEhCelular()) rmMobInit(); });
 
-// ===================== IMPORTAR NOTAS A PRAZO DO SISTEMA ANTIGO =====================
-// Lê o relatório "Contas a Receber" exportado do sistema antigo (.xls que na verdade é uma tabela HTML; também aceita .xlsx/.csv).
-// Cada linha é uma parcela EM ABERTO. Agrupa pelo número do Fato (venda) → uma nota a prazo por venda.
-// (nome próprio: antes tinha o mesmo nome da função da importação de produtos e uma passava por cima da outra)
-function rmPrazoNorm(t){ return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
-function rmImpData(t){ const m = /(\d{1,2})\/(\d{1,2})\/(\d{2,4})/.exec(String(t || '')); if(!m) return null; const y = m[3].length === 2 ? '20' + m[3] : m[3]; return y + '-' + m[2].padStart(2,'0') + '-' + m[1].padStart(2,'0'); }
-function rmImpNum(t){ return rmParseMoeda(String(t || '').replace(/[^\d,.-]/g, '')) || 0; }
-async function rmImpLerArquivo(f){
-  try{ const cab = new Uint8Array(await f.slice(0, 2).arrayBuffer()); if(cab[0] === 0x50 && cab[1] === 0x4B) await rmCarregarLib('xlsx'); }catch(e){}
-  return new Promise(res => {
-    const r = new FileReader();
-    r.onload = () => {
-      const buf = new Uint8Array(r.result);
-      const ehZip = buf[0] === 0x50 && buf[1] === 0x4B;
-      if(ehZip && window.XLSX){
-        try{ const wb = XLSX.read(buf, { type:'array' }); res(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header:1, raw:false, defval:'' })); }catch(e){ res([]); }
-        return;
-      }
-      let txt; try{ txt = new TextDecoder('utf-8', { fatal:true }).decode(buf); }catch(e){ txt = new TextDecoder('iso-8859-1').decode(buf); }
-      if(/<table/i.test(txt)){
-        const doc = new DOMParser().parseFromString(txt, 'text/html');
-        res([...doc.querySelectorAll('tr')].map(tr => [...tr.querySelectorAll('th,td')].map(c => c.textContent.replace(/\s+/g, ' ').trim())));
-      } else {
-        const sep = (txt.split('\n')[0].match(/;/g) || []).length > (txt.split('\n')[0].match(/,/g) || []).length ? ';' : ',';
-        res(txt.split(/\r?\n/).map(l => l.split(sep).map(c => c.replace(/^"|"$/g, '').trim())));
-      }
-    };
-    r.onerror = () => res([]);
-    r.readAsArrayBuffer(f);
-  });
-}
-async function rmImpParse(files){
-  const arquivos = [], linhas = [], vistos = new Set();
-  for(const f of files){
-    const rows = await rmImpLerArquivo(f);
-    { const tit = rows.slice(0, 5).map(r => r.join(' ')).join(' '); const m = /(\d{2}\/\d{2}\/\d{4})\s*a\s*(\d{2}\/\d{2}\/\d{4})/.exec(tit); if(m){ f.__de = rmImpData(m[1]); f.__ate = rmImpData(m[2]); } }
-    const hi = rows.findIndex(r => { const n = r.map(rmImpNorm); return n.includes('CLIENTE') && n.includes('VALOR') && n.some(x => x.startsWith('PARCELA')); });
-    const info = { de: f.__de || null, ate: f.__ate || null, nome: f.name, lidas: 0, soma: 0, totalArq: null, dup: 0, erro: hi < 0 ? 'Não achei as colunas Cliente / Valor / Parcela' : '' };
-    if(hi >= 0){
-      const H = rows[hi].map(rmImpNorm);
-      const col = (...nomes) => H.findIndex(h => nomes.some(n => h === n || h.startsWith(n)));
-      const c = { venc: col('DATA', 'VENCIMENTO'), cat: col('CATEGORIA'), parc: col('PARCELA'), nota: col('NUM NOTA', 'NM ZM NOTA', 'NOTA'), fato: col('NUM FATO', 'NM ZM FATO', 'FATO'),
-        cli: col('CLIENTE'), tel: col('TELEFONE', 'FONE', 'CELULAR'), valor: col('VALOR'), obs: col('OBSERVACAO', 'OBS'), comp: col('DATA COMP', 'EMISSAO'), vend: col('VENDEDOR'), cid: col('CIDADE') };
-      rows.slice(hi + 1).forEach(r => {
-        const g = i => i >= 0 ? (r[i] || '').trim() : '';
-        if(rmPrazoNorm(r[0]) === 'TOTAL'){ info.totalArq = rmImpNum(g(c.valor)); return; }
-        const cliente = g(c.cli), valor = rmImpNum(g(c.valor)), venc = rmImpData(g(c.venc));
-        if(!cliente || !(valor > 0) || !venc) return;
-        const L = { venc, categoria: g(c.cat), parcela: g(c.parc), nota: g(c.nota), fato: g(c.fato), cliente: cliente.toUpperCase(), telefone: g(c.tel),
-          valor, obs: g(c.obs), compra: rmImpData(g(c.comp)) || venc, vendedor: rmComNome(g(c.vend)), cidade: g(c.cid) };
-        const chave = [L.fato || L.nota || '', L.parcela, L.venc, L.valor.toFixed(2), rmPrazoNorm(L.cliente)].join('|');
-        if(vistos.has(chave)){ info.dup++; return; }
-        L.__arq = f.name; vistos.add(chave); linhas.push(L); info.lidas++; info.soma += valor;
-      });
-    }
-    arquivos.push(info);
-  }
-  return { arquivos, linhas };
-}
-
 // resumo de uma nota importada (não tem venda/OS no sistema novo)
 function rmAbrirDetalheAntigo(refId){
   const n = rmLoadProms().find(x => x.refId === refId); if(!n) return;
@@ -12261,139 +12029,6 @@ function rmAbrirDetalheAntigo(refId){
     <div class="rm-pe2-aviso" style="margin-bottom:12px;">Nota trazida do sistema antigo: aqui estão só as parcelas que estavam em aberto. Os produtos desta venda ficam no sistema antigo (${rmEscapeHtml(n.refCodigo || '')}).</div>
     ${rmPromResumoHtml(refId)}`;
   document.getElementById('rm-modal-backdrop').classList.add('show');
-}
-
-// ===================== FINANCEIRO > CONCILIAÇÃO (notas do sistema antigo) =====================
-// Lista cada recebimento feito no sistema NOVO em notas importadas do sistema ANTIGO,
-// com o passo a passo para dar a mesma baixa no sistema antigo. A marcação "baixado no antigo"
-// fica guardada à parte (configuracoes 'conciliacao') e NÃO altera as notas.
-let rmConc = { marcas: {} };
-try{ rmConc = JSON.parse(localStorage.getItem('radicalMotos_conciliacao')) || rmConc; }catch(e){}
-async function rmConcSync(){
-  try{
-    const { data } = await rmSb.from('configuracoes').select('*').eq('id','conciliacao').maybeSingle();
-    if(data && data.dados) rmConc = rmConcJuntar(data.dados, rmConc);
-    localStorage.setItem('radicalMotos_conciliacao', JSON.stringify(rmConc));
-  }catch(e){}
-}
-function rmConcJuntar(a, b){ // a marca mais recente de cada pagamento vence
-  const m = Object.assign({}, (a && a.marcas) || {});
-  Object.entries((b && b.marcas) || {}).forEach(([k, v]) => { if(!m[k] || String(v.em) > String(m[k].em)) m[k] = v; });
-  return { marcas: m };
-}
-async function rmConcMarcar(pgId, ok, info){
-  rmConc.marcas[pgId] = Object.assign({}, info || rmConc.marcas[pgId] || {}, { ok, em: new Date().toISOString(), por: rmNomeUsuario() });
-  localStorage.setItem('radicalMotos_conciliacao', JSON.stringify(rmConc));
-  rmRenderConciliacao();
-  try{
-    const { data } = await rmSb.from('configuracoes').select('*').eq('id','conciliacao').maybeSingle();
-    rmConc = rmConcJuntar(data && data.dados, rmConc);
-    await rmSb.from('configuracoes').upsert({ id:'conciliacao', dados: rmConc });
-    localStorage.setItem('radicalMotos_conciliacao', JSON.stringify(rmConc));
-  }catch(e){ console.warn(e); }
-}
-function rmConcItens(){
-  const itens = [];
-  rmLoadProms().filter(n => n.origem === 'Antigo').forEach(n => n.parcelas.forEach(p => {
-    const pgs = rmParcPagamentos(p).filter(pg => pg.id && !pg.entrada).sort((a,b) => String(a.data).localeCompare(String(b.data)));
-    let pagoAntes = 0;
-    pgs.forEach(pg => {
-      const valor = Number(pg.valor) || 0;
-      const faltaDepois = Math.max(0, Math.round((p.valor - pagoAntes - valor) * 100) / 100);
-      itens.push({ id: pg.id, nota: n, p, pg, valor, faltaDepois, total: faltaDepois <= 0.004, data: pg.data });
-      pagoAntes += valor;
-    });
-  }));
-  return itens.sort((a,b) => String(b.data).localeCompare(String(a.data)));
-}
-function rmConcRange(modo){
-  const h = new Date(), y = h.getFullYear(), m = h.getMonth(), d = h.getDate(), D = (a,b,c) => new Date(a,b,c);
-  if(modo === 'hoje') return { start:D(y,m,d), end:D(y,m,d+1) };
-  if(modo === 'ontem') return { start:D(y,m,d-1), end:D(y,m,d) };
-  if(modo === 'semana') return { start:D(y,m,d-6), end:D(y,m,d+1) };
-  return null;
-}
-function rmRenderConciliacao(){
-  const box = document.getElementById('rm-conc'); if(!box) return;
-  const modo = (document.getElementById('rm-conc-filtro') || {}).value || 'pendentes';
-  const todos = rmConcItens();
-  const r = rmConcRange(modo);
-  let lista = todos.filter(x => {
-    const marcado = rmConc.marcas[x.id] && rmConc.marcas[x.id].ok;
-    if(modo === 'pendentes') return !marcado;
-    if(modo === 'baixados') return marcado;
-    if(r){ const t = new Date(x.data); return t >= r.start && t < r.end; }
-    return true;
-  });
-  // pagamentos marcados como baixados no antigo mas que foram APAGADOS no sistema novo
-  const presentes = new Set(todos.map(x => x.id));
-  const sumidos = Object.entries(rmConc.marcas).filter(([k, v]) => v.ok && !presentes.has(k));
-  const pend = todos.filter(x => !(rmConc.marcas[x.id] && rmConc.marcas[x.id].ok));
-  const somaPend = pend.reduce((s,x) => s + x.valor, 0);
-  const somaLista = lista.reduce((s,x) => s + x.valor, 0);
-  box.innerHTML = `
-    <details class="rm-inv-guia"${Object.keys(rmConc.marcas).length ? '' : ' open'}>
-      <summary>&#128218; Como funciona a conciliação</summary>
-      <div class="rm-inv-guia-corpo">
-        <p>Enquanto os dois sistemas rodam juntos, toda nota trazida do sistema antigo que for recebida aqui precisa receber <b>a mesma baixa no sistema antigo</b>. No fim do dia:</p>
-        <div class="rm-inv-passos">
-          <div><b>1. Abra esta aba</b>No filtro "A baixar no antigo" aparecem todos os recebimentos que ainda não foram passados para o sistema antigo.</div>
-          <div><b>2. No sistema antigo</b>Vá em <b>Contas a Receber</b> e procure pelo <b>Nº do Fato</b> (ex.: FG2090) ou pelo nome do cliente.</div>
-          <div><b>3. Confira a parcela</b>Ache a parcela com o mesmo <b>número</b> (ex.: 1/1) e o mesmo <b>vencimento</b> mostrados aqui.</div>
-          <div><b>4. Dê a baixa</b>Use o <b>valor</b>, a <b>data</b> e a <b>forma de pagamento</b> mostrados no cartão. Se o cartão disser <b>baixa parcial</b>, baixe só esse valor: a parcela continua em aberto com o restante.</div>
-          <div><b>5. Marque aqui</b>Clique em <b>"Já dei baixa no antigo"</b>. O cartão sai da lista de pendentes.</div>
-        </div>
-        <p class="rm-inv-dica">Marcar aqui não altera a nota nem o recebimento; só registra que a baixa já foi feita no sistema antigo.</p>
-      </div>
-    </details>
-    ${sumidos.length ? `<div class="rm-pe2-aviso" style="margin-top:12px;">&#9888; ${sumidos.length} recebimento(s) que você já tinha baixado no sistema antigo foram <b>apagados no sistema novo</b>. Desfaça a baixa no sistema antigo:
-      ${sumidos.map(([k, v]) => `<div class="rm-conc-sumido"><b>${rmEscapeHtml(v.fato || '')}</b> · ${rmEscapeHtml(v.cliente || '')} · parcela ${rmEscapeHtml(v.parcela || '')} · ${rmFormatMoeda(v.valor || 0)} <button class="rm-pe2-btn" onclick="rmConcMarcar('${rmJs(k)}', false)">Já desfiz no antigo</button></div>`).join('')}</div>` : ''}
-    <div class="vg-kpis" style="margin-top:12px;">
-      ${rmInvKpi('⏳', pend.length ? '#c9961a' : '#2e8b57', 'A baixar no antigo', pend.length, pend.length ? rmFormatMoeda(somaPend) : 'tudo em dia 👍')}
-      ${rmInvKpi('✅', '#2e8b57', 'Já baixados', todos.length - pend.length, 'de ' + todos.length + ' recebimento(s)')}
-      ${rmInvKpi('🧾', '#2f6fb5', 'Nesta lista', lista.length, rmFormatMoeda(somaLista))}
-    </div>
-    <div class="rm-osl-filtros" style="margin-top:12px;">
-      <select class="rm-osl-sel" id="rm-conc-filtro" onchange="rmRenderConciliacao()">
-        ${[['pendentes','A baixar no antigo'],['hoje','Recebidos hoje'],['ontem','Recebidos ontem'],['semana','Últimos 7 dias'],['baixados','Já baixados no antigo'],['todos','Todos']].map(([v,t]) => `<option value="${v}"${v === modo ? ' selected' : ''}>${t}</option>`).join('')}
-      </select>
-      <button class="rm-pe2-btn" style="margin-left:auto;" onclick="rmCmpAbrir()" title="Compara o que está em aberto no sistema antigo com o sistema novo (não altera nada)">&#128269; Comparar com o sistema antigo</button>
-      <button class="rm-pe2-btn" onclick="rmConcImprimir()">&#128424; Imprimir lista para dar baixa</button>
-    </div>
-    ${lista.length ? lista.map(x => {
-      const mk = rmConc.marcas[x.id], ok = mk && mk.ok;
-      const parc = rmParcRotulo(x.p, x.nota);
-      const info = { fato: x.nota.refCodigo, cliente: x.nota.clienteNome, parcela: parc, valor: x.valor };
-      return `<div class="rm-conc-card${ok ? ' ok' : ''}">
-        <div class="rm-conc-topo">
-          <div><span class="rm-conc-fato">${rmEscapeHtml(x.nota.refCodigo || '')}</span> <b>${rmEscapeHtml(x.nota.clienteNome || '')}</b></div>
-          <div class="rm-conc-valor">${rmFormatMoeda(x.valor)}</div>
-        </div>
-        <div class="rm-conc-passos">
-          <div><span>Procurar no antigo</span><b>Fato ${rmEscapeHtml(x.nota.refCodigo || '')}</b></div>
-          <div><span>Parcela</span><b>${rmEscapeHtml(parc)} · vence ${rmDataBR(x.p.vencimento)}</b></div>
-          <div><span>Valor da parcela</span><b>${rmFormatMoeda(x.p.valor)}</b></div>
-          <div><span>Dar baixa de</span><b class="rm-conc-dest">${rmFormatMoeda(x.valor)}</b></div>
-          <div><span>Data do pagamento</span><b>${rmDataHoraBR(x.data)}</b></div>
-          <div><span>Forma</span><b>${rmEscapeHtml(x.pg.forma || '—')}</b></div>
-          <div><span>Tipo de baixa</span><b>${x.total ? '<span style="color:#2e8b57">Baixa total (quita a parcela)</span>' : '<span style="color:#c9961a">Baixa parcial · ficam ' + rmFormatMoeda(x.faltaDepois) + ' em aberto</span>'}</b></div>
-          <div><span>Recebido por</span><b>${rmEscapeHtml(x.pg.por || '—')}</b></div>
-        </div>
-        <div class="rm-conc-acoes">
-          ${ok ? `<span class="rm-conc-feito">&#10004; Baixado no antigo por ${rmEscapeHtml(mk.por || '')} em ${rmDataHoraBR(mk.em)}</span><button class="rm-pe2-btn" onclick="rmConcMarcar('${rmJs(x.id)}', false)">Desmarcar</button>`
-               : `<button class="rm-primary rm-conc-btn" onclick="rmConcMarcar('${rmJs(x.id)}', true, ${rmEscapeHtml(JSON.stringify(info))})">&#10004; Já dei baixa no antigo</button>`}
-        </div>
-      </div>`; }).join('') : `<div class="rm-problema-empty" style="padding:18px;">${modo === 'pendentes' ? 'Nenhuma baixa pendente. Os dois sistemas estão iguais 👍' : 'Nenhum recebimento neste filtro.'}</div>`}`;
-}
-function rmConcImprimir(){
-  const pend = rmConcItens().filter(x => !(rmConc.marcas[x.id] && rmConc.marcas[x.id].ok));
-  if(!pend.length){ alert('Não há baixas pendentes.'); return; }
-  const corpo = `<div style="display:flex; justify-content:space-between; border-bottom:2px solid #000; padding-bottom:4px; margin-bottom:8px;"><b style="font-size:15px;">BAIXAS A FAZER NO SISTEMA ANTIGO</b><span style="font-size:10px;">${new Date().toLocaleString('pt-BR').replace(',', '')}</span></div>`
-    + rmA4Secao('Contas a Receber → procurar o Fato → dar baixa na parcela', `<table class="a4-tab">
-      <thead><tr><th>Fato</th><th>Cliente</th><th>Parcela</th><th class="cx">Vencimento</th><th class="r">Baixar (R$)</th><th class="cx">Data pgto</th><th class="cx">Forma</th><th>Tipo</th><th class="c">✔</th></tr></thead>
-      <tbody>${pend.map(x => `<tr><td><b>${rmH(x.nota.refCodigo)}</b></td><td>${rmH(x.nota.clienteNome)}</td><td>${rmH(rmParcRotulo(x.p, x.nota))}</td><td class="cx">${rmDataBR(x.p.vencimento)}</td><td class="r"><b>${rmFmtNum(x.valor)}</b></td><td class="cx">${new Date(x.data).toLocaleDateString('pt-BR')}</td><td class="cx">${rmH(x.pg.forma || '')}</td><td>${x.total ? 'Total' : 'Parcial (resta ' + rmFmtNum(x.faltaDepois) + ')'}</td><td class="c">☐</td></tr>`).join('')}</tbody>
-      <tfoot><tr class="a4-forte"><td colspan="4" class="r"><b>Total a baixar</b></td><td class="r"><b>${rmFmtNum(pend.reduce((s,x) => s + x.valor, 0))}</b></td><td colspan="4"></td></tr></tfoot></table>`);
-  rmImprimirA4('Baixas no sistema antigo', corpo);
 }
 
 // ===================== ORDENAR PELO CABEÇALHO (todas as tabelas) =====================
@@ -12563,97 +12198,6 @@ function rmCrVarrer(){
 }
 new MutationObserver(() => { if(!rmCrAgendado){ rmCrAgendado = true; requestAnimationFrame(rmCrVarrer); } })
   .observe(document.body, { childList:true, subtree:true });
-
-// ===================== COMPARAR COM O SISTEMA ANTIGO (só leitura) =====================
-// Lê o "Contas a Receber" atual do sistema antigo e mostra onde os valores em aberto não batem com o sistema novo.
-// NÃO altera nada: só aponta o que lançar e em qual sistema.
-function rmCmpAbrir(){
-  const modal = document.getElementById('rm-modal');
-  modal.classList.remove('rm-modal-os'); modal.classList.add('rm-modal-large');
-  modal.innerHTML = `
-    <div class="rm-modal-header"><div><div class="rm-modal-title">&#128269; Comparar com o sistema antigo</div>
-      <div class="rm-modal-sub">Escolha o "Contas a Receber" exportado agora do sistema antigo (um ou vários anos). Nada é alterado.</div></div>
-      <button class="rm-modal-close" onclick="rmCloseModal()">&times;</button></div>
-    <div style="grid-column:1/-1;">
-      <label class="rm-imp-drop"><input type="file" multiple accept=".xls,.xlsx,.csv,.html,.htm" onchange="rmCmpLer(this.files)">
-        <b>Clique para escolher os arquivos</b><span>Só leitura: nenhuma nota ou recebimento é alterado</span></label>
-      <div id="rm-cmp-res"></div>
-    </div>`;
-  document.getElementById('rm-modal-backdrop').classList.add('show');
-}
-async function rmCmpLer(files){
-  const box = document.getElementById('rm-cmp-res');
-  box.innerHTML = '<div class="rm-problema-empty" style="padding:16px;">Comparando...</div>';
-  await Promise.all([rmSyncProms().catch(() => {}), rmConcSync().catch(() => {})]);
-  const { arquivos, linhas } = await rmImpParse(files);
-  // períodos cobertos pelos arquivos (pela data de vencimento)
-  const periodos = arquivos.map(a => {
-    const minhas = linhas.filter(l => l.__arq === a.nome);
-    const vs = minhas.map(l => l.venc).sort();
-    return { de: a.de || vs[0] || '9999', ate: a.ate || vs[vs.length - 1] || '0000' };
-  });
-  const coberto = d => periodos.some(p => d >= p.de && d <= p.ate);
-  // antigo: Fato → parcelas em aberto
-  const antigo = new Map();
-  linhas.forEach(l => {
-    const k = l.fato || l.nota || ('SEMNUM-' + rmPrazoNorm(l.cliente) + '-' + l.compra);
-    if(!antigo.has(k)) antigo.set(k, { cliente: l.cliente, parcelas: [] });
-    antigo.get(k).parcelas.push(l);
-  });
-  // pendências da Conciliação (recebido no novo, ainda não baixado no antigo) por parcela
-  const pendConc = new Map();
-  rmConcItens().forEach(x => { if(rmConc.marcas[x.id] && rmConc.marcas[x.id].ok) return; const k = x.nota.id + '|' + x.p.n; pendConc.set(k, (pendConc.get(k) || 0) + x.valor); });
-  const novas = rmLoadProms().filter(n => n.origem === 'Antigo');
-  const porRef = new Map(novas.map(n => [n.refId.replace(/^antigo-/, ''), n]));
-  const dif = []; let iguais = 0, aguardando = 0;
-  const r2 = v => Math.round(v * 100) / 100;
-  // 1) notas do sistema novo dentro do período dos arquivos
-  novas.forEach(n => {
-    const k = n.refId.replace(/^antigo-/, '');
-    const A = antigo.get(k);
-    n.parcelas.forEach(p => {
-      if(!coberto(p.vencimento)) return;
-      const novoAberto = r2(rmParcRestante(p));
-      const la = A && (A.parcelas.find(x => x.parcela && x.parcela === p.rotulo) || A.parcelas.find(x => x.venc === p.vencimento));
-      const antigoAberto = la ? r2(la.valor) : 0;
-      const pend = r2(pendConc.get(n.id + '|' + p.n) || 0);
-      const d = r2(antigoAberto - novoAberto);
-      if(Math.abs(d) < 0.01){ iguais++; return; }
-      if(d > 0 && Math.abs(d - pend) < 0.01){ aguardando++; return; } // é só a baixa que ainda falta fazer no antigo
-      dif.push({ n, p, antigoAberto, novoAberto, pend, d });
-    });
-  });
-  // 2) notas que estão em aberto no antigo e não existem no novo
-  const faltando = [];
-  antigo.forEach((A, k) => { if(!porRef.has(k)) faltando.push({ k, A, total: r2(A.parcelas.reduce((s, x) => s + x.valor, 0)) }); });
-  const acao = x => {
-    if(x.d < 0) return `<b class="rm-conc-dest">Lançar no sistema NOVO um recebimento de ${rmFormatMoeda(-x.d)}</b><small>No antigo falta menos: provavelmente o cliente pagou lá. Depois de lançar, marque "Já dei baixa no antigo" na Conciliação.</small>`;
-    return `<b style="color:#c9961a">Dar baixa de ${rmFormatMoeda(x.d - x.pend)} no sistema ANTIGO</b><small>No novo falta menos. ${x.pend ? 'Já descontei ' + rmFormatMoeda(x.pend) + ' que está pendente na Conciliação. ' : ''}Confira se esse recebimento foi feito mesmo.</small>`;
-  };
-  const vazio = !dif.length && !faltando.length;
-  box.innerHTML = `
-    <div class="vg-kpis">
-      ${rmInvKpi(vazio ? '👍' : '⚠️', vazio ? '#2e8b57' : '#c9961a', 'Diferenças', dif.length, vazio ? 'os dois sistemas estão iguais' : 'parcelas com valor diferente')}
-      ${rmInvKpi('✅', '#2e8b57', 'Parcelas iguais', iguais, 'mesmo valor em aberto')}
-      ${rmInvKpi('⏳', '#2f6fb5', 'Só falta conciliar', aguardando, 'baixas pendentes na Conciliação')}
-      ${rmInvKpi('🆕', faltando.length ? '#c9961a' : '#8a8f98', 'Notas só no antigo', faltando.length, faltando.length ? 'use "Importar do sistema antigo"' : 'nenhuma')}
-    </div>
-    <div class="rm-com-nota">Arquivos: ${arquivos.map(a => rmEscapeHtml(a.nome) + ' (' + a.lidas + ' parcelas)').join(' · ')}. Só são comparadas as parcelas com vencimento dentro do período desses arquivos.</div>
-    ${dif.map(x => `<div class="rm-conc-card">
-      <div class="rm-conc-topo"><div><span class="rm-conc-fato">${rmEscapeHtml(x.n.refCodigo || '')}</span> <b>${rmEscapeHtml(x.n.clienteNome || '')}</b></div>
-        <button class="rm-pe2-btn" onclick="rmAbrirDetalheAntigo('${rmJs(x.n.refId)}')">Abrir nota</button></div>
-      <div class="rm-conc-passos">
-        <div><span>Parcela</span><b>${rmEscapeHtml(rmParcRotulo(x.p, x.n))} · vence ${rmDataBR(x.p.vencimento)}</b></div>
-        <div><span>Em aberto no ANTIGO</span><b>${rmFormatMoeda(x.antigoAberto)}${x.antigoAberto ? '' : ' (quitada lá)'}</b></div>
-        <div><span>Em aberto no NOVO</span><b>${rmFormatMoeda(x.novoAberto)}</b></div>
-        <div class="rm-cmp-acao">${acao(x)}</div>
-      </div></div>`).join('')}
-    ${faltando.length ? `<div class="rm-imp-sec">Notas em aberto no antigo que não estão no sistema novo</div>
-      <table class="rm-imp-tab"><thead><tr><th>Fato</th><th>Cliente</th><th>Parcelas</th><th class="r">Em aberto</th></tr></thead><tbody>
-      ${faltando.slice(0, 100).map(f => `<tr><td>${rmEscapeHtml(f.A.parcelas[0].fato || f.k)}</td><td>${rmEscapeHtml(f.A.cliente)}</td><td>${f.A.parcelas.map(p => rmEscapeHtml(p.parcela || '') + ' · ' + rmDataBR(p.venc)).join('<br>')}</td><td class="r">${rmFormatMoeda(f.total)}</td></tr>`).join('')}
-      </tbody></table>` : ''}
-    ${vazio ? '<div class="rm-pe-soma" style="font-size:15px; margin-top:12px;">&#10004; Tudo igual: o que está em aberto no sistema antigo é o mesmo que está no sistema novo.</div>' : ''}`;
-}
 
 // ===================== PLANILHA > LEMBRETES (post-its) =====================
 // Guardados em configuracoes('lembretes') para aparecer em todos os aparelhos. Nunca são apagados:
@@ -13716,18 +13260,6 @@ function rmFamBuscarAdd(inp, fid){
   l.classList.add('show');
 }
 
-// ----- busca agrupada (PDV / OS) -----
-// recebe os produtos que bateram na busca e devolve [{p}] ou [{fam, marcas}] (a família traz TODAS as marcas)
-function rmFamAgrupar(produtos, max){
-  const out = [], vistas = new Set();
-  for(const p of produtos){
-    const f = rmFamDoProduto(p.id);
-    if(!f){ out.push({ p }); }
-    else if(!vistas.has(f.id)){ vistas.add(f.id); const ms = rmFamOrdenarMarcas(rmFamMembros(f.id)); if(ms.length) out.push({ fam: f, marcas: ms }); }
-    if(out.length >= (max || 40)) break;
-  }
-  return out;
-}
 function rmFamCabecalhoHtml(f, ms, onclickPrimeira){
   const tot = ms.reduce((s,p) => s + (Number(p.estoqueAtual) || 0), 0);
   return `<div class="rm-ac-fam" onmousedown="event.preventDefault(); ${onclickPrimeira}">${rmBadgeCurva(f.curva)} &#128106; <b>${rmEscapeHtml(f.nome)}</b><span>${ms.length} marca${ms.length > 1 ? 's' : ''} · estoque total ${rmFmtQtd(tot)}</span></div>`;
@@ -13965,7 +13497,7 @@ function rmCopiaAbrir(){
 }
 function rmCopiaMontar(){
   const cfg = [['pedido', typeof rmPedido !== 'undefined' ? rmPedido : null], ['vale', typeof rmVale !== 'undefined' ? rmVale : null], ['lembretes', typeof rmLem !== 'undefined' ? rmLem : null], ['cobrancas', typeof rmCob !== 'undefined' ? rmCob : null], ['funcionarios', typeof rmFu !== 'undefined' ? rmFu : null], ['contas-fornecedores', typeof rmPagForn !== 'undefined' ? rmPagForn : null],
-    ['familias', typeof rmFam !== 'undefined' ? rmFam : null], ['comissoes', typeof rmCom !== 'undefined' ? rmCom : null], ['conciliacao', typeof rmConc !== 'undefined' ? rmConc : null]]
+    ['familias', typeof rmFam !== 'undefined' ? rmFam : null], ['comissoes', typeof rmCom !== 'undefined' ? rmCom : null]]
     .filter(([, d]) => d).map(([id, dados]) => ({ id, dados: JSON.parse(JSON.stringify(dados)) }));
   return { app:'radical-motos', versao:2, geradoEm: new Date().toISOString(), origem:'copia-automatica', usuario: rmNomeUsuario(),
     tabelas: { recepcoes: rmLoad().map(rmToDbRow), clientes: rmLoadClientes().map(rmToDbRowCliente), vendas: rmLoadVendas().map(rmToDbRowVenda),
@@ -14099,7 +13631,6 @@ async function rmCancelarConfirmar(tipo, id){
 let rmCxDia = null, rmCxDados = {}, rmCxLista = [], rmCxCarregando = false;
 const rmCxId = d => 'caixa-' + d;
 const RM_CX_CEDULAS = [100, 50, 20, 10, 5, 2];
-const RM_RET_MOTIVOS = ['Lanche', 'Material de limpeza', 'Material de escritório', 'Combustível', 'Comprar peça fora', 'Outro'];
 function rmCxSoma(l){ return Math.round(l.reduce((s, x) => s + (Number(x) || 0), 0) * 100) / 100; }
 function rmCxR2(v){ return Math.round((Number(v) || 0) * 100) / 100; }
 // movimentos válidos (antigos sem tipo = despesa)
@@ -14219,12 +13750,6 @@ function rmMovFormHtml(tipo, pref){
     <div class="rt-info" id="${pref}-info"></div>
   </div>`;
 }
-function rmMovMotivo(pref, b){
-  document.querySelectorAll('#' + pref + '-mot button').forEach(x => x.classList.toggle('on', x === b));
-  const det = document.getElementById(pref + '-det');
-  if(b.textContent === 'Outro'){ det.placeholder = 'Escreva o que foi (obrigatório)'; det.focus(); }
-  else det.placeholder = 'Detalhe (opcional)';
-}
 function rmMovDin(pref, b){
   document.querySelectorAll('#' + pref + '-dn button').forEach(x => x.classList.toggle('on', x === b));
   const v = document.getElementById(pref + '-val'); if(v) v.focus();
@@ -14330,7 +13855,7 @@ async function rmMovDevolver(dia, id){
   rmLog('Troco devolvido ao caixa', rmFormatMoeda(dev), (m.levou || m.por) + ' · ' + rmMovTexto(m) + ' · gastou ' + rmFormatMoeda(m.valor - dev));
   rmShowToast('Troco de ' + rmFormatMoeda(dev) + ' registrado · gasto ' + rmFormatMoeda(m.valor - dev));
   if(dev > 0.004) rmGavetaAuto('mov', 'Dinheiro', 'Troco devolvido · ' + (m.levou || m.por || ''), null, dev);
-  rmRetAlertaRender(); rmCxRender(); if(typeof rmRetRender === 'function') rmRetRender();
+  rmRetAlertaRender(); rmCxRender();
 }
 
 // ----- contagem da gaveta e conferência -----
@@ -15040,8 +14565,26 @@ function rmErroRegistrar(msg, onde){
 }
 window.addEventListener('error', ev => rmErroRegistrar(ev.message + (ev.filename ? ' (linha ' + ev.lineno + ')' : ''), 'tela'));
 window.addEventListener('unhandledrejection', ev => { const r = ev.reason; rmErroRegistrar(r && (r.message || r.error_description) ? (r.message || r.error_description) : String(r), 'segundo plano'); });
+// sessão vencida ("JWT expired", aparelho que ficou muito tempo aberto): pede um token novo na hora
+// e reenvia o que estiver na fila + sincroniza de novo (no máximo 1 vez a cada 30 s)
+let rmSessaoRenovadaEm = 0;
+function rmSeSessaoVencida(err){
+  try{
+    const m = String(err && (err.message || err.msg || err.error_description) || err || '');
+    if(!/jwt expired|token is expired|invalid jwt/i.test(m)) return;
+    if(Date.now() - rmSessaoRenovadaEm < 30000 || typeof rmSb === 'undefined' || !rmSb) return;
+    rmSessaoRenovadaEm = Date.now();
+    rmSb.auth.refreshSession().then(r => {
+      if(r && r.error) return;
+      setTimeout(() => {
+        try{ if(rmOutboxQtd()) rmOutboxEnviar(); }catch(e){}
+        try{ if(typeof rmUsuario !== 'undefined' && rmUsuario) rmSyncFromSupabase({ completo: true }); }catch(e){}
+      }, 500);
+    }, () => {});
+  }catch(e){}
+}
 { const ce = console.error.bind(console);
-  console.error = function(...a){ ce(...a); try{ rmErroRegistrar(a.map(x => x && x.message ? x.message : typeof x === 'object' ? JSON.stringify(x) : String(x)).join(' ').slice(0, 300), 'aviso interno'); }catch(e){} }; }
+  console.error = function(...a){ ce(...a); try{ rmSeSessaoVencida(a.map(x => x && x.message ? x.message : String(x)).join(' ')); }catch(e){} try{ rmErroRegistrar(a.map(x => x && x.message ? x.message : typeof x === 'object' ? JSON.stringify(x) : String(x)).join(' ').slice(0, 300), 'aviso interno'); }catch(e){} }; }
 
 // ===================== LEMBRETE DE BACKUP =====================
 // a data do último backup fica também no servidor: vale para todos os computadores
@@ -15618,7 +15161,7 @@ function rmRenderBancadaAvisos(){
     .filter(a => !a.mecanico || a.mecanico === rmBancadaMecanico)
     .sort((a,b) => new Date(b.criadoEm) - new Date(a.criadoEm));
 
-  container.innerHTML = avisos.map(a => `<div class="rm-bancada-aviso-banner">${a.texto}</div>`).join('');
+  container.innerHTML = avisos.map(a => `<div class="rm-bancada-aviso-banner">${rmEscapeHtml(a.texto || '')}</div>`).join('');
 }
 
 function rmRenderBancada(){
@@ -15638,7 +15181,7 @@ function rmRenderBancada(){
     const problemas = (r.problemas||[]).map(p => `
       <div class="rm-bancada-problema${p.feito?' rm-bancada-feito':''}">
         <input type="checkbox" disabled ${p.feito?'checked':''}>
-        <span>${p.texto}</span>
+        <span>${rmEscapeHtml(p.texto || '')}</span>
       </div>
     `).join('') || '<div class="rm-bancada-problema">Nenhum problema registrado</div>';
 
@@ -15646,12 +15189,12 @@ function rmRenderBancada(){
       <div class="rm-bancada-card${alerta?' rm-bancada-alerta':''}">
         <div class="rm-bancada-card-top">
           <div>
-            <div class="rm-bancada-modelo">${r.modelo||'—'}</div>
+            <div class="rm-bancada-modelo">${rmEscapeHtml(r.modelo||'—')}</div>
             <div class="rm-bancada-os">${r.codigoApp||''}</div>
           </div>
           <span class="rm-bancada-tempo${alerta?' rm-bancada-alerta':''}">${parado.label}</span>
         </div>
-        <div class="rm-bancada-cliente">${r.nome||'Cliente não informado'}</div>
+        <div class="rm-bancada-cliente">${rmEscapeHtml(r.nome||'Cliente não informado')}</div>
         <div class="rm-bancada-problemas">${problemas}</div>
         ${r.anotacoes?`<div class="rm-bancada-anotacoes">${r.anotacoes}</div>`:''}
         ${r.fotoUrl?`<img class="rm-bancada-foto" src="${r.fotoUrl}">`:''}
@@ -15722,8 +15265,8 @@ function rmRenderAvisosLista(){
       container.innerHTML = list.map(a => `
         <div class="rm-aviso-item">
           <div>
-            <div class="rm-aviso-item-texto">${a.texto}</div>
-            <span class="rm-aviso-item-destino">${a.mecanico ? 'Só ' + a.mecanico : 'Todos os mecânicos'}</span>
+            <div class="rm-aviso-item-texto">${rmEscapeHtml(a.texto || '')}</div>
+            <span class="rm-aviso-item-destino">${a.mecanico ? 'Só ' + rmEscapeHtml(a.mecanico) : 'Todos os mecânicos'}</span>
           </div>
           <button class="rm-aviso-item-remover" onclick="rmEncerrarAviso('${a.id}')" title="Remover aviso">&times;</button>
         </div>
@@ -15748,8 +15291,8 @@ function rmRenderAvisosHistorico(){
   container.innerHTML = list.map(a => `
     <div class="rm-aviso-item rm-aviso-item-historico">
       <div>
-        <div class="rm-aviso-item-texto">${a.texto}</div>
-        <span class="rm-aviso-item-destino">${a.mecanico ? 'Só ' + a.mecanico : 'Todos os mecânicos'}</span>
+        <div class="rm-aviso-item-texto">${rmEscapeHtml(a.texto || '')}</div>
+        <span class="rm-aviso-item-destino">${a.mecanico ? 'Só ' + rmEscapeHtml(a.mecanico) : 'Todos os mecânicos'}</span>
         <div class="rm-aviso-item-meta">Enviado ${rmFormatData(a.criadoEm)}${a.removidoEm ? ' · Removido ' + rmFormatData(a.removidoEm) : ''}</div>
       </div>
     </div>
@@ -15804,7 +15347,7 @@ function rmBuscarClienteRecepcao(query){
   } else {
     lista.innerHTML = clientes.map(c => `
       <div class="rm-autocomplete-item" onclick="rmEscolherClienteRecepcao('${c.id}')">
-        <div class="rm-autocomplete-nome">${c.nome}${c.apelido?` <span class="rm-autocomplete-apelido">(${c.apelido})</span>`:''}</div>
+        <div class="rm-autocomplete-nome">${rmEscapeHtml(c.nome || '')}${c.apelido?` <span class="rm-autocomplete-apelido">(${rmEscapeHtml(c.apelido)})</span>`:''}</div>
         ${c.telefone?`<div class="rm-autocomplete-tel">${c.telefone}</div>`:''}
       </div>
     `).join('');
@@ -15898,7 +15441,7 @@ function rmRenderFormProblemas(){
   }
   container.innerHTML = rmFormProblemas.map((p,i)=>`
     <div class="rm-problema-item">
-      <span>${p.texto}</span>
+      <span>${rmEscapeHtml(p.texto || '')}</span>
       <button onclick="rmRemoverProblemaForm(${i})" title="Remover">&times;</button>
     </div>
   `).join('');
@@ -15943,7 +15486,7 @@ function rmEmpresa(){
 async function rmSyncEmpresa(){
   try{
     const { data, error } = await rmSb.from('configuracoes').select('*').eq('id','empresa').maybeSingle();
-    if(!error && data && data.dados) localStorage.setItem(RM_EMPRESA_KEY, JSON.stringify(data.dados));
+    if(!error && data && data.dados) rmLsSet(RM_EMPRESA_KEY, JSON.stringify(data.dados));
   }catch(e){}
 }
 setTimeout(rmSyncEmpresa, 2500);
@@ -15983,7 +15526,6 @@ const RM_ABA_ICONES = {
   'rm-btn-fin-cli':'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.4.7 4 2.8 4 6"/>',
   'rm-btn-fin-cob':'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
   'rm-btn-fin-org':'<path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
-  'rm-btn-fin-conc':'<path d="M20 11a8 8 0 0 0-14.5-4.5M4 13a8 8 0 0 0 14.5 4.5"/><path d="M5 3v4h4M19 21v-4h-4"/>',
   'rm-btn-fin-notas':'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>',
   'rm-btn-fin-caixa':'<rect x="3" y="9" width="18" height="11" rx="1"/><path d="M3 13h18M6 9V5h9v4M15 6h3v3"/><path d="M11 16.5h2"/>',
   'rm-btn-pla-lembretes':'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
@@ -16152,7 +15694,7 @@ async function rmSalvarSenhaVg(){
 async function rmSalvarNumeroInicial(){
   const n = parseInt(String(document.getElementById('rm-cfg-numini').value).replace(/\D/g,'')) || 0;
   const e = rmEmpresa(); e.numeroInicial = n;
-  localStorage.setItem(RM_EMPRESA_KEY, JSON.stringify(e));
+  rmLsSet(RM_EMPRESA_KEY, JSON.stringify(e));
   try{ const { error } = await rmSb.from('configuracoes').upsert({ id:'empresa', dados:e }); if(error) throw error; }catch(err){ alert('Não consegui salvar no servidor: ' + (err.message || err)); return; }
   rmLog('Alterou a numeração inicial', '', String(n));
   rmShowToast(n ? 'Próxima OS/venda será ' + rmNextNumeroDoc() : 'Numeração automática');
@@ -16163,7 +15705,7 @@ async function rmSalvarConfigEmpresa(){
   const e = rmEmpresa();
   RM_CFG_CAMPOS.forEach(([k]) => e[k] = document.getElementById('rm-cfg-'+k).value.trim());
   if(rmCfgLogoNovo) e.logo = rmCfgLogoNovo;
-  localStorage.setItem(RM_EMPRESA_KEY, JSON.stringify(e));
+  rmLsSet(RM_EMPRESA_KEY, JSON.stringify(e));
   try{ const { error } = await rmSb.from('configuracoes').upsert({ id:'empresa', dados:e }); if(error) console.error(error); }catch(err){}
   rmCfgLogoNovo = null;
   rmShowToast('Dados da empresa salvos');
@@ -16793,7 +16335,6 @@ function rmPromMesclar(remota, local){
   return m;
 }
 
-let rmPromAvisouOffline = false;
 const rmEspera = ms => new Promise(r => setTimeout(r, ms));
 // grava a nota juntando com o servidor e CONFERE: se outro aparelho gravou ao mesmo tempo e um pagamento sumiu, junta de novo e regrava
 // grava pela fila de envio com versão: se outro aparelho gravou antes, o servidor recusa e o aparelho junta as duas
@@ -17039,8 +16580,6 @@ function rmPagSit(c){ if(c.pago) return 'p'; const d = rmPagDias(c.venc); return
 function rmPagBadge(){
   const b = document.getElementById('rm-badge-pagar'); if(!b) return;
   b.style.display = 'none'; return; // sem numerozinho na aba (pedido do Joaquim)
-  const n = rmPag && rmPagPode() ? rmPagContas().filter(c => !c.pago && rmPagDias(c.venc) <= 7).length : 0;
-  b.textContent = n; b.style.display = n ? '' : 'none';
 }
 function rmPagRender(){
   const el = document.getElementById('rm-pag-corpo'); if(!el) return;
@@ -17428,7 +16967,7 @@ function rmSetViewFin(view){
   rmCxBotao();
   if(view === 'caixa' && !rmEhAdmin()) view = 'vendas'; // caixa do dia: só administrador
   if(view === 'conc') view = 'vendas'; // a Conciliação saiu do sistema (os dados guardados não foram apagados)
-  ['vendas','prom','cob','cli','org','conc','notas','pagar','caixa'].forEach(v=>{
+  ['vendas','prom','cob','cli','org','notas','pagar','caixa'].forEach(v=>{
     document.getElementById('rm-view-fin-'+v).classList.toggle('active', v===view);
     { const b = document.getElementById('rm-btn-fin-'+v); if(b) b.classList.toggle('active', v===view); }
   });
@@ -17440,7 +16979,6 @@ function rmSetViewFin(view){
   if(view === 'notas'){ rmNotasAbrirTela(); }
   if(view === 'pagar'){ rmPagRender(); rmPagCarregar(); }
   if(view === 'caixa'){ rmCxRender(); rmSyncProms().then(() => rmCxCarregar()); }
-  if(view === 'conc'){ rmRenderConciliacao(); Promise.all([rmSyncProms(), rmConcSync()]).then(rmRenderConciliacao); }
 }
 
 // pagamentos de uma parcela (aceita pagamento parcial). Notas antigas sem a lista viram 1 pagamento.
@@ -18110,8 +17648,8 @@ function rmPedidoJuntar(a, b){
 }
 function rmPedidoSalvar(){
   rmPedidoCarimbar();
-  localStorage.setItem(RM_PEDIDO_KEY, JSON.stringify(rmPedido));
-  localStorage.setItem('radicalMotos_pedidoPend', '1');
+  rmLsSet(RM_PEDIDO_KEY, JSON.stringify(rmPedido));
+  rmLsSet('radicalMotos_pedidoPend', '1');
   if(typeof rmFabBadge === 'function') rmFabBadge();
   clearTimeout(rmPedidoTimer);
   rmPedidoTimer = setTimeout(rmPedidoEnviar, 600);
@@ -18123,7 +17661,7 @@ async function rmPedidoEnviar(){
     rmPedido = rmPedidoJuntar(rmPedido, data && data.dados);
     const { error } = await rmSb.from('configuracoes').upsert({ id:'pedido', dados: rmPedido });
     if(error) throw error;
-    localStorage.setItem(RM_PEDIDO_KEY, JSON.stringify(rmPedido));
+    rmLsSet(RM_PEDIDO_KEY, JSON.stringify(rmPedido));
     localStorage.removeItem('radicalMotos_pedidoPend');
     rmPedidoVisto = rmPedidoFoto();
   }catch(e){ console.warn('pedido (fica no aparelho, envia depois):', e); clearTimeout(rmPedidoTimer); rmPedidoTimer = setTimeout(rmPedidoEnviar, 30000); }
@@ -18132,7 +17670,7 @@ async function rmPedidoSync(){
   try{
     if(localStorage.getItem('radicalMotos_pedidoPend')){ await rmPedidoEnviar(); return; }
     const { data, error } = await rmSb.from('configuracoes').select('*').eq('id','pedido').maybeSingle();
-    if(!error && data && data.dados){ rmPedido = rmPedidoJuntar(rmPedido, data.dados); rmPedidoVisto = rmPedidoFoto(); localStorage.setItem(RM_PEDIDO_KEY, JSON.stringify(rmPedido)); }
+    if(!error && data && data.dados){ rmPedido = rmPedidoJuntar(rmPedido, data.dados); rmPedidoVisto = rmPedidoFoto(); rmLsSet(RM_PEDIDO_KEY, JSON.stringify(rmPedido)); }
   }catch(e){}
 }
 
@@ -18174,15 +17712,6 @@ function rmPedidoAddFam(fid, qtd){
   else rmPedido.itens.push({ id: 'pi' + Date.now(), familiaId: fid, texto: f.nome, qtd: qtd || 1, obs: '', comprado: false, criadoEm: new Date().toISOString() });
   rmPedidoSalvar(); rmRenderPedido();
 }
-function rmPedidoAddLivre(){
-  const t = document.getElementById('rm-ped-livre-txt'), qq = document.getElementById('rm-ped-livre-qtd');
-  const texto = t.value.trim().toUpperCase();
-  if(!texto) return;
-  rmPedido.itens.push({ id: 'pi' + Date.now(), texto, qtd: rmParseMoeda(qq.value) || 1, obs: '', comprado: false, criadoEm: new Date().toISOString() });
-  t.value = ''; qq.value = '1'; t.focus();
-  rmPedidoSalvar(); rmRenderPedido();
-}
-
 function rmPedidoBuscar(inp){
   const lista = document.getElementById('rm-ped-busca-lista');
   const q = inp.value.trim().toLowerCase();
@@ -18313,7 +17842,6 @@ function rmReporTodos(){
       const id = 'rp' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); rmPedido.reposicoes[id] = { id, pid: x.p.id, qtd: q, em: new Date().toISOString(), por: rmNomeUsuario() }; });
     rmRepQtd = {}; rmPedidoSalvar(); rmRenderPedido(); rmShowToast(l.length + ' produto(s) marcados como repostos'); });
 }
-const rmPedMoto = '&#128722;';
 // desfaz a última reposição do produto (fica guardada como desfeita, nada é apagado)
 function rmReporDesfazer(pid){
   const r = rmRepRange(), l = Object.values(rmPedido.reposicoes || {}).filter(x => x && x.pid === pid && !x.desfeito && new Date(x.em) >= r.start).sort((a, b) => String(b.em).localeCompare(String(a.em)));
@@ -19775,7 +19303,7 @@ function rmRenderQuickFormProblemas(){
   }
   container.innerHTML = rmQuickFormProblemas.map((p,i)=>`
     <div class="rm-problema-item">
-      <span>${p.texto}</span>
+      <span>${rmEscapeHtml(p.texto || '')}</span>
       <button onclick="rmRemoverProblemaQuick(${i})" title="Remover">&times;</button>
     </div>
   `).join('');
@@ -19798,7 +19326,7 @@ function rmBuscarClienteQuick(query){
   } else {
     lista.innerHTML = clientes.map(c => `
       <div class="rm-autocomplete-item" onclick="rmEscolherClienteQuick('${c.id}')">
-        <div class="rm-autocomplete-nome">${c.nome}${c.apelido?` <span class="rm-autocomplete-apelido">(${c.apelido})</span>`:''}</div>
+        <div class="rm-autocomplete-nome">${rmEscapeHtml(c.nome || '')}${c.apelido?` <span class="rm-autocomplete-apelido">(${rmEscapeHtml(c.apelido)})</span>`:''}</div>
         ${c.telefone?`<div class="rm-autocomplete-tel">${c.telefone}</div>`:''}
       </div>
     `).join('');
@@ -20107,7 +19635,6 @@ function rmOfiFiltroMudou(origem){
   ['busca'].forEach(k => { const a = document.getElementById(de[k]), b = document.getElementById(para[k]); if(a && b && b.value !== a.value) b.value = a.value; });
   [P, L].forEach(x => { const f = document.getElementById(x.faixa); if(f) f.style.display = document.getElementById(x.modo).value === 'personalizado' ? '' : 'none'; });
   try{ localStorage.setItem('radicalMotos_ofiPeriodo', document.getElementById(P.modo).value); localStorage.setItem('radicalMotos_ofiPeriodoLista', document.getElementById(L.modo).value); }catch(e){}
-  if(origem === 'lista') rmOslAtalho = rmOslAtalho; // mantém atalhos da lista
   rmRenderLista(); rmRenderBoard();
   if(typeof rmRenderMecanicosBoard === 'function' && document.getElementById('rm-view-mecanicos').classList.contains('active')) rmRenderMecanicosBoard();
 }
@@ -20123,7 +19650,6 @@ function rmRenderBoard(){
   rmRenderKanban('rm-board', list, columns, r => RM_STATUS[r.status] ? r.status : 'aberto', 'status');
 }
 
-let rmListaSort = {key:null, dir:'desc'};
 
 
 
@@ -20170,15 +19696,15 @@ function rmRenderClientes(){
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td data-label="Nome">
-        <div class="rm-cav-nome">${rmCliAvatar(c)}<span>${c.nome || '—'}</span></div>
-        ${c.apelido?`<div class="rm-cliente-apelido">${c.apelido}</div>`:''}
+        <div class="rm-cav-nome">${rmCliAvatar(c)}<span>${rmEscapeHtml(c.nome || '—')}</span></div>
+        ${c.apelido?`<div class="rm-cliente-apelido">${rmEscapeHtml(c.apelido)}</div>`:''}
       </td>
       <td data-label="Situação"><span class="rm-lista-status-pill" style="background:${situacaoInfo.color}">${situacaoInfo.label}</span></td>
       <td data-label="Crédito">${rmFormatMoeda(c.limiteCredito)}</td>
       <td data-label="WhatsApp">${c.telefone || '—'}</td>
       <td data-label="CPF">${c.cpf || '—'}</td>
       <td data-label="Motos">${qtdMotos}</td>
-      <td data-label="Observação" title="${c.observacao||''}">${c.observacao || '—'}</td>
+      <td data-label="Observação" title="${rmEscapeHtml(c.observacao||'')}">${rmEscapeHtml(c.observacao || '—')}</td>
     `;
     tr.onclick = () => rmAbrirModalCliente(c.id);
     body.appendChild(tr);
@@ -20188,7 +19714,6 @@ function rmRenderClientes(){
 
 let rmClienteAba = 'dados';
 let rmClienteRascunho = null;
-const RM_CLIENTE_END = ['cep','endereco','numero','complemento','bairro','cidade','uf','referencia'];
 
 function rmAbrirNovoCliente(){
   rmClienteAba = 'dados';
@@ -20251,7 +19776,7 @@ function rmRenderModalCliente(c, novo){
         const st = RM_STATUS[m.status] || RM_STATUS['aberto'];
         return `<div class="rm-cliente-hist-item">
             <div class="rm-cliente-hist-top">
-              <span class="rm-cliente-hist-code">${m.codigoApp||''} · ${m.modelo}</span>
+              <span class="rm-cliente-hist-code">${m.codigoApp||''} · ${rmEscapeHtml(m.modelo || '')}</span>
               <span class="rm-cliente-hist-status" style="color:${st.color}">${st.label}</span>
             </div>
             <div class="rm-cliente-hist-data">${rmFormatData(m.entrada)}</div>
@@ -20449,33 +19974,6 @@ function rmCliPeriodoHtml(clienteId){
 }
 
 // ===== Relatório (extrato) do cliente para imprimir em A4 =====
-function rmCliEventos(c){
-  const quando = v => !v ? 0 : new Date(String(v).length <= 10 ? v + 'T12:00:00' : v).getTime();
-  const ev = [];
-  const notas = rmLoadProms().filter(n => n.clienteId === c.id || (!n.clienteId && c.nome && n.clienteNome === c.nome));
-  const refsProm = new Set(notas.map(n => n.refId));
-  notas.forEach(n => {
-    ev.push({ t: quando(n.criadoEm), tipo:'divida', valor: n.parcelas.reduce((s,p) => s + (Number(p.valor)||0), 0),
-      desc: `${n.refCodigo || ''} · Compra a prazo em ${n.parcelas.length}x` });
-    n.parcelas.forEach(p => rmParcPagamentos(p).forEach(pg => ev.push({ t: quando(pg.data), tipo:'pagamento', valor: Number(pg.valor)||0,
-      desc: `${n.refCodigo || ''}-${rmParcRotulo(p, n)} · Pagamento${pg.forma ? ' (' + pg.forma + ')' : ''}` })));
-  });
-  rmLoadVendas().filter(v => v.clienteId === c.id && rmVendaValida(v) && !rmAPrazo(v.formaPagamento) && !refsProm.has(v.id))
-    .forEach(v => ev.push({ t: quando(v.criadoEm), tipo:'avista', valor: Number(v.total)||0, desc: `${v.codigoVenda || ''} · Compra paga na hora${v.formaPagamento ? ' (' + v.formaPagamento + ')' : ''}` }));
-  rmMotosDoCliente(c).filter(m => rmOsValida(m) && !rmAPrazo(m.formaPagamento) && !refsProm.has(m.id))
-    .forEach(m => ev.push({ t: quando(m.pagoEm || m.entrada), tipo:'avista', valor: m.valorPago || rmOsTotais(m).total,
-      desc: `${m.codigoApp || ''} · Ordem de serviço${m.modelo ? ' ' + m.modelo : ''}${m.formaPagamento ? ' (' + m.formaPagamento + ')' : ''}` }));
-  const ordem = { divida:0, avista:1, pagamento:2 };
-  ev.sort((a,b) => (a.t - b.t) || (ordem[a.tipo] - ordem[b.tipo]));
-  let saldo = 0;
-  ev.forEach(e => {
-    if(e.tipo === 'divida') saldo += e.valor;
-    if(e.tipo === 'pagamento') saldo -= e.valor;
-    e.saldo = Math.max(0, Math.round(saldo * 100) / 100);
-  });
-  return { ev, notas, saldo: Math.max(0, saldo) };
-}
-
 function rmCliPromsDoCliente(c){ return rmLoadProms().filter(n => n.clienteId === c.id || (!n.clienteId && c.nome && n.clienteNome === c.nome)); }
 // o que aparece na coluna "Moto / obs.": OS = modelo da moto, PDV = VENDA BALCÃO, nota antiga = observação do sistema antigo
 let rmNaCache = new Map();
@@ -21651,12 +21149,12 @@ function rmRenderKanban(boardId, list, columns, getKeyForRecord, field){
             ${r.retorno?'<span class="rm-card-ret">&#128257; Retorno</span>':r.pago?'<span class="rm-card-pago">Pago</span>':''}
           </div>
         </div>
-        <div class="rm-card-moto">${r.modelo}</div>
-        <div class="rm-card-name">${r.nome || 'Cliente não informado'}</div>
+        <div class="rm-card-moto">${rmEscapeHtml(r.modelo || '')}</div>
+        <div class="rm-card-name">${rmEscapeHtml(r.nome || 'Cliente não informado')}</div>
         ${r.problemas && r.problemas.length ? `<div class="rm-card-problema">${rmProblemasResumo(r.problemas)}</div>` : ''}
         <div class="rm-card-meta">
           <span class="rm-card-tempo rm-tempo-${parado.level}" title="Entrada: ${rmFormatData(r.entrada)}">${parado.label}</span>
-          ${r.mecanico?`<span class="rm-card-mecanico">${r.mecanico}</span>`:''}
+          ${r.mecanico?`<span class="rm-card-mecanico">${rmEscapeHtml(r.mecanico)}</span>`:''}
         </div>
       `;
       card.dataset.id = r.id;
@@ -22584,7 +22082,7 @@ function rmImprimirEtiquetaRecord(r){
   const problemasHtml = (r.problemas && r.problemas.length)
     ? `<div class="etq-problemas">
         <div class="etq-problemas-title">Problemas</div>
-        ${r.problemas.map(p => `<div class="etq-problema-item">&#9744; ${p.texto}</div>`).join('')}
+        ${r.problemas.map(p => `<div class="etq-problema-item">&#9744; ${rmEscapeHtml(p.texto || '')}</div>`).join('')}
       </div>`
     : '';
 
@@ -22594,8 +22092,8 @@ function rmImprimirEtiquetaRecord(r){
       <div class="etq-furo-txt">FURE AQUI COM A CHAVE</div>
       <div class="etq-corte"></div>
       <div class="etq-os">${r.codigoApp||''}</div>
-      <div class="etq-modelo">${r.modelo}</div>
-      ${r.nome?`<div class="etq-nome">${r.nome}</div>`:''}
+      <div class="etq-modelo">${rmEscapeHtml(r.modelo || '')}</div>
+      ${r.nome?`<div class="etq-nome">${rmEscapeHtml(r.nome)}</div>`:''}
       <div class="etq-data">Entrada: ${dataEntrada}</div>
       ${flags ? `<div class="etq-flags">${flags}</div>` : ''}
       ${problemasHtml}
@@ -22697,7 +22195,6 @@ function rmToggleDetalhesModal(){
   localStorage.setItem(RM_MODAL_DETALHES_OCULTO_KEY, oculto ? 'false' : 'true');
 }
 
-let rmModalPecaProdutoSelecionadoId = null;
 
 
 function rmCalcularDescontoPecasValor(r, subtotalGeral){
@@ -23405,8 +22902,8 @@ function rmOpenModal(id, large){
   modal.innerHTML = `
     <div class="rm-modal-header">
       <div>
-        <div class="rm-modal-title">${r.nome || 'Cliente não informado'}</div>
-        <div class="rm-modal-sub">${rmFotoIconHtml(r)}${r.codigoApp} · ${r.modelo}${rmOsCriador(r) ? ` · <span title="Quem abriu a OS">aberta por ${rmEscapeHtml(rmOsCriador(r))}</span>` : ''}</div>
+        <div class="rm-modal-title">${rmEscapeHtml(r.nome || 'Cliente não informado')}</div>
+        <div class="rm-modal-sub">${rmFotoIconHtml(r)}${r.codigoApp} · ${rmEscapeHtml(r.modelo || '')}${rmOsCriador(r) ? ` · <span title="Quem abriu a OS">aberta por ${rmEscapeHtml(rmOsCriador(r))}</span>` : ''}</div>
         <div class="rm-modal-status-row rm-os-status-topo">${statusPills}</div>
       </div>
       <div class="rm-modal-header-actions">
@@ -23438,7 +22935,7 @@ function rmOpenModal(id, large){
       <span class="rm-modal-section-label">Cliente</span>
       <label class="rm-label">Nome</label>
       <div class="rm-autocomplete-wrap" id="rm-modal-cliente-wrap">
-        <input class="rm-input" value="${r.nome||''}" oninput="rmBuscarClienteModal(this.value)" onfocus="rmBuscarClienteModal(this.value)" onchange="rmOsMudarNomeCliente('${r.id}', this.value)">
+        <input class="rm-input" value="${rmEscapeHtml(r.nome||'')}" oninput="rmBuscarClienteModal(this.value)" onfocus="rmBuscarClienteModal(this.value)" onchange="rmOsMudarNomeCliente('${r.id}', this.value)">
         <div class="rm-autocomplete-list" id="rm-modal-cliente-lista"></div>
       </div>
       <div id="rm-modal-cli-status">${rmOsCliStatusHtml(r)}</div>
@@ -23449,7 +22946,7 @@ function rmOpenModal(id, large){
 
     <div class="rm-modal-section">
       <span class="rm-modal-section-label">Observação</span>
-      <textarea class="rm-input" onchange="rmUpdateField('${r.id}','observacao',this.value.trim().toUpperCase())">${r.observacao||''}</textarea>
+      <textarea class="rm-input" onchange="rmUpdateField('${r.id}','observacao',this.value.trim().toUpperCase())">${rmEscapeHtml(r.observacao||'')}</textarea>
     </div>
 
     <div class="rm-modal-section">
@@ -23723,7 +23220,7 @@ function rmProblemaChecklistHtml(lista){
   return lista.map((p,i)=>`
     <div class="rm-problema-check">
       <input type="checkbox" ${p.feito?'checked':''} onchange="rmToggleProblema('${rmActiveModalId}', ${i}, this.checked, this.nextElementSibling)">
-      <input type="text" class="rm-problema-edit ${p.feito?'rm-problema-done':''}" value="${p.texto}" onchange="rmEditarProblema('${rmActiveModalId}', ${i}, this.value)">
+      <input type="text" class="rm-problema-edit ${p.feito?'rm-problema-done':''}" value="${rmEscapeHtml(p.texto || '')}" onchange="rmEditarProblema('${rmActiveModalId}', ${i}, this.value)">
     </div>
   `).join('');
 }
